@@ -1,5 +1,5 @@
-"""Profile domain — implementation lives in unilike.profile."""
+"""Profile domain — implementation lives in yescue.profile."""
 
-from unilike.profile import ProfileService
+from yescue.profile import ProfileService
 
 __all__ = ["ProfileService"]

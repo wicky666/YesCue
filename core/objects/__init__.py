@@ -1,5 +1,5 @@
-"""Object domain — implementation lives in unilike.objects."""
+"""Object domain — implementation lives in yescue.objects."""
 
-from unilike.objects import NormalizedUrl, ObjectService, normalize_http_url
+from yescue.objects import NormalizedUrl, ObjectService, normalize_http_url
 
 __all__ = ["NormalizedUrl", "ObjectService", "normalize_http_url"]

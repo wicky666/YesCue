@@ -4,7 +4,7 @@
 
 ## 三项优先结论
 
-**Karakeep 的入口和数据访问。** 固定快照中，index 载入多组工具并启动 STDIO，shared 通过 API 地址和 Bearer 凭据配置 SDK、集中注册工具。bookmarks 定义搜索输入、游标、只读提示和删除处理，utils 提供精简返回和错误映射。UniLike 采用小输入、可翻页、结构化证据和明确写入反馈。两个 Python 入口直接共用应用服务，省去本地 MCP 对常驻 HTTP 的读取依赖。用户对同一个项目可以同时保留 Star 和不同来源的判断，撤回针对具体关系。官方提供自托管与云端方案，可用于设计访谈，无法推出收入、利润或 UniLike 的付费转化。[官方 MCP](https://docs.karakeep.com/integrations/mcp/) · [官方托管与自部署](https://karakeep.com/pricing/)
+**Karakeep 的入口和数据访问。** 固定快照中，index 载入多组工具并启动 STDIO，shared 通过 API 地址和 Bearer 凭据配置 SDK、集中注册工具。bookmarks 定义搜索输入、游标、只读提示和删除处理，utils 提供精简返回和错误映射。YesCue 采用小输入、可翻页、结构化证据和明确写入反馈。两个 Python 入口直接共用应用服务，省去本地 MCP 对常驻 HTTP 的读取依赖。用户对同一个项目可以同时保留 Star 和不同来源的判断，撤回针对具体关系。官方提供自托管与云端方案，可用于设计访谈，无法推出收入、利润或 YesCue 的付费转化。[官方 MCP](https://docs.karakeep.com/integrations/mcp/) · [官方托管与自部署](https://karakeep.com/pricing/)
 
 **Nostr 的语义。** NIP-01 提示将主体、时间、事件类型与目标拆开。NIP-25 的 kind 7 表达对事件的反应，emoji 可能具有多种含义。NIP-73 的外部 ID 可启发跨站对象键，NIP-85 的外部主体与服务方声明有助区分观察事实和第三方计算。仅吸收语义分离。公开广播和签名体系会改变私有、撤回、删除边界，本期采用本地关系表。
 

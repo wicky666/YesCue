@@ -1,5 +1,5 @@
 [project]
-name = "unilike"
+name = "yescue"
 version = "0.1.0"
 description = "Local personal endorsement store with MCP and Web (Endorse Everything)"
 requires-python = ">=3.12"
@@ -22,9 +22,9 @@ dev = [
 ]
 
 [project.scripts]
-unilike-mcp = "unilike.mcp.server:main"
-unilike-db = "unilike.db.cli:main"
-unilike-api = "unilike.api.__main__:main"
+yescue-mcp = "yescue.mcp.server:main"
+yescue-db = "yescue.db.cli:main"
+yescue-api = "yescue.api.__main__:main"
 
 [build-system]
 requires = ["hatchling"]

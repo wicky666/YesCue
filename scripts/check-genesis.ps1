@@ -3,10 +3,10 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
-    $context = 'docs/UNILIKE_SESSION_CONTEXT.md'
-    $expectedHash = 'F4AC5B058D063212C57CE623AD91224247669C19ADD131CF81E61BE3C43546B9'
+    $context = 'docs/YESCUE_SESSION_CONTEXT.md'
+    $expectedHash = 'AF5AC0E9439C3C3ADB6ED94E57DE88487C498C9023704FD47A593C9EFBFC4182'
     if ((Get-FileHash $context).Hash -ne $expectedHash) {
-        throw 'Founder context v0.1 differs from the original bytes. Check Git line endings.'
+        throw 'Founder context differs from the YesCue naming revision. Check Git line endings.'
     }
     $paths = @(
         'AGENTS.md', 'README.md', 'START-HERE.md', 'ROADMAP.md', 'TASKS.md',
@@ -35,6 +35,9 @@ try {
     $tasks = @{}
     $hours = 0
     $gates = 'G0','G1','G1a','G2','G3','G4','G5'
+    if (Select-String -LiteralPath 'docs/decisions/DECISIONS.md' -Pattern '^\| D019 \|.*已批准\s*\|$') {
+        $gates += 'D019'
+    }
     foreach ($plan in Get-ChildItem docs/delivery/wbs/*.md | Sort-Object Name) {
         $previousCount = $tasks.Count
         $previousHours = $hours
@@ -69,37 +72,37 @@ try {
     $id = '00000000-0000-4000-8000-000000000001'
     $time = '2026-12-12T01:00:00Z'
     $inputs = @{
-        unilike_endorse = @{ url = 'https://example.org/'; expected_version = 0; idempotency_key = $id }
-        unilike_revoke = @{ endorsement_id = $id; expected_version = 1; idempotency_key = $id }
-        unilike_get = @{ endorsement_id = $id }
-        unilike_search = @{ dimension = 'worth_studying'; limit = 10 }
-        unilike_get_profile = @{}
+        yescue_endorse = @{ url = 'https://example.org/'; expected_version = 0; idempotency_key = $id }
+        yescue_revoke = @{ endorsement_id = $id; expected_version = 1; idempotency_key = $id }
+        yescue_get = @{ endorsement_id = $id }
+        yescue_search = @{ dimension = 'worth_studying'; limit = 10 }
+        yescue_get_profile = @{}
     }
     $result = @{ endorsement_id = $id; result_version = 1; status = 'active'; replayed = $false }
     $outputs = @{
-        unilike_endorse = $result
-        unilike_revoke = $result + @{}
-        unilike_get = @{
+        yescue_endorse = $result
+        yescue_revoke = $result + @{}
+        yescue_get = @{
             endorsement_id = $id
             object = @{ object_id = $id; type = 'url'; url = 'https://example.org/'; title = $null; observed_at = $null }
             source_type = 'human_direct'; dimensions = @('general'); reason = $null; visibility = 'private'
             status = 'active'; version = 1; occurred_at = $time; imported_at = $null; updated_at = $time
         }
-        unilike_search = @{ items = @(); next_cursor = $null; as_of = $time }
-        unilike_get_profile = @{
+        yescue_search = @{ items = @(); next_cursor = $null; as_of = $time }
+        yescue_get_profile = @{
             algorithm_version = 'profile-v1'; as_of = $time; data_scope = 'private'; sample_count = 0
             missing_topics = 0; missing_language = 0; topics = @(); languages = @(); months = @()
         }
     }
-    $outputs.unilike_revoke.status = 'revoked'
+    $outputs.yescue_revoke.status = 'revoked'
     foreach ($name in $inputs.Keys) {
         Test-ToolSample $name inputSchema $inputs[$name] $true
         Test-ToolSample $name outputSchema $outputs[$name] $true
         Test-ToolSample $name inputSchema ($inputs[$name] + @{ owner_id = $id }) $false
     }
-    Test-ToolSample unilike_endorse inputSchema ($inputs.unilike_endorse + @{ object_id = $id }) $false
-    Test-ToolSample unilike_endorse inputSchema ($inputs.unilike_endorse + @{ source_type = 'human_direct' }) $false
-    Test-ToolSample unilike_search inputSchema @{ limit = 101 } $false
+    Test-ToolSample yescue_endorse inputSchema ($inputs.yescue_endorse + @{ object_id = $id }) $false
+    Test-ToolSample yescue_endorse inputSchema ($inputs.yescue_endorse + @{ source_type = 'human_direct' }) $false
+    Test-ToolSample yescue_search inputSchema @{ limit = 101 } $false
     Write-Output 'MCP: 10 valid and 8 invalid schema samples OK. Static checks only.'
 }
 finally {

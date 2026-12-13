@@ -1,0 +1,609 @@
+[
+  {
+    "full_name": "karakeep-app/karakeep",
+    "language": "TypeScript",
+    "topics": [
+      "react-native",
+      "nextjs",
+      "bookmarks",
+      "self-hosted",
+      "read-it-later",
+      "bookmarks-manager",
+      "bookmark-manager"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "linkwarden/linkwarden",
+    "language": "TypeScript",
+    "topics": [
+      "typescript",
+      "react-native",
+      "nextjs",
+      "bookmark",
+      "collaboration",
+      "self-hosted",
+      "read-it-later",
+      "bookmark-manager"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "go-shiori/shiori",
+    "language": "Go",
+    "topics": [
+      "go",
+      "golang",
+      "command-line",
+      "web-interface",
+      "hacktoberfest",
+      "bookmark-manager"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "sissbruecker/linkding",
+    "language": "Python",
+    "topics": [
+      "bookmarks",
+      "self-hosted",
+      "bookmark-manager",
+      "bookmark-service"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "xwmx/nb",
+    "language": "Shell",
+    "topics": [
+      "git",
+      "vim",
+      "shell",
+      "bash",
+      "markdown",
+      "cli",
+      "productivity",
+      "sync",
+      "command-line",
+      "notebook",
+      "notes",
+      "archiving",
+      "vscode",
+      "pandoc",
+      "bookmarks",
+      "note-taking",
+      "knowledge-base",
+      "bookmark-manager",
+      "notes-app",
+      "zettelkasten"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "jarun/buku",
+    "language": "Python",
+    "topics": [
+      "search",
+      "cli",
+      "console",
+      "terminal",
+      "command-line",
+      "bookmark",
+      "standalone",
+      "bookmarks",
+      "organizer",
+      "bookmark-manager",
+      "privacy-aware"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "AmintaCCCP/GithubStarsManager",
+    "language": "TypeScript",
+    "topics": [
+      "electron",
+      "desktop-app",
+      "productivity",
+      "github-api",
+      "github-stars",
+      "trending-repositories",
+      "github-client",
+      "semantic-search",
+      "hacktoberfest",
+      "bookmark-manager",
+      "gist-client",
+      "fork-manager",
+      "star-manager",
+      "cloudflare-workers",
+      "ai-powered",
+      "github-helper",
+      "repo-manager",
+      "release-tracker"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "Kovah/LinkAce",
+    "language": "PHP",
+    "topics": [
+      "docker",
+      "php",
+      "laravel",
+      "archiving",
+      "selfhosted",
+      "bookmarks",
+      "self-hosted",
+      "archive",
+      "bookmarking",
+      "hacktoberfest",
+      "bookmark-manager",
+      "bookmark-managers"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "goniszewski/grimoire",
+    "language": "TypeScript",
+    "topics": [
+      "docker",
+      "privacy",
+      "typescript",
+      "bookmarks",
+      "self-hosted",
+      "read-it-later",
+      "semantic-search",
+      "bookmark-manager",
+      "reac",
+      "local-first",
+      "personal-knowledge-management"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "Alanrk/LazyCat-Bookmark-Cleaner",
+    "language": "JavaScript",
+    "topics": [
+      "chrome-extension",
+      "bookmarks-manager",
+      "bookmark-manager",
+      "bookamrk"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "kanishka-linux/reminiscence",
+    "language": "JavaScript",
+    "topics": [
+      "django",
+      "bookmark",
+      "selfhosted",
+      "bookmarks",
+      "self-hosted",
+      "archive",
+      "bookmark-manager"
+    ],
+    "from": "topicA"
+  },
+  {
+    "full_name": "n8n-io/n8n",
+    "language": "TypeScript",
+    "topics": [
+      "cli",
+      "workflow",
+      "integrations",
+      "development",
+      "automation",
+      "typescript",
+      "ai",
+      "mcp",
+      "data-flow",
+      "self-hosted",
+      "ipaas",
+      "apis",
+      "workflow-automation",
+      "low-code",
+      "no-code",
+      "integration-framework",
+      "n8n",
+      "low-code-platform",
+      "mcp-server",
+      "mcp-client"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "Significant-Gravitas/AutoGPT",
+    "language": "Python",
+    "topics": [
+      "python",
+      "automation",
+      "ai",
+      "mcp",
+      "self-hosted",
+      "artificial-intelligence",
+      "openai",
+      "gpt",
+      "agents",
+      "workflow-automation",
+      "autonomous-agents",
+      "no-code",
+      "ai-agents",
+      "claude",
+      "llm",
+      "agentic-workflow",
+      "agentic-ai",
+      "mcp-client",
+      "ai-agent-builder",
+      "n8n-alternative"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "open-webui/open-webui",
+    "language": "Svelte",
+    "topics": [
+      "ui",
+      "ai",
+      "mcp",
+      "openapi",
+      "self-hosted",
+      "openai",
+      "webui",
+      "rag",
+      "llm",
+      "llms",
+      "ollama",
+      "llm-ui",
+      "ollama-webui",
+      "llm-webui",
+      "open-webui"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "immich-app/immich",
+    "language": "TypeScript",
+    "topics": [
+      "nodejs",
+      "javascript",
+      "photos",
+      "typescript",
+      "svelte",
+      "photo-gallery",
+      "mobile-app",
+      "self-hosted",
+      "videos",
+      "google-photos",
+      "flutter",
+      "backup-tool",
+      "nestjs",
+      "photos-management",
+      "sveltekit",
+      "google-photos-alternative"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "Stirling-Tools/Stirling-PDF",
+    "language": "TypeScript",
+    "topics": [
+      "java",
+      "docker",
+      "pdf",
+      "pdf-converter",
+      "self-hosted",
+      "hacktoberfest",
+      "pdf-manipulation",
+      "pdfmerger",
+      "pdf-merger",
+      "pdf-tools",
+      "pdf-editor",
+      "pdf-web-apps",
+      "pdf-ocr"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "louislam/uptime-kuma",
+    "language": "JavaScript",
+    "topics": [
+      "docker",
+      "monitor",
+      "monitoring",
+      "responsive",
+      "single-page-app",
+      "websocket",
+      "socket-io",
+      "selfhosted",
+      "self-hosted",
+      "uptime",
+      "webapp",
+      "uptime-monitoring"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "unslothai/unsloth",
+    "language": "Python",
+    "topics": [
+      "python",
+      "agent",
+      "text-to-speech",
+      "ui",
+      "reinforcement-learning",
+      "ai",
+      "self-hosted",
+      "tts",
+      "openai",
+      "image-generation",
+      "llama",
+      "gemma",
+      "fine-tuning",
+      "llm",
+      "stable-diffusion",
+      "llms",
+      "chatgpt",
+      "qwen",
+      "deepseek",
+      "unsloth"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "netdata/netdata",
+    "language": "Go",
+    "topics": [
+      "mysql",
+      "linux",
+      "docker",
+      "kubernetes",
+      "devops",
+      "database",
+      "ai",
+      "monitoring",
+      "dashboard",
+      "mcp",
+      "grafana",
+      "postgresql",
+      "sysadmin",
+      "prometheus",
+      "data-visualization",
+      "self-hosted",
+      "observability",
+      "netdata",
+      "anomaly-detection",
+      "opentelemetry"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "coollabsio/coolify",
+    "language": "PHP",
+    "topics": [
+      "nodejs",
+      "mysql",
+      "docker",
+      "redis",
+      "php",
+      "postgres",
+      "laravel",
+      "deployment",
+      "server",
+      "docker-compose",
+      "nextjs",
+      "svelte",
+      "databases",
+      "mariadb",
+      "self-hosted",
+      "static-site",
+      "self-hosting",
+      "inertiajs",
+      "coolify",
+      "svelte5"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "usememos/memos",
+    "language": "Go",
+    "topics": [
+      "react",
+      "go",
+      "docker",
+      "markdown",
+      "open-source",
+      "timeline",
+      "notes",
+      "memo",
+      "sqlite",
+      "foss",
+      "self-hosted",
+      "note-taking",
+      "microblog",
+      "own-your-data"
+    ],
+    "from": "topicB"
+  },
+  {
+    "full_name": "gildas-lormeau/SingleFile",
+    "language": "JavaScript",
+    "topics": [
+      "chrome-extension",
+      "firefox",
+      "safari-extension",
+      "chrome",
+      "osint",
+      "browser",
+      "firefox-addon",
+      "annotations",
+      "safari",
+      "archive",
+      "read-it-later",
+      "archiver",
+      "self-extracting-zip",
+      "web-clipper",
+      "singlefile",
+      "auto-save",
+      "offline-reading",
+      "self-extracting"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "omnivore-app/omnivore",
+    "language": "TypeScript",
+    "topics": [
+      "productivity",
+      "bookmarks",
+      "reading",
+      "reader",
+      "read-it-later",
+      "logseq",
+      "logseq-plugin"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "wallabag/wallabag",
+    "language": "PHP",
+    "topics": [
+      "php",
+      "symfony",
+      "self-hosted",
+      "wallabag",
+      "read-it-later",
+      "symfony-application",
+      "hacktoberfest"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "denho/faved",
+    "language": "TypeScript",
+    "topics": [
+      "react",
+      "docker",
+      "php",
+      "reactjs",
+      "bookmarklet",
+      "bookmarks",
+      "self-hosted",
+      "pocket",
+      "read-it-later",
+      "bookmarks-manager",
+      "bookmarking",
+      "bookmark-manager",
+      "links-management",
+      "tailwind",
+      "tailwindcss",
+      "shadcn-ui"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "ncarlier/readflow",
+    "language": "Go",
+    "topics": [
+      "react",
+      "graphql",
+      "golang",
+      "typescript",
+      "news",
+      "pwa",
+      "bookmarks",
+      "feed",
+      "reader",
+      "read-it-later"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "blue-idea/linkit",
+    "language": "JavaScript",
+    "topics": [
+      "react",
+      "desktop-app",
+      "golang",
+      "productivity",
+      "privacy",
+      "ai",
+      "offline-first",
+      "bookmarks",
+      "self-hosted",
+      "organizer",
+      "read-it-later",
+      "bookmarks-manager",
+      "semantic-search",
+      "bookmark-manager",
+      "pkm",
+      "knowledge-management",
+      "wails",
+      "local-first",
+      "second-brain",
+      "bookmark-organizer"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "meehow/2read",
+    "language": "JavaScript",
+    "topics": [
+      "javascript",
+      "chrome-extension",
+      "firefox",
+      "ipfs",
+      "sharing",
+      "p2p",
+      "publishing",
+      "read-it-later",
+      "html-cleaner"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "Podginator/KoboOmnivoreConverter",
+    "language": "TypeScript",
+    "topics": [
+      "express",
+      "typescript",
+      "proxy",
+      "pocket",
+      "kobo-ereader",
+      "read-it-later",
+      "kobo",
+      "pocket-api",
+      "omnivore",
+      "kobo-clarahd",
+      "omnivore-api"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "agrmohit/omnivore-epub",
+    "language": "TypeScript",
+    "topics": [
+      "kindle",
+      "read-it-later",
+      "pocketbook",
+      "deno",
+      "omnivore",
+      "epub-generator",
+      "omnivore-api"
+    ],
+    "from": "topicC"
+  },
+  {
+    "full_name": "weierz/chrome-read-later",
+    "language": "JavaScript",
+    "topics": [
+      "chrome-extension",
+      "productivity",
+      "bookmark",
+      "read-it-later",
+      "painless",
+      "read-later",
+      "temprorary-bookmark"
+    ],
+    "from": "topicC"
+  }
+]

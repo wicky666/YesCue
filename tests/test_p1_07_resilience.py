@@ -8,11 +8,11 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from unilike.api.app import create_app
-from unilike.db.engine import create_session_factory, make_engine
-from unilike.db.migrate import upgrade_head
-from unilike.db.seeds import seed_dimensions
-from unilike.identity import bootstrap_owner
+from yescue.api.app import create_app
+from yescue.db.engine import create_session_factory, make_engine
+from yescue.db.migrate import upgrade_head
+from yescue.db.seeds import seed_dimensions
+from yescue.identity import bootstrap_owner
 
 
 def _pair(client: TestClient, app) -> dict:

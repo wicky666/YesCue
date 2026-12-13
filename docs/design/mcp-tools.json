@@ -193,7 +193,7 @@
     }
   },
   "properties": {
-    "unilike_endorse": {
+    "yescue_endorse": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -279,7 +279,7 @@
       "minProperties": 1,
       "maxProperties": 1
     },
-    "unilike_revoke": {
+    "yescue_revoke": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -336,7 +336,7 @@
       "minProperties": 1,
       "maxProperties": 1
     },
-    "unilike_get": {
+    "yescue_get": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -360,7 +360,7 @@
       "minProperties": 1,
       "maxProperties": 1
     },
-    "unilike_search": {
+    "yescue_search": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -444,7 +444,7 @@
       "minProperties": 1,
       "maxProperties": 1
     },
-    "unilike_get_profile": {
+    "yescue_get_profile": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -527,7 +527,7 @@
       "minProperties": 1,
       "maxProperties": 1
     },
-    "unilike_discover": {
+    "yescue_discover": {
       "type": "object",
       "additionalProperties": false,
       "properties": {

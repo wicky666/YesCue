@@ -1,16 +1,18 @@
 # 执行索引
 
+2026-12-13 · D027 品牌迁移与 [VNext 评审包](docs/vnext/PRODUCT_STRATEGY_VNEXT.md) 已准备。[优化 WBS](docs/vnext/VNEXT_BACKLOG.md) 待 Founder 批准，未计入下表。
+
 [当前接续点](docs/delivery/reports/PROJECT-STATUS.md) · [Cursor 指令](START-HERE.md) · [验收场景](docs/delivery/ACCEPTANCE.md)
 
 | 区间 | 子项 | 初估人时 | 状态真源 |
 | --- | ---: | ---: | --- |
 | P1-01 至 P1-07 | 38 | 140 | [本地个人 MVP](docs/delivery/wbs/01-LOCAL.md) |
-| P2-01 至 P2-04 | 20 | 102 | [授权发现](docs/delivery/wbs/02-DISCOVERY.md) |
+| P2-00 至 P2-04 | 23 | 120 | [授权发现](docs/delivery/wbs/02-DISCOVERY.md) |
 | P3-01 | 6 | 28 | [付费试点](docs/delivery/wbs/03-COMMERCIAL.md) |
 | P4-01 至 P4-02 | 16 | 122 | [托管和订阅](docs/delivery/wbs/03-COMMERCIAL.md) |
 | P5-01 | 6 | 28 | [灰度和商业验收](docs/delivery/wbs/03-COMMERCIAL.md) |
 
-完成状态只更新相应 WBS 行。执行前查[阶段门](ROADMAP.md)，真实凭据缺失可先做独立任务，禁止绕过依赖。每包输出文件、命令、版本、结果和阻塞。完整条件路径 420 人时，包含试验准备与分析，未计外部等待、返工或合规审查。
+完成状态只更新相应 WBS 行。执行前查[阶段门](ROADMAP.md)，真实凭据缺失可先做独立任务，禁止绕过依赖。每包输出文件、命令、版本、结果和阻塞。完整条件路径含追加的 P2-00，合计 438 人时，包含试验准备与分析，未计外部等待、返工或合规审查。
 
 ## Phase 0 交付
 
@@ -30,7 +32,7 @@
 - [x] **G1 通过 · P2 放行（D019，2026-12-13 Founder 确认）。**
 - [x] 2026-12-13 产品化对齐（D018）。见[报告](docs/delivery/reports/2026-12-13-PRODUCTIZATION.md)。
 - [x] P2-00.01 个人 Discover（已知集过滤 + 主题基线 + REST/Web）。见[报告](docs/delivery/reports/2026-12-13-P2-00-PERSONAL-DISCOVER.md)。
-- [x] P2-00.02 Discover v2 + MCP `unilike_discover`（30 天 / stars&lt;500 / indie / 商业研究）。见[报告](docs/delivery/reports/2026-12-13-P2-DISCOVER-V2-AGENT.md)。
+- [x] P2-00.02 Discover v2 + MCP `yescue_discover`（30 天 / stars&lt;500 / indie / 商业研究）。见[报告](docs/delivery/reports/2026-12-13-P2-DISCOVER-V2-AGENT.md)。
 - [x] P2-00.03 授权同伴协同过滤（Jaccard/Cosine，无 LLM）。见[报告](docs/delivery/reports/2026-12-13-P2-COLLABORATIVE-CF.md)。
 - [x] D020 Modular Monolith 目标架构落档（非微服务；首版仅 GitHub Adapter）。见[架构](docs/design/ARCHITECTURE.md)。
 - [x] D021 坚持 Python 后端 + TypeScript 前端（非全 TS）；理由见 ADR-04。

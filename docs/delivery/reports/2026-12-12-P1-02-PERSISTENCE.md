@@ -13,14 +13,14 @@
 | --- | --- |
 | P1-02.01 | Alembic `20261212_0001`：identities / credentials / objects / object_aliases 与部分唯一索引 |
 | P1-02.02 | `20261212_0002`：import_runs、endorsements、dimensions（六维种子）、values/history、write_requests、tombstones、app_meta |
-| P1-02.03 | `unilike.identity`：bootstrap、凭据摘要、scope、跨主体拒绝 |
-| P1-02.04 | `unilike.objects`：`github:repository:<id>`、别名开闭、改名与旧名复用不继承 |
+| P1-02.03 | `yescue.identity`：bootstrap、凭据摘要、scope、跨主体拒绝 |
+| P1-02.04 | `yescue.objects`：`github:repository:<id>`、别名开闭、改名与旧名复用不继承 |
 | P1-02.05 | `normalize_http_url`：主机/默认端口归一，路径大小写与查询保留，拒绝凭据与敏感参数，零网络 |
 | P1-02.06 | `EndorsementService`：创建/全量更新/同内容幂等/撤回/恢复；多来源共存；版本冲突 |
 | P1-02.07 | `WriteRequestService`：5 分钟待批、改参冲突、批准后写入、过期清理、删除后 HMAC 墓碑 |
 | P1-02.08 | 导出快照（无凭据/无待批）、删除级联、清空关连接并删除 sqlite/WAL/SHM |
 
-CLI：`uv run unilike-db upgrade|downgrade|bootstrap`
+CLI：`uv run yescue-db upgrade|downgrade|bootstrap`
 
 ## 验证
 
@@ -41,13 +41,13 @@ CLI：`uv run unilike-db upgrade|downgrade|bootstrap`
 ## 可复演
 
 ```powershell
-cd D:\Git_Workspace\UniLike
+cd D:\Git_Workspace\YesCue
 git checkout p1-02-persistence
 .\scripts\check-genesis.cmd
 uv sync --frozen --extra dev
 uv run pytest -q
-$env:UNILIKE_DATABASE_PATH = "$env:TEMP\unilike-p102.sqlite3"
-uv run unilike-db bootstrap
+$env:YESCUE_DATABASE_PATH = "$env:TEMP\yescue-p102.sqlite3"
+uv run yescue-db bootstrap
 ```
 
 ## 剩余风险

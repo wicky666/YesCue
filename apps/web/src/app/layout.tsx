@@ -5,9 +5,9 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "UniLike — Early Discovery",
+  title: "YesCue — Every Yes Is a Signal.",
   description:
-    "Find projects specific people already care about while overall heat is still low.",
+    "Endorse Everything. Discover What Matters. Keep your judgments private and accessible to trusted MCP clients.",
 };
 
 export default function RootLayout({

@@ -1,5 +1,7 @@
 "use client";
 
+import { Brand } from "@/components/brand";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -77,8 +79,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       setAuthed(false);
       router.push("/");
     };
-    window.addEventListener("unilike:unauthorized", onUnauthorized);
-    return () => window.removeEventListener("unilike:unauthorized", onUnauthorized);
+    window.addEventListener("yescue:unauthorized", onUnauthorized);
+    return () => window.removeEventListener("yescue:unauthorized", onUnauthorized);
   }, [router]);
 
   async function onPair(e: React.FormEvent) {
@@ -137,7 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="flex shrink-0 flex-col border-b border-border bg-sidebar px-3 py-3 md:w-56 md:border-b-0 md:border-r md:py-4">
         <div className="mb-3 flex items-center justify-between gap-2 md:mb-6 md:block">
           <Link href="/" className="brand-mark px-2 text-lg font-semibold text-foreground">
-            UniLike
+            <Brand />
           </Link>
           <div className="flex items-center gap-1 md:hidden">
             <LocaleToggle />

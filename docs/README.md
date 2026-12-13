@@ -1,10 +1,11 @@
-# UniLike DOC · 从上下文到交付
+# YesCue DOC · 从上下文到交付
 
 文档集中在 `docs/`。从[交接入口](../START-HERE.md)开始，按意图 → 需求 → 设计 → 决策 → 实现 → 交付 → 证据回查。根目录 README、AGENTS、ROADMAP、TASKS 提供项目入口与导航。
 
 | 区域 | 唯一维护位置与用途 |
 | --- | --- |
-| 原始上下文 | [UNILIKE_SESSION_CONTEXT](UNILIKE_SESSION_CONTEXT.md) 原文保留，后续澄清追加决策 |
+| 创始上下文 | [YESCUE_SESSION_CONTEXT](YESCUE_SESSION_CONTEXT.md) 仅按 D027 统一名称。原始字节见 Git 提交 d045368 |
+| VNext | [Founder 评审页](vnext/PRODUCT_STRATEGY_VNEXT.md) · [产品走查](vnext/PRODUCT_AUDIT.md) · [执行计划](vnext/VNEXT_BACKLOG.md) · [离线原型](vnext/prototype/index.html) |
 | intent | [产品愿景](intent/PRODUCT_VISION.md) · [商业 / Open Core](intent/COMMERCIAL.md) · [Agent 能力矩阵](intent/AGENT_CAPABILITIES.md) |
 | requirements | [PRD](requirements/PRD.md) 管理 A1–A6、B1–B3，新增需求使用连续编号 |
 | design | [架构](design/ARCHITECTURE.md) · [数据模型](design/DATA_MODEL.md) · [REST](design/API_SPEC.md) · [MCP](design/MCP_SPEC.md) · [Schema](design/mcp-tools.json) |

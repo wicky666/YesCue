@@ -1,12 +1,12 @@
-# UniLike 仓库与维护（v0.1 起）
+# YesCue 仓库与维护（v0.1 起）
 
-产品决策：GitHub 上的 **`wicky666/UniLike`** 是对外的 **Open Core 初始版本**（Scout / v0.1），不是个人草稿夹。云端网络、计费、远程 MCP 另仓或另 tag，不混进默认分支的「能跑的本地核心」。
+产品决策：GitHub 上的 **`wicky666/YesCue`** 是对外的 **Open Core 初始版本**（Scout / v0.1），不是个人草稿夹。云端网络、计费、远程 MCP 另仓或另 tag，不混进默认分支的「能跑的本地核心」。
 
 ## 为什么这样建仓
 
 | 选择 | 做法 | 原因 |
 | --- | --- | --- |
-| 仓库名 | `UniLike` | 品牌即产品；避免 `unilike-web` / `scout` 等实现名 |
+| 仓库名 | `YesCue` | 品牌即产品；避免 `yescue-web` / `scout` 等实现名 |
 | 可见性 | **Public** | Open Core：工具开源，网络与托管收费；fork 拿不到授权关系图 |
 | 默认分支 | `main` | 任何时候 `main` 应能本地跑通 v0.1 |
 | 许可证 | MIT | 降低采用摩擦；商业能力走服务而非闭源核心 |

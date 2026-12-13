@@ -37,7 +37,7 @@ flowchart TB
   Auth[Authentication / Authorization]
   Meter[Usage Metering]
 
-  subgraph core [UniLike Core Engine · 平台无关领域层]
+  subgraph core [YesCue Core Engine · 平台无关领域层]
     Obj[Object Engine]
     End[Endorsement Engine]
     Prof[Profile Engine]
@@ -78,7 +78,7 @@ flowchart TB
 | --- | --- | --- |
 | Clients | Web、扩展、Agent、外部应用 | Web + MCP 客户端；扩展/外部 App 暂缓 |
 | Gateway | HTTPS、限流、路由 | 本机回环直连 FastAPI；Caddy 待托管授权 |
-| Interfaces | REST（OpenAPI）、MCP（STDIO / 未来 Streamable HTTP） | `unilike.api`、`unilike.mcp` 已有 |
+| Interfaces | REST（OpenAPI）、MCP（STDIO / 未来 Streamable HTTP） | `yescue.api`、`yescue.mcp` 已有 |
 | Auth / Metering | 主体解析、权限、用量（Open Core 计费前置） | Auth 已有；Metering 未建 |
 | Core Engines | 平台无关业务能力（见下表） | 分包已成形；Trust 分散在 identity + 历史版本 |
 | Store / Worker | 价值资产持久化；异步导入/计算/索引 | SQLite 同步导入；Worker / PostgreSQL 待授权 |
@@ -90,11 +90,11 @@ flowchart TB
 
 | Engine | 职责 | 基础砖块（开源/经典） | 自研组合 | 包 / 落点 |
 | --- | --- | --- | --- | --- |
-| Object | 通用对象识别与别名 | — | 稳定键、别名冲突策略 | `unilike.objects` |
-| Endorsement | 多维认可、来源、撤回 | — | 来源矩阵、版本、同事务事件 | `unilike.endorsements` |
-| **Profile** | 认可 → 兴趣向量 | TF-IDF、时间衰减、主题权重、稀疏矩阵 | 来源加权、维度 vs Star、`profile-v*` | `unilike.profile` |
-| **Graph** | 人–人 / 人–物 / 物–物强度 | Jaccard、Cosine、共现、CF | 授权边界、支持去重、可解释边 | `unilike.graph` |
-| **Discovery** | 未关注但高匹配对象 | 候选、排序、重排、个性化 | 过滤器、`data_scope`、不足拒答 | `unilike.discovery` |
+| Object | 通用对象识别与别名 | — | 稳定键、别名冲突策略 | `yescue.objects` |
+| Endorsement | 多维认可、来源、撤回 | — | 来源矩阵、版本、同事务事件 | `yescue.endorsements` |
+| **Profile** | 认可 → 兴趣向量 | TF-IDF、时间衰减、主题权重、稀疏矩阵 | 来源加权、维度 vs Star、`profile-v*` | `yescue.profile` |
+| **Graph** | 人–人 / 人–物 / 物–物强度 | Jaccard、Cosine、共现、CF | 授权边界、支持去重、可解释边 | `yescue.graph` |
+| **Discovery** | 未关注但高匹配对象 | 候选、排序、重排、个性化 | 过滤器、`data_scope`、不足拒答 | `yescue.discovery` |
 | **Trust** | 评价者信誉与历史验证 | Bayesian、EigenTrust、时间验证（按需） | 与来源/审批对齐；无授权不伪造 | identity + history / approvals（待收拢） |
 
 **可解释性最低要求：** 凡推荐/打分响应须含 `explanation`、`algorithm_version`、`data_scope`（或等价来源）、样本量/支持度；禁止只返回「95 分」而无依据。样本不足时 `status`/`unavailable` 明示。
@@ -126,7 +126,7 @@ flowchart TD
 
 ## 依赖方向和运行
 
-- `apps/api` 与 `apps/mcp`（实现于 `unilike.api` / `unilike.mcp`）只负责传输、上下文建立、校验和错误映射。`identity` 验证 owner、actor、writer、权限与确认，先限定可读集合再做计数、连接、排序和翻页。适配器向核心传入已过滤 DTO。
+- `apps/api` 与 `apps/mcp`（实现于 `yescue.api` / `yescue.mcp`）只负责传输、上下文建立、校验和错误映射。`identity` 验证 owner、actor、writer、权限与确认，先限定可读集合再做计数、连接、排序和翻页。适配器向核心传入已过滤 DTO。
 - `database/migrations` 由单独命令执行，两个入口核对版本和同一个绝对路径。SQLAlchemy 每次请求一个会话；本地 SQLite 每连接启用外键、busy_timeout，初始化 WAL，写事务短小。写锁等待超限返回 `BUSY`。禁止事务跨网络或人工确认。
 - FastAPI 仅一个本地进程负责导入与 Web 会话。重启标记遗留运行批次 interrupted。MCP 可独立读库，确认写入需要 Web。Pytest、Playwright 分别验证领域、接口和实际交互。
 - 模块测试：优先对 `objects` / `endorsements` / `profile` / `graph` / `discovery` 做无传输层单测；接口层测鉴权与映射，不重复领域断言。
@@ -146,7 +146,7 @@ flowchart TD
 
 ## Event-Driven 路径（状态 + 事件，非 Kafka）
 
-普通 Like 表「插入即赞、删除即取消」无法支撑历史价值研究。UniLike 在**同一数据库事务**内维护：
+普通 Like 表「插入即赞、删除即取消」无法支撑历史价值研究。YesCue 在**同一数据库事务**内维护：
 
 ```mermaid
 flowchart TD

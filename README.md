@@ -1,10 +1,20 @@
-# UniLike
+# <img src="apps/web/src/app/icon.svg" width="36" alt=""> YesCue
 
 **Endorse Everything.**  
 **Discover What Matters.**  
-**Give AI Access to Human Judgment.**
+**Every Yes Is a Signal.**
 
-Local-first **Early Discovery** for people and agents: find projects a specific circle already cares about while overall heat is still low.
+You remember starring a project. Do you remember why you trusted it?
+
+YesCue turns private judgments into a research trail you can search from your browser or a trusted MCP client. Import public GitHub Stars as interest signals. Record your own reasons separately. Ask your assistant to find the evidence behind a decision.
+
+**Our vision** · The Human Value Network for AI.
+
+![YesCue — You starred it. Remember why?](docs/vnext/launch/yescue-social.png)
+
+[Download the offline product tour](docs/vnext/launch/YesCue.html) and open it in your browser. The interactive prototype uses sample data and makes no requests to your account.
+
+**Preview limitations** · Direct endorsements of GitHub repository URLs still need verified identity resolution. Use ordinary web links for the endorsement walkthrough. Keep experimental peer inputs in an isolated test database. [Known issues and release checks](docs/vnext/ACCEPTANCE_CRITERIA.md)
 
 ```text
 Open-source tool  →  Value relationship network  →  Value discovery engine
@@ -33,7 +43,7 @@ Core ranking uses Jaccard / Cosine — **no LLM on the discovery path**. Scores 
 
 ```powershell
 uv sync --extra dev
-uv run python -m unilike.api
+uv run python -m yescue.api
 
 # another terminal
 cd apps\web

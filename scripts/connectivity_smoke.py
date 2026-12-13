@@ -11,9 +11,9 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
-WEB = os.environ.get("UNILIKE_WEB_ORIGIN", "http://127.0.0.1:3000").rstrip("/")
-API = os.environ.get("UNILIKE_API_ORIGIN", "http://127.0.0.1:8765").rstrip("/")
-PAIRING = os.environ.get("UNILIKE_PAIRING_CODE", "").strip()
+WEB = os.environ.get("YESCUE_WEB_ORIGIN", "http://127.0.0.1:3000").rstrip("/")
+API = os.environ.get("YESCUE_API_ORIGIN", "http://127.0.0.1:8765").rstrip("/")
+PAIRING = os.environ.get("YESCUE_PAIRING_CODE", "").strip()
 E2E_DB = Path(__file__).resolve().parents[1] / "apps" / "web" / ".e2e" / "e2e.sqlite3"
 
 
@@ -60,21 +60,21 @@ def resolve_pairing() -> str:
     path = os.path.abspath(path)
     if os.path.isfile(path):
         return open(path, encoding="utf-8").read().strip()
-    raise SystemExit("Set UNILIKE_PAIRING_CODE or write apps/web/.e2e/pairing.txt")
+    raise SystemExit("Set YESCUE_PAIRING_CODE or write apps/web/.e2e/pairing.txt")
 
 
 def seed_github_known_set(db_path: Path) -> None:
     """Seed overlapping Stars so collaborative CF can recommend project-e."""
     from uuid import UUID
 
-    from unilike.db.engine import create_session_factory, make_engine
-    from unilike.discovery.peers import PeerService
-    from unilike.endorsements import EndorsementService
-    from unilike.identity.context import AccessContext
-    from unilike.objects import ObjectService
-    from unilike.timeutil import utcnow
+    from yescue.db.engine import create_session_factory, make_engine
+    from yescue.discovery.peers import PeerService
+    from yescue.endorsements import EndorsementService
+    from yescue.identity.context import AccessContext
+    from yescue.objects import ObjectService
+    from yescue.timeutil import utcnow
     from sqlalchemy import select
-    from unilike.db.models import Identity
+    from yescue.db.models import Identity
 
     engine = make_engine(db_path)
     factory = create_session_factory(engine)

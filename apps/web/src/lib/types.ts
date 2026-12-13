@@ -1,4 +1,4 @@
-/** Hand-maintained shapes aligned with UniLike Local API 0.1.0 (P1-04 OpenAPI). */
+/** Hand-maintained shapes aligned with YesCue Local API 0.1.0 (P1-04 OpenAPI). */
 
 export type ApiErrorBody = {
   error: {

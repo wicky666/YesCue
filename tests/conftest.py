@@ -12,11 +12,11 @@ import pytest
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from unilike.db.engine import create_session_factory, make_engine
-from unilike.db.migrate import upgrade_head
-from unilike.db.seeds import seed_dimensions
-from unilike.identity import IdentityService, Scope, bootstrap_owner
-from unilike.identity.context import AccessContext
+from yescue.db.engine import create_session_factory, make_engine
+from yescue.db.migrate import upgrade_head
+from yescue.db.seeds import seed_dimensions
+from yescue.identity import IdentityService, Scope, bootstrap_owner
+from yescue.identity.context import AccessContext
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "mcp"
@@ -45,7 +45,7 @@ def load_json():
 
 @pytest.fixture
 def db_path(tmp_path: Path) -> Path:
-    path = tmp_path / "unilike-test.sqlite3"
+    path = tmp_path / "yescue-test.sqlite3"
     upgrade_head(database_path=path)
     return path
 

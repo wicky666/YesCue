@@ -8,9 +8,9 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from unilike.dto import EndorseInput, EndorsementRecord
-from unilike.errors import ErrorCode, ErrorResponse
-from unilike.schemas.mcp_tools import TOOL_NAMES, expand_tool_schema, validate_tool_payload
+from yescue.dto import EndorseInput, EndorsementRecord
+from yescue.errors import ErrorCode, ErrorResponse
+from yescue.schemas.mcp_tools import TOOL_NAMES, expand_tool_schema, validate_tool_payload
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "mcp"
 
@@ -35,7 +35,7 @@ def test_rejects_forged_owner_id() -> None:
     payload = json.loads(
         (FIXTURES / "invalid" / "endorse_with_owner_id.json").read_text(encoding="utf-8")
     )
-    result = validate_tool_payload("unilike_endorse", "inputSchema", payload)
+    result = validate_tool_payload("yescue_endorse", "inputSchema", payload)
     assert not result.ok
 
 
@@ -45,7 +45,7 @@ def test_rejects_client_supplied_source_type() -> None:
             encoding="utf-8"
         )
     )
-    result = validate_tool_payload("unilike_endorse", "inputSchema", payload)
+    result = validate_tool_payload("yescue_endorse", "inputSchema", payload)
     assert not result.ok
     with pytest.raises(ValidationError):
         EndorseInput.model_validate(payload)
@@ -57,7 +57,7 @@ def test_rejects_illegal_dimension() -> None:
             encoding="utf-8"
         )
     )
-    result = validate_tool_payload("unilike_endorse", "inputSchema", payload)
+    result = validate_tool_payload("yescue_endorse", "inputSchema", payload)
     assert not result.ok
     with pytest.raises(ValidationError):
         EndorseInput.model_validate(payload)
@@ -69,7 +69,7 @@ def test_rejects_non_private_visibility() -> None:
             encoding="utf-8"
         )
     )
-    result = validate_tool_payload("unilike_get", "outputSchema", payload)
+    result = validate_tool_payload("yescue_get", "outputSchema", payload)
     assert not result.ok
     with pytest.raises(ValidationError):
         EndorsementRecord.model_validate(payload)
@@ -79,7 +79,7 @@ def test_rejects_search_limit_over_max() -> None:
     payload = json.loads(
         (FIXTURES / "invalid" / "search_limit_too_high.json").read_text(encoding="utf-8")
     )
-    result = validate_tool_payload("unilike_search", "inputSchema", payload)
+    result = validate_tool_payload("yescue_search", "inputSchema", payload)
     assert not result.ok
 
 

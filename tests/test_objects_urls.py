@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from unilike.domain_errors import Conflict, InvalidArgument, ObjectUnresolved
-from unilike.objects import ObjectService, normalize_http_url
-from unilike.objects.service import github_canonical_key, github_full_name_alias
+from yescue.domain_errors import Conflict, InvalidArgument, ObjectUnresolved
+from yescue.objects import ObjectService, normalize_http_url
+from yescue.objects.service import github_canonical_key, github_full_name_alias
 
 
 def test_github_rename_keeps_same_object(db_session) -> None:
@@ -97,5 +97,5 @@ def test_alias_conflict_refuses_merge(db_session) -> None:
             objects.resolve_alias(github_full_name_alias("acme/two")).id,
             github_full_name_alias("acme/one"),
             source="github",
-            at=__import__("unilike.timeutil", fromlist=["utcnow"]).utcnow(),
+            at=__import__("yescue.timeutil", fromlist=["utcnow"]).utcnow(),
         )

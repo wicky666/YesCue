@@ -1,5 +1,7 @@
 # 项目接续点
 
+2026-12-13 · D027 · **YesCue**。品牌迁移位于本地 `codex/yescue-brand`，GitHub 仓库更名完成，未推送。[Founder 评审](../../vnext/PRODUCT_STRATEGY_VNEXT.md) · [复测与迁移说明](../../vnext/TECHNICAL_REVIEW.md) · [阻断项](../../vnext/ACCEPTANCE_CRITERIA.md)。下一步确认 VNext 开发范围。以下为改名前的阶段记录。
+
 2026-12-13 · D019–**D026** · Discover CF 已落地；商业架构系列决策（单体、语言、模型、事件、四引擎、MCP、成本）已落档。
 
 | 项目 | 当前记录 |

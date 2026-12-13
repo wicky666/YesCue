@@ -8,7 +8,7 @@
 | 项 | 内容 |
 | --- | --- |
 | 算法 | `discover-personal-v2`：时间窗、max_stars、indie 启发式、商业研究标记 |
-| MCP | 第 6 工具 `unilike_discover` |
+| MCP | 第 6 工具 `yescue_discover` |
 | REST | `GET /v1/discover` 默认对齐上述过滤器 |
 | Web | Discover 页可调天数 / Stars / indie / 商业研究 |
 | 文档 | [AGENT_CAPABILITIES](../../intent/AGENT_CAPABILITIES.md) |

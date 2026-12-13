@@ -1,4 +1,4 @@
-# UniLike Project Genesis · 初始化评审报告
+# YesCue Project Genesis · 初始化评审报告
 
 2026-12-12 · 面向 Founder 与 ChatGPT · Phase 0 已交付，G0 已批准
 
@@ -10,7 +10,7 @@
 
 | 工作 | 产物与结论 |
 | --- | --- |
-| P0-01 初始化 | 在空目录建立本地 main 仓库，保留[创始纪要](../../UNILIKE_SESSION_CONTEXT.md)原始字节。建立 apps/api、apps/mcp、apps/web、core 四个领域目录、database/migrations、integrations/github 和 tests。目录用于交接，应用代码从 P1 开始 |
+| P0-01 初始化 | 在空目录建立本地 main 仓库，保留[创始纪要](../../YESCUE_SESSION_CONTEXT.md)原始字节。建立 apps/api、apps/mcp、apps/web、core 四个领域目录、database/migrations、integrations/github 和 tests。目录用于交接，应用代码从 P1 开始 |
 | P0-02 调研 | [11 个仓库的固定快照](../../evidence/OPEN_SOURCE_RESEARCH.md)，包括许可证据、代码路径、提交活动与借鉴限制 |
 | P0-03 方案 | [愿景](../../intent/PRODUCT_VISION.md)、[PRD](../../requirements/PRD.md)、[架构](../../design/ARCHITECTURE.md)、[模型](../../design/DATA_MODEL.md)、[REST](../../design/API_SPEC.md)、[五工具 MCP](../../design/MCP_SPEC.md)、[决策日志](../../decisions/DECISIONS.md) |
 | P0-04 执行 | [DOC 导航](../../README.md)、[角色](../../../AGENTS.md)、[Cursor 提示词](../../../START-HERE.md)、[路线图](../../../ROADMAP.md)、[WBS 索引](../../../TASKS.md)、[验收手册](../ACCEPTANCE.md)、[状态](PROJECT-STATUS.md) |
@@ -43,7 +43,7 @@
 ```powershell
 git status --short --branch
 git remote -v
-Get-FileHash docs/UNILIKE_SESSION_CONTEXT.md
+Get-FileHash docs/YESCUE_SESSION_CONTEXT.md
 uv python find 3.12 --offline --no-cache
 .\scripts\check-genesis.cmd
 ```

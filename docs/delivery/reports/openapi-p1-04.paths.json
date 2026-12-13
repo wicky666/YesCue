@@ -1,6 +1,6 @@
 {
   "openapi": "3.1.0",
-  "title": "UniLike Local API",
+  "title": "YesCue Local API",
   "version": "0.1.0",
   "paths": [
     "/healthz",

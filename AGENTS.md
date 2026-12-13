@@ -1,4 +1,4 @@
-# UniLike 协作约定
+# YesCue 协作约定
 
 2026-12-12 Founder 已批准 G0，授权 Cursor 开展本地 Phase 1 开发，见决策 D017。2026-12-13 D018 确认 Open Core 与商业方向（非实现授权）。按 PROJECT-STATUS 与 P1 WBS 接续，完成 G1 验收后提交评审。历史报告和示例提示词只作背景。产品对外叙事见 README 与 `docs/intent/COMMERCIAL.md`。
 
@@ -8,7 +8,7 @@
 
 ## 领取任务
 
-1. 通读[创始纪要](docs/UNILIKE_SESSION_CONTEXT.md)，再看[决策日志](docs/decisions/DECISIONS.md)、[PRD](docs/requirements/PRD.md)、[架构](docs/design/ARCHITECTURE.md)、[数据模型](docs/design/DATA_MODEL.md)、[REST](docs/design/API_SPEC.md)、[MCP](docs/design/MCP_SPEC.md) 和[任务表](TASKS.md)。以 Founder 最新明确决策为准，变更记入日志并同步受影响的契约与验收。
+1. 通读[创始纪要](docs/YESCUE_SESSION_CONTEXT.md)，再看[决策日志](docs/decisions/DECISIONS.md)、[PRD](docs/requirements/PRD.md)、[架构](docs/design/ARCHITECTURE.md)、[数据模型](docs/design/DATA_MODEL.md)、[REST](docs/design/API_SPEC.md)、[MCP](docs/design/MCP_SPEC.md) 和[任务表](TASKS.md)。以 Founder 最新明确决策为准，变更记入日志并同步受影响的契约与验收。
 2. 先检查 `git status --short --branch`。每项任务只有一名负责人，优先用独立分支。协调 WBS 的编辑顺序，保留他人的改动。接口差异先写出最小请求、预期响应与兼容影响，再由契约负责人修订。
 3. 完成时更新任务状态、实际文件、执行命令、结果、未验证项和下一步。按 fixture、真实服务、真实用户证据分别记录，失败或受阻保留原因。设计文档中文为主，公开 README、代码与标识符用英文。
 

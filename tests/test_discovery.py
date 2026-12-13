@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from unilike.discovery.filters import DiscoverQuery, is_indie_candidate
-from unilike.discovery.known import build_known_set
-from unilike.discovery.score import jaccard, score_candidate
-from unilike.discovery.service import DiscoverService
-from unilike.endorsements import EndorsementService
-from unilike.objects import ObjectService
-from unilike.timeutil import utcnow
+from yescue.discovery.filters import DiscoverQuery, is_indie_candidate
+from yescue.discovery.known import build_known_set
+from yescue.discovery.score import jaccard, score_candidate
+from yescue.discovery.service import DiscoverService
+from yescue.endorsements import EndorsementService
+from yescue.objects import ObjectService
+from yescue.timeutil import utcnow
 
 
 def test_jaccard_and_score_deterministic() -> None:

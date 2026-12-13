@@ -1,4 +1,4 @@
-"""Start UniLike API for Playwright with a temp DB and publish pairing code."""
+"""Start YesCue API for Playwright with a temp DB and publish pairing code."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import uvicorn
 
-from unilike.api.app import create_app
+from yescue.api.app import create_app
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE_DIR = ROOT / "apps" / "web" / ".e2e"
@@ -25,12 +25,12 @@ def main() -> None:
         if side.exists():
             side.unlink()
 
-    os.environ["UNILIKE_DATABASE_PATH"] = str(DB_FILE)
+    os.environ["YESCUE_DATABASE_PATH"] = str(DB_FILE)
     app = create_app(database_path=DB_FILE)
     PAIRING_FILE.write_text(app.state.pairing_code, encoding="utf-8")
     CONFIRM_FILE.write_text(app.state.confirm_code, encoding="utf-8")
-    host = os.environ.get("UNILIKE_API_HOST", "127.0.0.1")
-    port = int(os.environ.get("UNILIKE_API_PORT", "8765"))
+    host = os.environ.get("YESCUE_API_HOST", "127.0.0.1")
+    port = int(os.environ.get("YESCUE_API_PORT", "8765"))
     print(f"E2E API pairing code written to {PAIRING_FILE}", flush=True)
     uvicorn.run(app, host=host, port=port, log_level="warning")
 

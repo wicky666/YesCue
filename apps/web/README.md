@@ -1,4 +1,4 @@
-# UniLike Web
+# YesCue Web
 
 Local Next.js dashboard for the personal endorsement vault.
 

@@ -7,10 +7,10 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from unilike.domain_errors import Forbidden
-from unilike.endorsements import EndorsementService
-from unilike.identity import IdentityService, Scope
-from unilike.identity.context import AccessContext
+from yescue.domain_errors import Forbidden
+from yescue.endorsements import EndorsementService
+from yescue.identity import IdentityService, Scope
+from yescue.identity.context import AccessContext
 
 
 def test_owner_isolation_get_search_export(db_session, owner_web_context) -> None:

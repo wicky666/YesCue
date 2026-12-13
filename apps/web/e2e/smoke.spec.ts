@@ -22,7 +22,7 @@ function readPairing(): string {
   throw new Error(`Missing pairing file at ${pairingPath}`);
 }
 
-test.describe("UniLike web smoke", () => {
+test.describe("YesCue web smoke", () => {
   test("pair, navigate four pages, endorse URL", async ({ page }) => {
     const consoleErrors: string[] = [];
     page.on("pageerror", (err) => consoleErrors.push(String(err)));
@@ -32,7 +32,7 @@ test.describe("UniLike web smoke", () => {
 
     const code = readPairing();
     await page.addInitScript(() => {
-      window.localStorage.setItem("unilike.locale", "en");
+      window.localStorage.setItem("yescue.locale", "en");
     });
     await page.goto("/");
     await expect(page.getByTestId("pairing-code")).toBeVisible();

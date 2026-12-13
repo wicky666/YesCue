@@ -16,7 +16,7 @@
 ## 安装
 
 ```powershell
-cd D:\Git_Workspace\UniLike
+cd D:\Git_Workspace\YesCue
 .\scripts\check-genesis.cmd
 uv sync --frozen --extra dev
 npm.cmd --prefix apps\web ci
@@ -24,16 +24,16 @@ npm.cmd --prefix apps\web ci
 
 复制 `.env.example` 为 `.env`（勿提交）。按需设置：
 
-- `UNILIKE_DATABASE_PATH` — 默认项目 `.local\unilike.sqlite3`
-- `UNILIKE_GITHUB_TOKEN` — 只读，仅导入进程
-- `UNILIKE_MCP_TOKEN` — MCP 客户端密钥（来自 Web 签发，勿入库）
+- `YESCUE_DATABASE_PATH` — 默认项目 `.local\yescue.sqlite3`
+- `YESCUE_GITHUB_TOKEN` — 只读，仅导入进程
+- `YESCUE_MCP_TOKEN` — MCP 客户端密钥（来自 Web 签发，勿入库）
 
 ## 启动
 
 终端 A（API，打印 pairing / confirm code）：
 
 ```powershell
-uv run unilike-api
+uv run yescue-api
 ```
 
 终端 B（Web，`127.0.0.1:3000`）：
@@ -44,20 +44,20 @@ npm.cmd --prefix apps\web run dev
 
 浏览器打开 `http://127.0.0.1:3000`，粘贴配对码。
 
-MCP：`uv run unilike-mcp`，配置见 [MCP_LOCAL_CLIENT.md](MCP_LOCAL_CLIENT.md)。
+MCP：`uv run yescue-mcp`，配置见 [MCP_LOCAL_CLIENT.md](MCP_LOCAL_CLIENT.md)。
 
 ## 升级
 
 ```powershell
 uv sync --frozen --extra dev
-uv run unilike-db upgrade
+uv run yescue-db upgrade
 npm.cmd --prefix apps\web ci
 npm.cmd --prefix apps\web run build
 ```
 
 ## 停止
 
-结束 `unilike-api` / `unilike-mcp` / `next` 进程。无系统服务。
+结束 `yescue-api` / `yescue-mcp` / `next` 进程。无系统服务。
 
 ## 导出与卸载
 

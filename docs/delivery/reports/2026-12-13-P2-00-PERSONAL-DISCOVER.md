@@ -10,7 +10,7 @@
 | 层 | 内容 |
 | --- | --- |
 | 算法 | 已知集（Star+认可）排除；主题 Jaccard + 语言加成；`personal_match` 解释 |
-| 候选 | 本人 `UNILIKE_GITHUB_TOKEN` 限流 GitHub Search（按画像 Top topics） |
+| 候选 | 本人 `YESCUE_GITHUB_TOKEN` 限流 GitHub Search（按画像 Top topics） |
 | API | `GET /v1/discover` |
 | Web | `/discover` 可点；侧栏启用「发现」 |
 | 测试 | `tests/test_discovery.py` |

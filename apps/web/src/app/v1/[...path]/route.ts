@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const API_ORIGIN = process.env.UNILIKE_API_ORIGIN ?? "http://127.0.0.1:8765";
+const API_ORIGIN = process.env.YESCUE_API_ORIGIN ?? "http://127.0.0.1:8765";
 
 async function proxy(request: NextRequest, pathSegments: string[]) {
   const suffix = pathSegments.join("/");

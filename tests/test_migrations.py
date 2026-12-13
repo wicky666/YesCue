@@ -8,12 +8,12 @@ import pytest
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import IntegrityError
 
-from unilike.db.engine import create_session_factory, make_engine
-from unilike.db.migrate import downgrade_base, upgrade_head
-from unilike.db.models import Identity, ObjectAlias, ObjectRow
-from unilike.db.seeds import seed_dimensions
-from unilike.identity import bootstrap_owner
-from unilike.timeutil import utcnow
+from yescue.db.engine import create_session_factory, make_engine
+from yescue.db.migrate import downgrade_base, upgrade_head
+from yescue.db.models import Identity, ObjectAlias, ObjectRow
+from yescue.db.seeds import seed_dimensions
+from yescue.identity import bootstrap_owner
+from yescue.timeutil import utcnow
 
 
 def test_upgrade_downgrade_reupgrade(tmp_path: Path) -> None:
@@ -120,7 +120,7 @@ def test_reject_cross_owner_credential_writer(db_session) -> None:
         )
     )
     db_session.flush()
-    from unilike.db.models import Credential
+    from yescue.db.models import Credential
 
     db_session.add(
         Credential(

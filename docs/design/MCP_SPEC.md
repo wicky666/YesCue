@@ -33,12 +33,12 @@
 
 | 工具 | 输入与成功结果 | 权限、副作用与主要错误 |
 | --- | --- | --- |
-| unilike_endorse | object_id 或 url 二选一，expected_version、idempotency_key，维度和理由可选。返回关系 ID、提交版本、当前状态、是否重放 | request_write 加逐次批准。创建、覆盖或恢复本 Agent 的关系。歧义 OBJECT_UNRESOLVED、版本 CONFLICT |
-| unilike_revoke | endorsement_id、expected_version、idempotency_key，返回同上 | request_write 加逐次批准。仅撤回自己受托写入的关系。其他来源 FORBIDDEN |
-| unilike_get | endorsement_id → 单条 record，含对象、来源、维度、理由、状态和时间 | read，本人含已撤回，越界或不存在统一 NOT_FOUND |
-| unilike_search | 可选 object_id、q、dimension、source_type、status、from、to、limit、cursor → items、next_cursor、as_of | read，只读，坏游标 INVALID_CURSOR |
-| unilike_get_profile | 可选 source_type、from、to → 主题、语言、月份、缺失、样本、证据、范围、时间和算法版本 | read，只读，全量聚合，空集返回 0 和空数组，非法时间 INVALID_ARGUMENT |
-| unilike_discover | 可选 mode（auto\|personal\|collaborative）、limit、created_within_days（默认 30）、max_stars（默认 500）、prefer_indie、commercial_research、min_score、min_similarity → status、mode、items、similar_peers?、query?、unavailable | read。`personal`：`data_scope=personal_match`。`collaborative`：授权同伴 Jaccard/Cosine，`data_scope=authorized_peers`，无 LLM。`auto`：有同伴则协同。缺画像 / Token / 同伴 / 候选时 status 明示。**禁止**伪造未授权群体共识 |
+| yescue_endorse | object_id 或 url 二选一，expected_version、idempotency_key，维度和理由可选。返回关系 ID、提交版本、当前状态、是否重放 | request_write 加逐次批准。创建、覆盖或恢复本 Agent 的关系。歧义 OBJECT_UNRESOLVED、版本 CONFLICT |
+| yescue_revoke | endorsement_id、expected_version、idempotency_key，返回同上 | request_write 加逐次批准。仅撤回自己受托写入的关系。其他来源 FORBIDDEN |
+| yescue_get | endorsement_id → 单条 record，含对象、来源、维度、理由、状态和时间 | read，本人含已撤回，越界或不存在统一 NOT_FOUND |
+| yescue_search | 可选 object_id、q、dimension、source_type、status、from、to、limit、cursor → items、next_cursor、as_of | read，只读，坏游标 INVALID_CURSOR |
+| yescue_get_profile | 可选 source_type、from、to → 主题、语言、月份、缺失、样本、证据、范围、时间和算法版本 | read，只读，全量聚合，空集返回 0 和空数组，非法时间 INVALID_ARGUMENT |
+| yescue_discover | 可选 mode（auto\|personal\|collaborative）、limit、created_within_days（默认 30）、max_stars（默认 500）、prefer_indie、commercial_research、min_score、min_similarity → status、mode、items、similar_peers?、query?、unavailable | read。`personal`：`data_scope=personal_match`。`collaborative`：授权同伴 Jaccard/Cosine，`data_scope=authorized_peers`，无 LLM。`auto`：有同伴则协同。缺画像 / Token / 同伴 / 候选时 status 明示。**禁止**伪造未授权群体共识 |
 
 单条与聚合无分页。search 默认 active，limit 默认 20，上限 100。q 对标题、URL、理由执行转义后的字面子串匹配，各条件 AND，时间按 occurred_at 的 UTC [from,to)，from 必须早于 to。按 updated_at、ID 降序，游标绑定主体、筛选、末行键和数据修订号，采用本地签名防篡改。授权或数据变化使游标失效，客户端重查首页。只对命中行展示必要证据。
 
@@ -54,15 +54,15 @@
 以下合成 ID 仅用于格式测试。实际调用时 arguments 为 inputSchema 对应的值。
 
 ```json
-{"unilike_endorse":{"inputSchema":{"object_id":"00000000-0000-4000-8000-000000000001","expected_version":0,"dimensions":["worth_studying"],"reason":"验证离线导入","idempotency_key":"00000000-0000-4000-8000-000000000002"}}}
+{"yescue_endorse":{"inputSchema":{"object_id":"00000000-0000-4000-8000-000000000001","expected_version":0,"dimensions":["worth_studying"],"reason":"验证离线导入","idempotency_key":"00000000-0000-4000-8000-000000000002"}}}
 ```
 
 ```json
-{"unilike_endorse":{"outputSchema":{"endorsement_id":"00000000-0000-4000-8000-000000000003","result_version":1,"status":"active","replayed":false}}}
+{"yescue_endorse":{"outputSchema":{"endorsement_id":"00000000-0000-4000-8000-000000000003","result_version":1,"status":"active","replayed":false}}}
 ```
 
 ```json
-{"unilike_search":{"inputSchema":{"source_type":"user_directed_agent","dimension":"worth_studying","limit":10}}}
+{"yescue_search":{"inputSchema":{"source_type":"user_directed_agent","dimension":"worth_studying","limit":10}}}
 ```
 
-`unilike_discover` 支持个人匹配与授权同伴协同过滤（图示：你 ↔ 用户 B/C ↔ 项目）。同伴语料经 REST `POST /v1/discovery/peers` 写入；MCP 暂不提供 peer 写工具。`get_value_consensus`、`get_discoverer_rank`、`get_interest_trends` 等仍需更大规模授权网络；响应 `unavailable` / `insufficient_peers` 会列出原因。见 [AGENT_CAPABILITIES](../intent/AGENT_CAPABILITIES.md)。
+`yescue_discover` 支持个人匹配与授权同伴协同过滤（图示：你 ↔ 用户 B/C ↔ 项目）。同伴语料经 REST `POST /v1/discovery/peers` 写入；MCP 暂不提供 peer 写工具。`get_value_consensus`、`get_discoverer_rank`、`get_interest_trends` 等仍需更大规模授权网络；响应 `unavailable` / `insufficient_peers` 会列出原因。见 [AGENT_CAPABILITIES](../intent/AGENT_CAPABILITIES.md)。

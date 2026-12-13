@@ -13,13 +13,13 @@ import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from unilike.db.engine import create_session_factory, make_engine
-from unilike.db.migrate import upgrade_head
-from unilike.db.seeds import seed_dimensions
-from unilike.endorsements import EndorsementService, WriteRequestService
-from unilike.identity import IdentityService, Scope, bootstrap_owner
-from unilike.mcp.runtime import McpRuntime, tool_get, tool_profile, tool_search
-from unilike.objects import ObjectService
+from yescue.db.engine import create_session_factory, make_engine
+from yescue.db.migrate import upgrade_head
+from yescue.db.seeds import seed_dimensions
+from yescue.endorsements import EndorsementService, WriteRequestService
+from yescue.identity import IdentityService, Scope, bootstrap_owner
+from yescue.mcp.runtime import McpRuntime, tool_get, tool_profile, tool_search
+from yescue.objects import ObjectService
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -67,12 +67,12 @@ async def test_unknown_token_rejected(tmp_path: Path) -> None:
     db = tmp_path / "mcp.sqlite3"
     _boot_db(db)
     env = os.environ.copy()
-    env["UNILIKE_DATABASE_PATH"] = str(db)
-    env["UNILIKE_MCP_TOKEN"] = "not-a-real-secret"
+    env["YESCUE_DATABASE_PATH"] = str(db)
+    env["YESCUE_MCP_TOKEN"] = "not-a-real-secret"
     env["PYTHONPATH"] = str(ROOT / "src")
     params = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "unilike.mcp.server"],
+        args=["-m", "yescue.mcp.server"],
         cwd=str(tmp_path),
         env=env,
     )
@@ -81,7 +81,7 @@ async def test_unknown_token_rejected(tmp_path: Path) -> None:
             await session.initialize()
             result = await _call_tool(
                 session,
-                "unilike_search",
+                "yescue_search",
                 {"limit": 5},
             )
             assert result.is_error
@@ -129,13 +129,13 @@ async def test_rest_mcp_read_parity_and_revoke_auth(tmp_path: Path) -> None:
 
     runtime = McpRuntime(db)
     # Inject token for in-process calls
-    os.environ["UNILIKE_MCP_TOKEN"] = secret
+    os.environ["YESCUE_MCP_TOKEN"] = secret
     try:
         got = tool_get(runtime, endorsement_id)
         searched = tool_search(runtime, limit=10)
         profile = tool_profile(runtime)
     finally:
-        os.environ.pop("UNILIKE_MCP_TOKEN", None)
+        os.environ.pop("YESCUE_MCP_TOKEN", None)
 
     assert got["endorsement_id"] == endorsement_id
     assert got["source_type"] == "human_direct"
@@ -145,12 +145,12 @@ async def test_rest_mcp_read_parity_and_revoke_auth(tmp_path: Path) -> None:
 
     # STDIO path
     env = os.environ.copy()
-    env["UNILIKE_DATABASE_PATH"] = str(db)
-    env["UNILIKE_MCP_TOKEN"] = secret
+    env["YESCUE_DATABASE_PATH"] = str(db)
+    env["YESCUE_MCP_TOKEN"] = secret
     env["PYTHONPATH"] = str(ROOT / "src")
     params = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "unilike.mcp.server"],
+        args=["-m", "yescue.mcp.server"],
         cwd=str(tmp_path),
         env=env,
     )
@@ -158,7 +158,7 @@ async def test_rest_mcp_read_parity_and_revoke_auth(tmp_path: Path) -> None:
         async with ClientSession(read, write) as client:
             await client.initialize()
             result = await _call_tool(
-                client, "unilike_get", {"endorsement_id": endorsement_id}
+                client, "yescue_get", {"endorsement_id": endorsement_id}
             )
             assert not result.is_error
             # structured or text
@@ -171,7 +171,7 @@ async def test_rest_mcp_read_parity_and_revoke_auth(tmp_path: Path) -> None:
             # Agent cannot revoke human_direct
             denied = await _call_tool(
                 client,
-                "unilike_revoke",
+                "yescue_revoke",
                 {
                     "endorsement_id": endorsement_id,
                     "expected_version": 1,
@@ -191,12 +191,12 @@ async def test_endorse_approval_flow_and_replay(tmp_path: Path) -> None:
     key = str(uuid4())
 
     env = os.environ.copy()
-    env["UNILIKE_DATABASE_PATH"] = str(db)
-    env["UNILIKE_MCP_TOKEN"] = secret
+    env["YESCUE_DATABASE_PATH"] = str(db)
+    env["YESCUE_MCP_TOKEN"] = secret
     env["PYTHONPATH"] = str(ROOT / "src")
     params = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "unilike.mcp.server"],
+        args=["-m", "yescue.mcp.server"],
         cwd=str(tmp_path),
         env=env,
     )
@@ -206,7 +206,7 @@ async def test_endorse_approval_flow_and_replay(tmp_path: Path) -> None:
             await client.initialize()
             pending = await _call_tool(
                 client,
-                "unilike_endorse",
+                "yescue_endorse",
                 {
                     "idempotency_key": key,
                     "expected_version": 0,
@@ -238,7 +238,7 @@ async def test_endorse_approval_flow_and_replay(tmp_path: Path) -> None:
 
             ok = await _call_tool(
                 client,
-                "unilike_endorse",
+                "yescue_endorse",
                 {
                     "idempotency_key": key,
                     "expected_version": 0,
@@ -255,7 +255,7 @@ async def test_endorse_approval_flow_and_replay(tmp_path: Path) -> None:
 
             replay = await _call_tool(
                 client,
-                "unilike_endorse",
+                "yescue_endorse",
                 {
                     "idempotency_key": key,
                     "expected_version": 0,
@@ -272,7 +272,7 @@ async def test_endorse_approval_flow_and_replay(tmp_path: Path) -> None:
             # Changed params with same key after consume -> conflict
             conflict = await _call_tool(
                 client,
-                "unilike_endorse",
+                "yescue_endorse",
                 {
                     "idempotency_key": key,
                     "expected_version": 0,

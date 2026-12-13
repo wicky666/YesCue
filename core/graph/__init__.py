@@ -1,1 +1,1 @@
-"""Graph package marker — implementation in unilike.graph."""
+"""Graph package marker — implementation in yescue.graph."""

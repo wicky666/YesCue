@@ -1,6 +1,6 @@
 # Contributing
 
-UniLike is a small Open Core product. Please read [MAINTENANCE](docs/delivery/MAINTENANCE.md) first.
+YesCue is a small Open Core product. Please read [MAINTENANCE](docs/delivery/MAINTENANCE.md) first.
 
 ## Before a change
 

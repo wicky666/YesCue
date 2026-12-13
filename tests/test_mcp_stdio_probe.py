@@ -10,7 +10,7 @@ import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from unilike.schemas.mcp_tools import TOOL_NAMES
+from yescue.schemas.mcp_tools import TOOL_NAMES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,8 +20,8 @@ async def test_stdio_initialize_and_tools_list(
     temp_database_path: Path, tmp_path: Path
 ) -> None:
     env = os.environ.copy()
-    env["UNILIKE_DATABASE_PATH"] = str(temp_database_path)
-    env["UNILIKE_DATA_DIR"] = str(tmp_path / "data-should-not-hold-db")
+    env["YESCUE_DATABASE_PATH"] = str(temp_database_path)
+    env["YESCUE_DATA_DIR"] = str(tmp_path / "data-should-not-hold-db")
     env["PYTHONPATH"] = os.pathsep.join(
         [str(ROOT / "src"), env.get("PYTHONPATH", "")]
     ).rstrip(os.pathsep)
@@ -30,7 +30,7 @@ async def test_stdio_initialize_and_tools_list(
     # when pytest is launched via ``uv run``.
     params = StdioServerParameters(
         command=sys.executable,
-        args=["-m", "unilike.mcp.server"],
+        args=["-m", "yescue.mcp.server"],
         cwd=str(tmp_path / "client-cwd"),
         env=env,
     )
@@ -43,13 +43,13 @@ async def test_stdio_initialize_and_tools_list(
                 init, "serverInfo", None
             )
             assert server_info is not None
-            assert server_info.name == "unilike"
+            assert server_info.name == "yescue"
             assert server_info.version == "0.1.0"
             listed = await session.list_tools()
             names = sorted(tool.name for tool in listed.tools)
             assert names == sorted(TOOL_NAMES)
 
     # Temp DB was used; personal .local path under the repo must stay untouched.
-    personal_db = ROOT / ".local" / "unilike.sqlite3"
+    personal_db = ROOT / ".local" / "yescue.sqlite3"
     assert not personal_db.exists()
     assert temp_database_path.exists()

@@ -7,10 +7,10 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 图算法 | `unilike.graph.similarity`（Jaccard、二值 Cosine）+ `collaborative_recommend` |
+| 图算法 | `yescue.graph.similarity`（Jaccard、二值 Cosine）+ `collaborative_recommend` |
 | 持久化 | 迁移 `20261213_0003`：`discovery_peers` / `discovery_peer_objects` |
 | REST | `GET/POST/DELETE /v1/discovery/peers`；`GET /v1/discover?mode=auto\|personal\|collaborative` |
-| MCP | `unilike_discover` 同 mode；解释含支持同伴与 Jaccard 权重 |
+| MCP | `yescue_discover` 同 mode；解释含支持同伴与 Jaccard 权重 |
 | Web | Discover 模式切换 + 同伴 JSON 录入 / 撤销 |
 | 契约 | API_SPEC、DATA_MODEL、MCP_SPEC、AGENT_CAPABILITIES 已同步 |
 | 算法版本 | `discover-collaborative-v1`；`data_scope=authorized_peers` |

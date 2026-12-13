@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>YesCue · 研究工作台 / 离线原型</title>
+<style>
+*{box-sizing:border-box}body{--ink:#182925;--mut:#546663;--line:#dfe5e1;--green:#006550;background:#fcfcf9;color:var(--ink);margin:0;font:15px/1.65 "Segoe UI","Microsoft Yahei UI",sans-serif}
+button,textarea,input{font:inherit;color:inherit}button{background:none;cursor:pointer;min-height:44px;text-align:left;padding:8px 12px;border:1px solid transparent;border-radius:7px}button:hover,button[aria-current=true]{background:#e5eee9;color:#075c4b}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ae6300;outline-offset:2px}
+header,nav,.row,.actions,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:15px 5%;border-bottom:1px solid var(--line);justify-content:space-between;background:white}
+.brand{font-size:23px;font-weight:700;letter-spacing:-1px;gap:9px}
+nav{gap:3px}.demo{font-size:13px;color:#80441c}.demo:before{content:"●";margin-right:7px}main{width:min(1120px,90%);margin:56px auto 80px}
+h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(30px,3vw,42px);letter-spacing:-1px;line-height:1.28}h2{font-size:21px}h3{font-size:17px}small,.sub,footer{color:var(--mut)}small{font-size:13px}.eyebrow{font:600 12px/1.6 Consolas,monospace;color:var(--green);letter-spacing:1.8px;margin-bottom:15px}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:6%;margin-top:34px;border-top:2px solid var(--ink)}
+article,aside{padding:27px 0;min-width:0}aside{border-left:1px solid var(--line);padding-left:32px}aside p,aside small{font-size:14px}
+.item{display:flex;gap:16px;padding:22px 10px;width:100%;border-bottom:1px solid var(--line);border-radius:0;align-items:baseline}.item[aria-current=true]{box-shadow:inset 3px 0 var(--green);background:#eef5f0}.item span:nth-child(2){flex:1;min-width:0}.item b{display:block;font-size:19px;line-height:1.5;letter-spacing:-.3px;overflow-wrap:anywhere}.item small{display:block;margin-top:5px}.idx,kbd{font:13px Consolas,monospace;color:var(--mut)}kbd{border:1px solid #bcc8c1;padding:2px 5px;border-radius:4px}
+.primary,.primary:hover{background:var(--green);color:white;padding:10px 20px}.primary:hover{background:#004737}.outline{border-color:#b9c8c0}.actions{gap:7px;margin:20px 0 10px}.row{justify-content:space-between}hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.note{padding:14px 17px;background:#f0f3ed;margin:20px 0;border-left:3px solid #658976}.ok{color:var(--green);font-weight:600}
+textarea{width:100%;resize:vertical;padding:12px;border:1px solid #b9c8c0;border-radius:6px}label{display:block;padding:10px 0}input{accent-color:var(--green)}#msg{color:var(--green);min-height:25px;margin-top:16px}footer{border-top:1px solid var(--line);padding:16px 5%;font-size:13px}
+.report{background:#163d36;color:#fcfcf9;padding:36px;margin:0 0 16px;min-height:285px}.report .eyebrow{color:#b8d7c3}.report h2{font-size:32px;margin:20px 0 8px}.report p{color:#e5eee9}.report hr{border-color:#547468}.narrow{max-width:680px}button:disabled{opacity:.55;cursor:default}
+@media(max-width:875px){header{gap:10px}nav{order:3;width:100%}nav button{padding:8px;font-size:14px}main{margin-top:32px}.content{grid-template-columns:100%;gap:0}aside{border:0;border-top:1px solid var(--line);padding:22px 0}.item{gap:10px;padding:15px 10px}.item b{font-size:16px}.item small{font-size:13px}.report{padding:21px}.short{display:none}.actions{gap:2px}.item .idx{display:none}.demo{font-size:12px}article{padding:16px 0}}
+</style>
+<header><div class="brand"><svg aria-hidden="true" width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#203b33"/><g stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="31" r="20"/><path d="m22 31 7 7 13-15m1 20 10 10"/></g></svg>YesCue</div><nav aria-label="工作区"></nav><div class="demo">离线原型 · 全部为示例</div></header>
+<main><div id="screen"></div><div role="status" id="msg"></div></main>
+<footer>仅在此页模拟，刷新即重置。没有连接 GitHub、MCP 或本地数据库。项目名用于说明，推荐和行为均为虚构。</footer>
+<script>
+const $=s=>document.querySelector(s),pages=['发现','研究清单','兴趣报告','AI 连接','开始体验']
+const data=[
+['sissbruecker / linkding','自托管书签管理器，适合先试小规模迁移。','Python','自托管、书签','先试着导入十个书签，再看看能否原样导出。'],
+['linkwarden / linkwarden','关注链接存档和协作，适合多人评审。','TypeScript','自托管、稍后读','检查团队成员能看到哪些私有链接。'],
+['go-shiori / shiori','用命令行和网页管理书签。','Go','书签','在本机试一次离线检索。']]
+let page=0,i=0,hidden=new Set(),saved=new Map(),past=[],stage=0,ai=0,scope=false,report=false
+const button=(t,cmd,style='')=>'<button class="'+style+'" data-action="'+cmd+'">'+t+'</button>'
+const heading=(e,h,d)=>'<div class="eyebrow">'+e+'</div><h1 tabindex="-1">'+h+'</h1><p class="sub">'+d+'</p>'
+const split=(a,b)=>'<div class="content"><article>'+a+'</article><aside id="detail" tabindex="-1">'+b+'</aside></div>'
+function draw(note='',focus=''){
+$('nav').innerHTML=pages.map((x,n)=>'<button aria-current="'+(page===n)+'" data-action="p'+n+'">'+x+'</button>').join('')
+let html='',list=data.map((x,n)=>n).filter(n=>page===1?saved.has(n):!hidden.has(n)&&!saved.has(n))
+if(page<2){
+if(!list.includes(i))i=list[0]
+const lib=page===1, d=data[i]
+html=lib?heading('02 / LIBRARY','我的研究清单','单独保留你的判断，GitHub Star 仅作为兴趣线索。'):heading('01 / DISCOVER','值得研究的自托管工具','根据你标过星的 Karakeep 筛选。这里只展示你尚未记录的项目。')
+const rows=list.map((n,k)=>'<button class="item" aria-current="'+(i===n)+'" data-action="s'+n+'"><span class="idx">0'+(k+1)+'</span><span><b>'+data[n][0]+'</b>'+data[n][1]+'<small>'+data[n][2]+'　·　'+(lib?'本人认可 · 私有':data[n][3])+'</small></span><span>›</span></button>').join('')
+let detail=''
+if(d){detail='<div class="eyebrow">'+(lib?'PRIVATE / 仅自己可见':'EVIDENCE / 为什么推荐')+'</div><h2>'+d[0].split(' / ')[1]+'</h2>'
+if(lib)detail+='<p class="ok">本人认可 · 值得研究</p><label for="note">我的理由（可选）</label><textarea id="note" rows="3" maxlength="300" placeholder="在什么场景会用它？"></textarea><div class="actions">'+button('保存理由','note','primary')+button('撤销认可','undo','outline')+'</div>'
+else detail+='<p>它和 Karakeep 都涉及<b>'+d[3]+'</b>。这些线索来自项目标签。</p><div class="note"><strong>GitHub Star · 兴趣线索</strong><br>karakeep-app / karakeep<br><small>本次匹配没有使用他人评价。</small></div><h3>可以先验证</h3><p>'+d[4]+'</p><div class="actions">'+button('认可为值得研究','save','primary')+button('不相关','hide','outline')+'</div><small>仅自己可见，随时撤销。可稍后补充理由。</small>'
+}else detail='<h2>下一步</h2>'+button(lib?'去发现':'查看研究清单',lib?'p0':'p1','primary')
+html+=split('<div class="row"><h3>'+(lib?'已认可':'待判断')+' · '+list.length+'</h3><small class="short"><kbd>J</kbd> <kbd>K</kbd> 切换项目</small></div>'+(rows||'<p class="note">'+(lib?'还没有认可记录。':'这组已看完。没有更多可信候选。')+'</p>')+'<div class="row">'+(past.length?button('撤销上一步','back','outline'):'')+(!lib?button('查看已认可 · '+saved.size,'p1'):'')+'</div>',detail)
+}else if(page===2){
+html=heading('03 / INTERESTS','给兴趣留一张快照','GitHub DNA 记录这段时间的关注方向，不衡量专业水平。')+split('<section class="report"><div class="eyebrow">YESCUE / DEMO　 ·　 近 30 天</div><h2>我在研究自托管工具</h2><p>书签管理　 /　 稍后读</p><hr>'+(report?'兴趣来源 · GitHub Star':'示例数据 · 兴趣摘要')+'<br>兴趣不代表能力或推荐</section><small>完全虚构的样张。没有用户名、仓库名、理由或排名。</small>','<h2>选择导出范围</h2><label><input id="scope" type="checkbox" '+(scope?'checked':'')+'> 允许导出上方主题和时间段</label><label><input id="source" type="checkbox" '+(report?'checked':'')+'> 附带来源类型</label><hr><p>图片仅下载到本机。自行转发的副本无法远程撤回。</p><button class="primary" data-action="png" '+(!scope?'disabled':'')+'>下载示例 PNG</button>')
+}else if(page===3){
+html=heading('04 / MCP','让助手查询你的判断','先检查读取权限。写入需要额外授权和逐次审批。')+split('<h2>本机助手 · 模拟连接</h2><p>可读取私有认可与理由。请仅授予可信客户端。</p><div class="note">'+['尚未连接','只读检查通过 · 返回 1 条示例记录','请求写入 · 待你决定','已批准 · 等待客户端重试','写入完成 · 已标记为受指令 Agent','已拒绝 · 没有写入','此客户端已撤销'][ai]+'</div>'+([0,6].includes(ai)?button('模拟连接并测试只读','connect','primary'):button('撤销客户端','disconnect','outline')),['<h2>试着问</h2>我之前认可了哪些工具？请列出理由和来源。','<h2>需要写入？</h2><p>开启请求权限后，仍须你逐条确认。</p>'+button('模拟开启并发起请求','ask','primary'),'<h2>新增一条认可？</h2><p>本机助手 · 受指令 Agent<br>example.org/demo · 值得研究<br>原记录为空 · 仅自己可见<br>示例请求 10 分钟后过期</p>'+button('批准本次','approve','primary')+button('拒绝','deny'),'<p>客户端应使用相同的请求标识和内容重试。请勿创建第二条。</p>'+button('模拟原请求重试','retry','primary'),'<p>只产生 1 条模拟记录，未计入本人认可。</p>','<p>如需修改，请提交新的请求。</p>','<p>原凭据不再可用。</p>'][ai])
+}else{
+html=heading('00 / GET STARTED','下一次选工具，从你的判断开始。','先试三个示例，看看一颗 Star 如何帮你找到下一个值得研究的项目。')+split('<h2>无需账号或密钥</h2><p>从 Karakeep 出发，查看匹配理由，留下一条私有判断。</p>'+button('打开示例','p0','primary'),['<h2>使用我的数据</h2><p>在本机启动服务，核对地址后输入终端显示的一次性配对码。</p>'+button('模拟本机配对','pair','outline'),'<h2>确认导入范围</h2><p>示例账号 @demo · 仅公开仓库的 Star 与时间。生成私有兴趣线索，不替你认可。此原型不会读取凭据。</p>'+button('模拟确认导入','import','primary')+button('取消','cancel'),'<h2>导入完成</h2><p>1 条兴趣线索 · 0 条新增本人认可。获取新候选会向 GitHub 发送主题查询。</p>'+button('模拟允许并查看','p0','primary')][stage])
+}
+$('#screen').innerHTML=html
+if($('#note'))$('#note').value=saved.get(i)
+$('#msg').textContent=note
+if(focus)$(focus)?.focus()
+}
+function act(a){
+let n=+a.slice(1),note='',focus='h1'
+if(/^p\d/.test(a)){page=n;if(page===4)stage=0}
+else if(/^s\d/.test(a)){i=n;focus='#detail'}
+else if(a==='back'){let last=past.pop();i=last.i;hidden.delete(i);if(last.prev===undefined)saved.delete(i);else saved.set(i,last.prev);page=last.page;note='已撤销上一步'}
+else if(a==='note'){saved.set(i,$('#note').value);note='理由已保存到演示内存';focus='#note'}
+else if(['save','hide','undo'].includes(a)){past.push({i,page,prev:saved.get(i)});if(a==='save'){saved.set(i,'');note='已私有认可，可在研究清单中补充理由'}else if(a==='hide'){hidden.add(i);note='已隐藏，不会写入认可'}else{saved.delete(i);note='已撤销认可'}focus='[data-action=back]'}
+else if(a==='png'&&scope){
+let c=document.createElement('canvas');c.width=1200;c.height=630;let x=c.getContext('2d');x.fillStyle='#163d36';x.fillRect(0,0,1200,630);x.fillStyle='#fcfcf9';['YESCUE / DEMO　·　近 30 天','我在研究自托管工具','书签管理　 /　 稍后读',report?'兴趣来源 · GitHub Star':'示例数据 · 兴趣摘要','兴趣不代表能力或推荐'].forEach((v,j)=>{x.font=(j===1?'bold 68':'34')+'px sans-serif';x.fillText(v,75,100+j*108)});let l=document.createElement('a');l.download='YesCue-demo.png';l.href=c.toDataURL();l.click();return
+}else if(['pair','cancel','import'].includes(a))stage={pair:1,cancel:0,import:2}[a]
+else ai={connect:1,ask:2,approve:3,retry:4,deny:5,disconnect:6}[a]
+draw(note,focus)
+}
+document.onclick=e=>{let t=e.target.closest('button');if(t)act(t.dataset.action)}
+document.onchange=e=>{if(e.target.id==='scope')scope=e.target.checked;else if(e.target.id==='source')report=e.target.checked;else return;draw('','#'+e.target.id)}
+document.onkeydown=e=>{if(page>1||e.target.matches('textarea,input')||e.altKey||e.ctrlKey||e.metaKey||!['j','k'].includes(e.key))return;let rows=[...document.querySelectorAll('.item')];if(rows.length){let row=rows[(rows.findIndex(r=>r.ariaCurrent==='true')+(e.key==='j'?1:-1)+rows.length)%rows.length];i=+row.dataset.action.slice(1);draw('','[data-action=s'+i+']')}}
+draw()
+</script></html>

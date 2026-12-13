@@ -1,0 +1,252 @@
+file,lines,sha256,headings_or_declarations
+.env.example,12,d932728bb790f29276c983fe9ee2e9f45f3ba994b2779127a47cac690409af68,
+.gitattributes,1,b3548d1cf55e9a61b22543109d8be34d54e8f99f284b7ef79d39bde8ef394a79,
+.github/ISSUE_TEMPLATE/config.yml,1,13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a,
+.github/ISSUE_TEMPLATE/product.md,17,e05edd1a49341793d344983959c2dc92f7ae6119b437e6859cc2bdfc4f4f992c,用户在做什么 | 期望（与 Early Discovery 的关系） | 实际结果 | 数据范围
+.gitignore,33,86e8fc2932680b4f70e3c12796070a68aeef28fe7e702170c5f96c93ce9bc611,
+.python-version,1,7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d,
+AGENTS.md,28,64befe14920adbc35e7dfd00b69c1609e5c42e759ca924d9db76c0557d51b8ae,Cursor 单独交付模式 | 领取任务 | 每次变更都要守住的边界
+CONTRIBUTING.md,24,a32708582e266722db7adf2b02dd209e2a5d7a90c1d818b9f94e26aa549b5281,Before a change | Checks | Pull requests
+LICENSE,21,a7583017dcef2588b9cf10937731ad039d87e8fe071e4ef5ef373548f2dca556,
+README.md,68,7cec8690d403094f0c230b31224d3d18adf299024c3841e64bd2d1035698b174,What works in v0.1 | Run locally (Windows) | Product principles | Docs | License
+ROADMAP.md,38,4f44276a087813a4cfa567e7acce2d937999155cbb9a3e4ffac294c20bf4a6f4,排期和依赖 | 发现实验建议 | 商业顺序与成本
+START-HERE.md,37,4fc2872a8d44f5f3f67574addeca232059cae72216c2d7dba961d1c2c83a674e,首次开发 | Windows 自检入口 | 日常续跑，可重复粘贴 | 修复或验收 | 执行规则
+TASKS.md,55,c696d8f9fc4a23f52fc2b7edf19191b95f1d17bd0a4b8d6e2e07d76bbf3c99da,Phase 0 交付
+apps/api/.gitkeep,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,
+apps/api/__init__.py,1,f8d77838c5ecdf7972f60c664a6f2552bb1e9fdaa91f30e4ae27d923e30a2a12,
+apps/api/__main__.py,6,85f0f77fe54b1512f47373b45f58bd84e4b31acad7ea0172ed2643d406a83f35,
+apps/mcp/.gitkeep,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,
+apps/mcp/__init__.py,1,955cc1aca4bece1f1738a9c2e70c97aa3c5610b560834f0724abc8aa27f8f215,
+apps/mcp/__main__.py,6,d12a25d146cadde004ea233385b14a14bab69f13a94a4b2996c6460af78e40a0,
+apps/web/.gitignore,41,207e265ff4901f9ad9f96d8ce08530e04f9fc600815472a66d0a446096d654cd,
+apps/web/README.md,30,dbafda660b245a040359351410b979056fa27dafdeb8cd671f88f03431350cfc,Pages (Phase 1) | Stack | Commands
+apps/web/components.json,21,93c6296846c440ef75700ad1ef76ef1d697117cb258eb0ab123aefaba7f1a200,
+apps/web/e2e/smoke.spec.ts,96,c4e90098955be9d463c089d2adb066a0444ee1de5a572f717d916d782a649c23,pairingPath | sleepSync | end | readPairing | code | consoleErrors | code
+apps/web/eslint.config.mjs,16,3de4ba23ff1f687685651cad622700613998de80daa30ac4d82c47776a04019d,
+apps/web/next.config.ts,8,d0eb1107ce045e5e44825651fe38bb7475d1060af26ae2bdac55aa3e65be9ff6,nextConfig
+apps/web/package-lock.json,6564,dbbdb2624795bf9f132112f8dac64bf79d2e6df9d176b40de35548f0cd98fc0d,
+apps/web/package.json,41,c479306428440bac1571a22169121fd855cd7d15064ff67d4992fd9972e0876d,
+apps/web/playwright.config.ts,48,151778d9f20a1f61ce9812bf62cec15c21e8b7545a443e82efe10e1200e80ad4,webPort | apiPort
+apps/web/postcss.config.mjs,8,ac31e2a95ef64fe27ceb4124e101675273107aae2e33bc490b01d919e7f03646,
+apps/web/public/file.svg,1,2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4,
+apps/web/public/globe.svg,1,b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf,
+apps/web/public/next.svg,1,55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc,
+apps/web/public/vercel.svg,1,f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4,
+apps/web/public/window.svg,1,644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1,
+apps/web/src/app/discover/page.tsx,364,cb5f4540f3a13da2e9791e2271e07a2365c54621f29789a68ba4b98f06403a4c,Mode | SAMPLE_OBJECTS | DiscoverPage | refreshPeers | listed | load | onEndorse | actionKey | dimensions | onAddPeer | objects
+apps/web/src/app/favicon.ico,0,2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932,
+apps/web/src/app/globals.css,85,b05cc0059dd45f48a5080171775c12c0194ba6297a792039c8f6e0636e00c015,
+apps/web/src/app/graph/page.tsx,137,153f64b41b3c4850381fb533c5187d325b390482d27a32f1052b7869f95bc4ed,GraphPage | load
+apps/web/src/app/healthz/route.ts,15,7a06df962bd85452d02be11ee9ce86401526312672f595b9afc5396f18df7f17,API_ORIGIN | GET | upstream | body
+apps/web/src/app/integrations/page.tsx,202,9770c3a23804b1bcb7e4ab7f8c03440478c8cbb107a6339ddb86f8e1e01e4b3e,IntegrationsPage | onPreview | onImport | actionKey | started | latest | onCancel | cancelled | onExport | payload | onClear
+apps/web/src/app/layout.tsx,29,191a1f31ee9acd5245289a24ec5d37f72c0077e69fb58d873bf2fca66f3cf434,metadata | RootLayout
+apps/web/src/app/likes/[id]/page.tsx,223,7781dc9feeeeb4916408148e49bc5a77c7c776f9eadb5ffce0e1f55f634ca2b3,LikeDetailPage | params | router | id | load | row | onSave | actionKey | onRevoke | actionKey | onDelete
+apps/web/src/app/likes/page.tsx,247,e011f2c0f216887b91801a3d4d61dc20c116b8c6f321dd07500949e962d6e925,LikesPage | load | data | onFilterSubmit | onCreate | actionKey
+apps/web/src/app/mcp/page.tsx,210,30ebef5ffd39cf78869a47dde13f6209de55539212f76597a1a62a51a022c2f3,McpPage | refresh | onCreate | row | onRevoke | onDecide
+apps/web/src/app/page.tsx,107,9e18170c82a69f9b2d3a04cb5bfa550f39f7233ef2414496c2a2df25316a54b9,HomePage | load | sample | coverage
+apps/web/src/app/profile/page.tsx,160,68736a4b793628952b051cc48b745113c87e616b2be63780ffaa6dfbf9ed0efb,ProfilePage | load | data | sample | topicCoverage | langCoverage
+apps/web/src/app/v1/[...path]/route.ts,89,2f5bd533a0929759535701a3654413ccfa29cfa6d8105a4331890e9e9f528868,API_ORIGIN | proxy | suffix | url | target | headers | pass | name | value | origin | init | upstream | responseHeaders | contentType | getSetCookie | cookie | single | buffer | Ctx | GET | POST | PUT | PATCH | DELETE
+apps/web/src/components/AppShell.tsx,268,5fb86fecb68500d79d13621374e531b4ef2f43590147f517475467644a620f90,AppShell | pathname | router | workspace | workspaceSoon | sources | sourcesSoon | probe | onUnauthorized | onPair | session | onLogout | NavGroup | NavLink | NavSoon
+apps/web/src/components/bar-list.tsx,30,dbf50ad8b32163a5b428da92791b48b04d73abdbf4e414cfc485fc8f62132242,BarList | max
+apps/web/src/components/bipartite-graph.tsx,115,8fad98533bd46c58d493073b1f2c8e1336f8d79a16c12259b1621f5598d8337c,BipartiteGraph | people | objects | leftX | rightX | top | row | height | width | personY | objectY | y1 | y2 | target | early | y | self | y
+apps/web/src/components/landing.tsx,126,a0b05ee264db65d3d3c59e4e94a2b0457b2fa4e4fa449174baa021240a55e5af,Landing
+apps/web/src/components/locale-provider.tsx,68,c886cb9117c412c619d182934bb636dd622c8d671500c6eb1fd83520992c0dd5,Dictionary | Locale | LocaleContextValue | LocaleContext | LocaleProvider | setLocale | value | useLocale | ctx
+apps/web/src/components/locale-toggle.tsx,38,3c2213b8000a3f42d2c50b7d828132657d67c4043e748cf9e44864a3f1f6f89e,LocaleToggle
+apps/web/src/components/page-header.tsx,14,0f1118cdef97d45db7591d5b1359e0f5c320acf76e90d852e0f8fad7168b8f20,PageHeader
+apps/web/src/components/stat-card.tsx,17,8c79eb781bf989035dfe2e789e7544e6811b31b711401e010161307ad9cb1128,StatCard
+apps/web/src/components/theme-provider.tsx,8,e83e42897a503de7a4d836d572ed3c74e2306663a83009f01464cbe79addc3fd,ThemeProvider
+apps/web/src/components/theme-toggle.tsx,36,175f25f6f0251b8586223d3d6bc3e47ee6c9e83331eda55eb9bfb47f1ed550e8,ThemeToggle | dark
+apps/web/src/components/ui/badge.tsx,26,cd06db56c6a17a396855ae6905f4a6449cf6d8d384eb0b137dd65851224ecd0b,VariantProps | badgeVariants | Badge
+apps/web/src/components/ui/button.tsx,48,3539bd5da95d4834e325a8ba6a98a634df92ed10c202a667bdb7f1f6b8e23687,VariantProps | buttonVariants | ButtonProps | Button | Comp
+apps/web/src/components/ui/input.tsx,21,c7c33a60c9c0bd6374102859d887d57a8eed361f4662d08a6bc3e6fa2d0fe8c8,Input
+apps/web/src/components/ui/label.tsx,22,c374e0b167a22ee856438812f7a966724564cec373f6beca85e4cdb305f7b065,Label
+apps/web/src/components/ui/separator.tsx,25,5a3017fd598f523db8294c4c4d324a07b89eb291c4f0f63914e213c5803ad717,Separator
+apps/web/src/components/ui/textarea.tsx,20,4440446904d44ecb131163ef0dc13f2bc4cb83a4aa2a27397b18dd78fac2bb0c,Textarea
+apps/web/src/lib/api.ts,100,60a365096d3aec0acec4a932aebcf0957d19b4dc4412f9f14b298634a70a2df7,RequestOptions | parseError | apiFetch | controller | timeout | method | headers | write | csrf | response | errBody
+apps/web/src/lib/client.ts,228,4beff6b8b70b2a42c6a131ee25fe37c9b3f562d5e4d08e51cd3827bac342b0c8,pairSession | logoutSession | getDiscover | q | suffix | getGraph | q | suffix | listDiscoveryPeers | upsertDiscoveryPeer | revokeDiscoveryPeer | getProfile | q | suffix | searchEndorsements | q | suffix | getEndorsement | createEndorsement | revokeEndorsement | deleteEndorsement | exportMe | clearMe | listClients | createClient | revokeClient | listApprovals | decideApproval | githubAccount | startGithubImport | getGithubImport | cancelGithubImport
+apps/web/src/lib/csrf.ts,14,2aa8b341a28afc029eb0464f0c889220f9ccee9357eb01be75fba625ea61050e,CSRF_KEY | getCsrf | setCsrf | clearCsrf
+apps/web/src/lib/dimensions.ts,11,46d1109b4f72a1bd99c0983317fe39b8f4ce0d7da744b4a7e2fe330f92d99e24,ENDORSEMENT_DIMENSIONS | EndorsementDimension
+apps/web/src/lib/i18n/dictionary.ts,461,823a950a3b229bd4b54d07e6d4857f913d603eae07c4773935fa39e228cea98d,Locale | dictionaries | Dictionary | detectLocale | saved | nav
+apps/web/src/lib/idempotency.ts,17,87465457f9300b1b69c6ce18130f8c5a666ef37d937c2000ad15f619b9bf9e9b,store | idempotencyKeyFor | existing | key | resetIdempotency
+apps/web/src/lib/types.ts,206,e2e01c84109916c8fcd856f3f3056285ac43ed655dee68110dbbd84e6da39a40,ApiErrorBody | SessionPairResponse | ObjectView | Endorsement | EndorseResult | SearchResponse | ProfileBucket | ProfileResponse | GraphNode | GraphEdge | GraphEarlyItem | GraphResponse | DiscoverItem | DiscoverResponse | DiscoveryPeer | ClientItem | CreatedClient | ApprovalItem | GitHubAccount | ImportRun
+apps/web/src/lib/utils.ts,6,d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27,ClassValue | cn
+apps/web/tailwind.config.ts,60,58963093079091314f21ecc7862fc3348eec5be22e30205752e5ba04d7928de8,
+apps/web/tsconfig.json,27,83d292a6930a317ea31ef48e220097d2ca10c6c505f41d5954795acef48ca3b9,
+core/__init__.py,1,b818809eb8f47afe8862697e910578378d81130fd5c1676d2a466a558f3ad90c,
+core/discovery/__init__.py,1,82d2e5b656e41fbc6c8fe46a1055e6b3543df4199a3970c861f9e954071d2660,
+core/endorsements/.gitkeep,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,
+core/endorsements/__init__.py,5,d53600b648decfa58ef19d7d869be67678676f788cc09dea00af27cc01656558,
+core/graph/__init__.py,1,181ddae9c743efb66800789ae5c5d1d987408dfd0935321de40cb99842002ff0,
+core/identity/.gitkeep,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,
+core/identity/__init__.py,5,a41a97bce32795bafd53fdd7cf48751d25c5426976b99dc164a07fd05192b68a,
+core/objects/.gitkeep,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,
+core/objects/__init__.py,5,51141a6b3cc165d18574f183661b98e4e7fe063d24a8507b57b21e088b5fae7e,
+core/profile/.gitkeep,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,
+core/profile/__init__.py,5,78a7be33d962564a1f08e803ca0d88453be98aeea5f0dfd30396a6df727887b0,
+database/__init__.py,1,5eae9e584c5bc36a370fdcf2bb7febd357b27e3e6cf79c1795b5f69df51cfd74,
+database/alembic.ini,40,db6469ee8571a69112de5cdc8f102992e19b9c8c108f7488530140f5d1169ef2,
+database/migrations/env.py,69,a764eef8f475dc37a0c5846c17741b42365c473a9091752b33acf8d39ed26acf,_database_url | run_migrations_offline | run_migrations_online
+database/migrations/script.py.mako,27,93255b230e283232985db2d7ef0036f7efb43cafd453ef92757c7e9b2d199e5b,
+database/migrations/versions/20261212_0001_identity_objects.py,103,2513bfa4db28fccbab412e0b2ef1e5df99cb0dfcf962c8dbdb93c39760ad7efb,upgrade | downgrade
+database/migrations/versions/20261212_0002_endorsements_runs.py,254,5bce2af6f08a407e43e39e5529ed60a574fd989186ca60281ed41249ebe44136,upgrade | downgrade
+database/migrations/versions/20261213_0003_discovery_peers.py,60,4c43352ce02e485d053c795af9dfa30796b752b05a633f3a5bb81a5ab298da47,upgrade | downgrade
+docs/README.md,20,dcbdbf651fe35b20d5d427631305327077cbe0181847454de194e5ebceabea17,后续上下文归档
+docs/YESCUE_SESSION_CONTEXT.md,749,f4ac5b058d063212c57ce623ad91224247669c19add131cf81e61be3c43546b9,0. 如何使用本文档 | 1. 一页理解 YesCue | 2. 创始讨论演进与关键决策 | 3. 什么是“全量赞”（Endorse Everything） | 4. 数据来源与冷启动策略 | 5. YesCue Core Engine：把 Star 转化为数据产品 | 6. 数据模型与协议设计 | 7. MCP First：对 AI 暴露的能力 | 8. Karakeep 与开源参考项目 | 9. 初版架构及范围控制 | 10. UI、用户旅程与产品体验 | 11. 护城河及竞争判断 | 12. 商业模式与增长路径 | 13. 研发计划与验收标准 | 14. Codex + Cursor 协同研发规范 | 15. 主要风险、待验证假设与停止条件 | 16. 初始决策日志（供 DECISIONS.md 继承） | 17. 现在立即执行什么 | 附录 A. 事实核验入口 | 附录 B. 本次整理的边界
+docs/decisions/DECISIONS.md,160,2d049fa2ebdd1ccc1b708547c6d060db5fcb0e429729d41a1934c782e22c3993,ADR-01 · 本地运行边界 | ADR-02 · 最小权限及确认 | ADR-03 · Modular Monolith（非微服务） | ADR-04 · Python 后端（非全 TypeScript） | ADR-05 · 状态表 + 业务事件（非 Kafka ES） | ADR-06 · 四引擎与可解释推荐 | ADR-07 · MCP 商业服务边界 | ADR-08 · 分层计算与 GitHub 成本 | 单独授权事项
+docs/delivery/ACCEPTANCE.md,40,7ea0e0b2559a831234397bf9b2b0abccc2c03ca7455e41fa0f799e61edccb232,G1 本地复演 | G2 到 G6
+docs/delivery/INSTALL_WINDOWS.md,72,4af83b9e122b6112f02942a8aa2868a3f7328e43890fc20ec208acaf354f7e01,依赖 | 安装 | 启动 | 升级 | 停止 | 导出与卸载 | 已知限制
+docs/delivery/MAINTENANCE.md,52,3171bcc12d3867dcec6acd5397ba6a415f6c1a22e7028089d32a7e521452cd84,为什么这样建仓 | 分支与发布 | 日常维护节奏 | 与商业仓的边界
+docs/delivery/MCP_LOCAL_CLIENT.md,50,743d26803a8d835e3fae8a34dd1418cb5d5ac8695e191342d160103e1a3c9c00,1. 准备数据库与 Web 配对 | 2. Codex / 通用 STDIO 配置示例 | 3. 工具与审批 | 4. 真实 Codex 验收
+docs/delivery/reports/2026-12-12-G1-ACCEPTANCE.md,39,58a0b79e45a8c1928dcb191fbc94f3d152396341f71fbaeb5fcf778960f97473,场景结论 | 自动化回归 | 修复 | Founder
+docs/delivery/reports/2026-12-12-G1-CODEX-REVIEW.md,105,260520aac55821d8e32f047cf6daeb0caa4effdf669a39dbf2e8a43d02f72708,一、依据和进度 | 二、优先修复，按顺序交给 Cursor | 三、复核记录 | 四、可直接交给 Cursor 的指令
+docs/delivery/reports/2026-12-12-P1-01-BASELINE.md,68,6a15150c5ec7a7f3cb599b64fe4e09e57bff0f85fa3f0455e425ddf26bb042eb,变更摘要 | 验证 | 可复演 | 剩余风险 | 下一编号
+docs/delivery/reports/2026-12-12-P1-02-PERSISTENCE.md,61,4a1b97b54f8c6740e978a1f496da35ec5792ee37d5f6c8782519a43779ecb2ff,变更摘要 | 验证 | 可复演 | 剩余风险 | 下一编号
+docs/delivery/reports/2026-12-12-P1-03-GITHUB-IMPORT.md,56,f1552e4ac0390db2e7da5a39ca552e8749f0d7d5645ec84f39ae115b718705cf,变更摘要 | 验证 | 可复演（fixture） | 剩余风险 | 下一编号
+docs/delivery/reports/2026-12-12-P1-04-REST-PROFILE.md,54,87bf476c3b54545844809044a1e77d9424410b20b03aa589f909cc4269c3729a,变更摘要 | 验证 | 可复演 | 剩余风险 | 下一编号
+docs/delivery/reports/2026-12-12-P1-05-MCP.md,53,0585786f1446c87e943e0cc7f189095e320cd9547980557283331fa9d8e67d2c,变更摘要 | 验证 | 可复演 | 未验证 / 下一步
+docs/delivery/reports/2026-12-12-P1-06-WEB.md,37,3da25435bfcef5e2470baa27d0c830ea307aa3cc8ccbd0f93c59935042c6fbb0,变更摘要 | 验证 | 2026-12-13 续 · UI 产品化
+docs/delivery/reports/2026-12-12-P1-07-G1.md,56,8da461572cd485bb09cf3a4c67b77ef31f96f41e34a59ae8cd5ed9fd6c982f22,A1–A6 分栏 | P1-07 子项 | 验证命令（实测） | Founder 复演（最小） | G1 判断建议（供评审，非自行放行） | 候选版本标签（本地）
+docs/delivery/reports/2026-12-13-CONNECTIVITY.md,27,d658645c700e8bcec7fdf15ce48dc740867407d988fc9d0290e5df783dae4ff5,结果 | 覆盖路径 | 命令
+docs/delivery/reports/2026-12-13-P2-00-PERSONAL-DISCOVER.md,32,a6cc5cc12b870994a86513d6ae36e5995d581520ff917543feb4e411d9a75b98,交付 | 明确不做 | 验证
+docs/delivery/reports/2026-12-13-P2-COLLABORATIVE-CF.md,34,909a49cd3fee084a75e5de02df4abeae164a44e4eaf614d0eb131f75e3d3643a,交付 | 图示验收（固定集合） | 诚实边界 | 验证
+docs/delivery/reports/2026-12-13-P2-DISCOVER-V2-AGENT.md,25,cd386679513220cd481af49ec4b010e76eff483d1ed79211a1d36ce3419f7cf6,交付 | 仍不可用（诚实缺口） | 验证
+docs/delivery/reports/2026-12-13-PRODUCTIZATION.md,31,53de78e9bca55c6228e0f646d9aa3e066fe0e83a96566d8dc0dca7ad91dbc275,变更 | 未改 | 验证
+docs/delivery/reports/PHASE_0_REPORT.md,69,adc74150bb9cf02c515f81a7e9b4094599fb5f3a63d85de1e6a65eb2b00112de,1. 本轮交付 | 2. 产品和商业判断 | 3. 技术和安全结论 | 4. 现场核验 | 5. 交付预算与分工 | 6. 请评审的决策
+docs/delivery/reports/PROJECT-STATUS.md,18,dadb7fcceff6998475d88bb8f354d938fb7cb831613ed326d7f7a7e0c2b587fc,
+docs/delivery/reports/g1-acceptance-latest.json,61,2aa21c9587c3cc030add38440ee8947fe771facb01bd378db191cccc6f8fe0e8,
+docs/delivery/reports/g1-codex-mcp-probe.txt,26,4e339a155471310bd1e864c2fc67d266fd10b0c38b90243a5335cdd23d854f2a,
+docs/delivery/reports/openapi-p1-04.paths.json,23,987f8c16e59105a002f88dff390a98cbc760508ea0bd98c5397b5cc833f50aae,
+docs/delivery/templates/SESSION-REPORT.md,11,bc729080c13e8b9b1651cccdf476090204fcaec644abf996f483077e15a81852,
+docs/delivery/wbs/01-LOCAL.md,80,fa5bd04a9218307337f82634208d86f71c789f3b0bfa12abce7ce0933e6239d2,P1-01 · 工程基线与契约 · A5 | P1-02 · 持久化和关系规则 · A2/A6 | P1-03 · 本人 Star 导入 · A1 | P1-04 · REST 与画像 · A1–A6 | P1-05 · MCP 实际联调 · A5 | P1-06 · Web · A1–A6 | P1-07 · 本地交付与验收 · G1
+docs/delivery/wbs/02-DISCOVERY.md,53,ecade38fe0c7c8f1fe0de48d84be44234293f30fbb03b6678af077c909415dcc,P2-00 · 个人 Discover（D019 加速） | P2-01 · 个人复用与试点准备 | P2-02 · 授权试点 · B1 | P2-03 · 候选和排序 · B2 | P2-04 · 用户反馈与对照 · B3
+docs/delivery/wbs/03-COMMERCIAL.md,53,4bfdbd1c436470ee393412463b7d2c70609403070cd2478afa4f201253fd5782,P3-01 · 收费假设与人工试点 | P4-01 · 托管基础 · 按批准范围 | P4-02 · 订阅和权益 | P5-01 · 受控发布与商业验收
+docs/design/API_SPEC.md,54,7a506977557f41354c2b5eb081906f3a440416685a9451f084d923e80e57c44d,与 MCP 共用的用例 | Web 管理用例 | 错误与交接
+docs/design/ARCHITECTURE.md,206,8dc1cb4891f9e27b49da6091abb26096e72962ccc6103b7fa9078fe0ffc77eb6,目标架构 · Production V1.0 | 本地 P1/P2 运行图（现行） | 依赖方向和运行 | 身份和数据流 | GitHub 导入状态机 | Event-Driven 路径（状态 + 事件，非 Kafka） | 演进规则（Modular Monolith → 可拆服务） | 分层计算与成本（D026）
+docs/design/DATA_MODEL.md,149,c78acb1f437ba896e7508739ca3c97276c9d14c1646f48b422dc5c15506873da,概念模型（非完整物理 ER） | 目标表目录 · 查漏补缺 | 现行物理表（已实现） | 来源矩阵 | 对象、时间和更新 | 画像算法 profile-v1 | 数据生命周期
+docs/design/MCP_SPEC.md,68,4f9037e681fb0ee9df6d780d34d93bf42b0f6b283c4bef402f30d9ee77461433,本地开源版 vs 商业云端版 | 六个工具（P2 个人发现已纳入） | 写入顺序 | 契约样本
+docs/design/mcp-tools.json,625,a438feb4a216904867a585288745ebf3fb91f54024bf8f6110992c0227302afb,
+docs/evidence/OPEN_SOURCE_RESEARCH.md,108,ce119788b212398ac68c58517d9c10c432639e420ec20f6aa30f92fbd4458556,三项优先结论 | 复核索引 | 仍需处理的证据缺口
+docs/intent/AGENT_CAPABILITIES.md,49,46383e5fea694ea2c06e3bac29c40a631ad7cefd8d42d0a665d7dbf582cb7ca6,协同过滤（与图示一致） | 四引擎与可解释性（D024） | MCP 商业化预留（D025）
+docs/intent/COMMERCIAL.md,75,b936afa5ebc4bd39c2dc66c7aa9cb39e9539afed689d32b682212a183873a064,定位 | Open Core 边界（建议） | 六种产品假设 | 与工程阶段的映射 | 明确不做（当前）
+docs/intent/PRODUCT_VISION.md,43,1fec8792da5d560768dcba6be2a148a9686c6055993a370a59afb4672e01154f,架构通用，业务垂直 | 为什么先做本地 Scout（P1） | 商业形态（方向）
+docs/requirements/PRD.md,38,5302fe8dd07d6e29c10dbffba5266a0c13d32919ab07d4ac146bb62aba1a1d3b,P1 第一条旅程 | P2 验证问题 | 指标与数据最小化
+integrations/__init__.py,1,695be875f2d8dd30d383a358800771f50af7f43d0103701866fd5b0b2ed55227,
+integrations/github/.gitkeep,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,
+integrations/github/__init__.py,17,eb7ca98e0d9f7fd660f3607c27930b110b243f215122a1c2ab5b2f1a856358a5,
+pyproject.toml,42,c727a6e2e38029cee1bb7287b5a5e66a76f7ae6feb4e9d5b7ae831e34eb8e662,
+scripts/acceptance_codex_mcp.py,84,d0cbd14f9796b81f19e5a435cb094a82e66b1717d22c3fb5726b538987e7480c,main
+scripts/acceptance_g1.py,322,89ad57af840fb013cd5eab5477942eaba96e21e0b927c09e74545b9ba163893d,pair | main
+scripts/check-genesis.cmd,16,523c13ea3abfa26b4435f536e52b48738edd24f8ec9f048f6dd18d5472b345ed,
+scripts/check-genesis.ps1,107,8362d1b159c45a38fd966745ec574184abcc6361c6fd259926b085c386be5d0e,
+scripts/connectivity_smoke.py,256,7a163021f4f82e08af61ec92e7e7cf80e635898985d73ad793195b378abc7636,Client | resolve_pairing | seed_github_known_set | main | __init__ | call
+scripts/e2e_api.py,39,21158750e93f1d00ba14d424b7e2f216925fcea9a5f27ac8e937c69ef80b19be,main
+src/yescue/__about__.py,1,91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed,
+src/yescue/__init__.py,5,7fb9f4c4fc8de8667b1bcadd6c77d4bd3f008697a7c9e03963bdb6ab1cb4ffaf,
+src/yescue/api/__init__.py,5,a0ec00f623c89746ddec86f68fccdffe28c523c52bdaed94db54c9cf1c1c5e51,
+src/yescue/api/__main__.py,22,85177b0a7538c984d410ecd00557f4f6cc4e288a228699191a32543ceffeb915,main
+src/yescue/api/app.py,125,97a16e3f740e5ee3bd28c7d82026f49048959d84b64e209bc129f72dee32e035,create_app | add_security_headers | validation_handler | healthz
+src/yescue/api/cursors.py,57,fb4b1ee745f232ebc5367654b1167fa5b8ee47ebe06d97f9c604778b377db533,InvalidCursor | sign_cursor | decode_cursor | filter_fingerprint
+src/yescue/api/deps.py,63,ab4efff5055046f4e4261eb28d423e303ee122c869c2c3e78e81e06baa7cde0e,get_state | get_db | get_request_id | require_session | web_context
+src/yescue/api/http_errors.py,43,1fb9dc8efb44314016eb094687ed5d965f63414c53c99fa1a3f79208efae01dd,error_response | domain_error_handler | invalid_cursor_handler
+src/yescue/api/logging_utils.py,36,807d6b75a714b7bd5e6d83ed4877f9224ddcf32c37479f2801669ec488a0685f,RedactingFilter | configure_api_logging | filter
+src/yescue/api/routes/__init__.py,1,91a71aff4bd3390524cba41ba5284ae26d52d957909f8b364c0014752d5c2d2c,
+src/yescue/api/routes/approvals.py,109,28a323a2cdfb2d21fc4fc03cafbec328574dd077fa71a05be4bbeb48d51125ca,DecisionBody | _request_id | list_approvals | decide_approval
+src/yescue/api/routes/clients.py,128,53502162aeebabf285c244073146adbf0f0f8b77c668f54b609a565d955497ae,CreateClientBody | create_client | list_clients | revoke_client
+src/yescue/api/routes/discover.py,65,8665e7253d7a3ba0ff181bc59803e51cf94a926bbc367b23ea6c0d4a4904ad9f,get_discover
+src/yescue/api/routes/endorsements.py,149,39ee8032c6c1151522695034f081d5afcf20f2fca83546f11761856203657bdf,EndorseBody | RevokeBody | create_endorsement | revoke_endorsement | get_endorsement | search_endorsements_route | delete_endorsement
+src/yescue/api/routes/github_import.py,133,79d3314eff991b54aadafdad601bde869048a4f7cc0505119ea029f42da869c8,ImportBody | _client_factory | github_account | start_github_import | get_import | cancel_import
+src/yescue/api/routes/graph.py,29,3d326b3ad0a343c8bb8d53b47203a1bbce9affddeca4c8bbf752909c70e60c47,get_graph
+src/yescue/api/routes/me.py,45,036e415e96fe6526df000a9c1e74304d875fd97371c1eda575318e80432fcbc6,export_me | clear_me
+src/yescue/api/routes/peers.py,69,6ecb37c3a574a5510bce516d8a13b328f731cae02f8f01a617af070d3d980879,PeerObjectIn | PeerUpsertIn | list_peers | upsert_peer | revoke_peer
+src/yescue/api/routes/profile.py,31,a803dfea5545de10cff07f7b602dc515254d8aefebad9c018db8faa2bcb5176e,get_profile
+src/yescue/api/routes/session.py,62,4d42d2613b1d076823f47808d8bc43df35e3ae82de6d5fc4b56938472bc2392f,PairBody | create_session | delete_session
+src/yescue/api/security.py,146,e2fc61c09dac37f312e0ea2efa71cd168010a1835ca59a548604e6320c28db2e,PairingState | SessionData | SecurityService | __init__ | _new_pairing | rotate_pairing | rotate_confirm_code | assert_local_request | exchange_pairing_code | sign_session | decode_session | assert_csrf | assert_confirm_code
+src/yescue/api/serializers.py,48,3a0828d7da8a78469f31fc9415077fd951cd21b9ed0cebee737d380fb5478251,object_json | endorsement_json | endorse_result_json
+src/yescue/api/state.py,49,80a3d5ae97da72331582f7a852bbf59cf91adcf8e543ac9106b8188a34e2489f,AppState | build_security | get_revision | bump_revision
+src/yescue/db/__init__.py,12,910106f56e147d35662a645deb7ee5e20af12a6750ee015026904479393afb49,
+src/yescue/db/base.py,5,987edfd9dfe38b2c49492c7d1a4e774015d16b72e2281b018e4160be6b47d560,Base
+src/yescue/db/cli.py,51,4ff39fedc88e03c089e59d9702a08e2d23b1d26e2590dd26d1121a22a0cca3dd,main
+src/yescue/db/engine.py,49,53b426c2d5488681c4b129ffaf48a3e983e7c5b3aca7206888c382b42c35beda,make_engine | create_session_factory | session_scope | _set_sqlite_pragma
+src/yescue/db/migrate.py,34,730fe8b638c6c06bb31ed4de192cd09bef75f4af0897585f80391b9f6f5fad58,alembic_config | upgrade_head | downgrade_base | downgrade_head
+src/yescue/db/models.py,384,a4486e1a196f9cb53a4004418d4fe18a4054ae9075bac72fffc6375bd70faf73,_uuid | Identity | Credential | ObjectRow | ObjectAlias | ImportRun | Dimension | Endorsement | EndorsementValue | EndorsementHistory | WriteRequest | RequestKeyTombstone | AppMeta | DiscoveryPeer | DiscoveryPeerObject
+src/yescue/db/seeds.py,30,366eb7eb676b1f7232269634db43baebddda9ed1f5167d2bca87d6e56f04f993,seed_dimensions
+src/yescue/discovery/__init__.py,6,bb83f837c2d461ac3284a846e8320fd4516e7ff705c80fdb83c025b6680c3c5b,
+src/yescue/discovery/collaborative_service.py,147,6eb7e35acd8013e404f3ab7015fc2f82792d7fa42426f97a29972d0acf56e536,CollaborativeDiscoverService | __init__ | discover
+src/yescue/discovery/filters.py,88,0f0763d2553a966da4ad9e2b09a83bcf15b168384da46775e084bae51855f141,DiscoverQuery | is_indie_candidate | normalized
+src/yescue/discovery/known.py,54,84d41fa62dd0bb356cb08dc39d65bade9334da04a919ab01afe3befaddd36119,KnownSet | build_known_set
+src/yescue/discovery/peers.py,167,cd961f13ce76d5905cf02ec99a54c3128e2706895cf17bb48a72cd2a9f798bf3,PeerService | __init__ | list_peers | upsert_peer | revoke_peer | load_peer_sets | _active_peers | _peer_json
+src/yescue/discovery/score.py,53,6f10be8f87fe960dcd4afe827e5dd9720561ceb44fdf068ca0901c3bbb21a6cb,ScoreBreakdown | jaccard | score_candidate
+src/yescue/discovery/service.py,295,34d8597aa8dae68715e99979546966aa818e2d179ae42a798e7a404026c3eb21,DiscoverResult | DiscoverService | __init__ | discover | _fetch_candidates | _rank | _explain | to_dict
+src/yescue/domain_errors.py,52,a888c4c66d0b53c0326205337dcbf0fbebc6a80caa7de668b41e0a4a80a0a139,DomainError | InvalidArgument | NotFound | Forbidden | Conflict | Unauthenticated | ApprovalRequired | Busy | ObjectUnresolved | __init__ | __init__
+src/yescue/dto/__init__.py,39,e059f5c44d90033e65d79f5ba587ddcb79a5b50bb17518d7885077c40637508a,
+src/yescue/dto/common.py,53,ee5e8b26a51054407521d85e567197a1633a0b382c1002c73e74b311b1a25fc0,SourceType | Dimension | Visibility | ObjectType | Status | ObjectRef
+src/yescue/dto/endorsements.py,104,ccac28b594e1cc8dcc4cd93d9867f62aad2a02b0bdc862328e1d2660ea131fa9,EndorseInput | RevokeInput | GetInput | SearchInput | EndorseResult | EndorsementRecord | SearchResult | require_object_xor_url
+src/yescue/dto/profile.py,41,75ffefac5d2720c7b57c528c5096d58d8971e6dfc9d26b55dd06bc5fa4f5ecae,ProfileInput | Bucket | ProfileResult
+src/yescue/endorsements/__init__.py,4,45907536921713aca93e8b8004f3d4916d45723ea1f748e391fcdf3e9be7f164,
+src/yescue/endorsements/lifecycle.py,618,ebe8d60d489a0cdc61195a1dff13613be32ddc0c8b843b4da4c76ccbe8a3b9c9,ExportSnapshot | EndorsementService | _endorsement_dict | _object_dict | _alias_dict | _run_dict | to_json | __init__ | get | search | upsert_human | request_agent_endorse | revoke | restore | export_owner | delete_endorsement | clear_owner_database | _has_active_import | _resolve_object | _load | _upsert_row | _replace_dimensions | _add_history
+src/yescue/endorsements/query.py,137,9cd6f18ea42f262710a9ef33ee8d07956b7a81912e354c36ad8f62a30f931719,search_endorsements
+src/yescue/endorsements/queue.py,232,58eaa8245e63d3bdb2aa5c0c7334cd7832671465dbded2ef4567e23b77068d7f,canonical_payload_hash | request_key_hmac | WriteRequestService | __init__ | begin_or_replay | approve | reject | mark_consumed | expire_pending | tombstone_keys_for_endorsement
+src/yescue/errors.py,53,2f718804495dc6b4a0277f64d3a9c2ebd8b475cfafd19140abc2c8a153466baf,ErrorCode | ErrorBody | ErrorResponse
+src/yescue/github/__init__.py,15,5c320452aaa7a52f68ed142225757e68bb49ae42cbc8282149c6d47b47d49e91,
+src/yescue/github/client.py,313,cb87afe673400cbac6b554ff5c0bb09684248d89e31082d80d686042bd547083,AccountPreview | GitHubClient | __init__ | close | require_token | _headers | preview_account | iter_starred_pages | check_starred | get_repository | search_repositories_by_topics | _request | _request_raw | _is_rate_limited | _retry_after_seconds | _raise_rate_or_forbidden
+src/yescue/github/clock.py,31,839d26629f3f8a5be14f03b203e56d6c9cf7f6a903e1ebece69e4bc989e93eae,Clock | FakeClock | now | sleep | __init__ | now | sleep | advance
+src/yescue/github/errors.py,35,0f0ca90c227fe536eabefd4fd7660e31ee1f14c81d4f18a8516ee3026076aefb,GitHubClientError | GitHubAuthError | GitHubForbiddenError | GitHubRateLimitError | GitHubRedirectError | MissingCredentialError | __init__
+src/yescue/github/import_service.py,427,18113d230170625d97723b236d63e81a2d74a47be94eaae52ac00bbf6b25896e,ImportProgress | _CancelFlag | StarImportService | __init__ | preview | start | cancel | get_progress | run | _commit_page | _reconcile_missing | _ensure_github_identity | _importer_identity | _get_run | _is_cancelled | _interrupt_stale | _fail
+src/yescue/github/parse.py,151,a18e23246d8f85233b0c54b0987d7d31dab876bc06fa21789bf50eef2472b07c,ParsedStar | parse_starred_at | extract_repo_metadata | parse_star_item | parse_starred_page | parse_link_next
+src/yescue/github/transport.py,96,0133248fb297fcc8e04da75600e4b9fcc83e041b77f263eaa917dd779be10b04,HttpResponse | Transport | HttpxTransport | FixtureTransport | request | __init__ | request | close | __init__ | add | request
+src/yescue/graph/__init__.py,12,d5f63f90db4a7d10d201c8a0294920d9fbd7b67d07068ebf2c2f0b891a500fba,
+src/yescue/graph/collaborative.py,112,04a31c527d5ab8645918bd98a59d2c48eb2872424f41be94dba42f70c58d563e,PeerSet | SimilarPeer | CollaborativeItem | rank_similar_peers | collaborative_recommend
+src/yescue/graph/service.py,216,ba0d488c077fb691b27afce1506035ba5f3072b87198796fdf1cd3c348dc2759,GraphService | __init__ | get_graph | _titles_for
+src/yescue/graph/similarity.py,25,0aa74f53b37922a9aeadb1ab0b8f9e7049790950446b3fe8b69ceb267646ed53,jaccard | cosine_binary
+src/yescue/identity/__init__.py,9,38fc895d7110b6e613e226c66fc6ceb5793407a349577fbb58d5882faf840c77,
+src/yescue/identity/context.py,38,2fd6f97876890e02a359d5662b5bbf55225f8f4151e4f210373e491ac1494839,Scope | AccessContext | require_scope | require_owner | can_read | can_request_write
+src/yescue/identity/service.py,169,ca87eae38dbf68ec094ae4dae0673ed0511e27a1c646b28cfa151637a632eef3,bootstrap_owner | _ensure_hmac_key | get_hmac_key | IdentityService | __init__ | get_local_owner | create_agent_identity | issue_credential | authenticate | revoke_credential | require_endorsement_access | assert_same_owner_identity
+src/yescue/mcp/__init__.py,1,244898a63b5affba19d0609921f58ad0c4fa29417e6d72941a1a501e7d205b11,
+src/yescue/mcp/__main__.py,4,3ad2f4f107bf6a17653fe46d5ee6ff7a4ba69e0458a583cc78ae8ce880c23e39,
+src/yescue/mcp/runtime.py,271,a42e1dda90c22983bfe4178bc78c01563820899adc3e6fce3920f6b6e8b08d73,McpRuntime | error_payload | parse_optional_dt | tool_get | tool_search | tool_profile | tool_discover | tool_endorse | tool_revoke | database_path_from_env | __init__ | session_scope | authenticate | get_revision | bump_revision
+src/yescue/mcp/server.py,260,657d53d4ffc553928385517c5dd509ce5039b055b67d4019189805c74305dd91,_configure_logging | _ok_result | _error_result | _patch_from_alias_call_kwargs | build_server | main | model_dump_one_level | yescue_endorse | yescue_revoke | yescue_get | yescue_search | yescue_get_profile | yescue_discover
+src/yescue/objects/__init__.py,4,c51e14db74d3baaebc6c79fb639457bd8b5bcda698be64ae830f24f1d1fbf764,
+src/yescue/objects/service.py,186,0247de2817d4fad5ca7c0b864cb4e6212f13a16a044cfdc112e48a7c93f95fe0,github_canonical_key | github_full_name_alias | web_canonical_key | ObjectService | __init__ | upsert_github_repository | rename_github_repository | register_web_url | resolve_alias | _open_alias | _ensure_current_alias
+src/yescue/objects/urls.py,93,234182b3605e9d5054d50c964e2a290f9f2bbae8543d2eeecae4142336d653fb,NormalizedUrl | normalize_http_url | _reject_sensitive_query | is_github_repository_root
+src/yescue/paths.py,94,3b4e4013c92326103879c79bdc25710ad0583df9798e602fd93eacb4b8d99ab1,find_project_root | resolve_data_dir | resolve_database_path | ensure_data_dir
+src/yescue/profile/__init__.py,3,01d740c1368fac0397de8477a883713ccfd14bb78fbd2d24e506853df9169c6a,
+src/yescue/profile/service.py,144,956314c2abfbab0682e6ac2872ed01655ad96a8350df4ab419c7926ebcb472e5,ProfileService | __init__ | get_profile | buckets | count_rows
+src/yescue/schemas/__init__.py,17,eca13983b4abb0fb858291912bde294393f8686a666ab1d0251fdd0a8c4fa342,
+src/yescue/schemas/mcp_tools.py,111,4d6e45aa5e357de19e374f5c7318927c89f59be00e16df59633018bfb28eec2f,design_schema_path | load_mcp_tools_document | _resolve_refs | expand_tool_schema | ValidationResult | _format_validator | validate_tool_payload | validate_envelope
+src/yescue/timeutil.py,15,9a35edb79ebc4910641f41da51156b3f3423d993176ae49c806db3e1a7055ce7,utcnow | ensure_utc
+tests/conftest.py,114,75b2e97bc09c038e89e7587472d80ba85f15478ceb201e6b64c2dd44952f8204,project_root | temp_database_path | load_json | db_path | db_engine | session_factory | db_session | owner_web_context | agent_context | _load
+tests/fixtures/github/repo_14.json,8,ba5cfb725a0f631050e5b44c7802a62b5b0f311ec792f5f0a5cccae81884a5b3,
+tests/fixtures/github/starred_page1.json,58,870985f2b73bd95cf43c3610261a92d9e37b9cbdf5d6e1e35be73e3be71d2941,
+tests/fixtures/github/starred_page2.json,31,714140fd948b67ed1be459da61fdd27bf9d15517a2b30af6e1c0abb69ddb11fd,
+tests/fixtures/github/user.json,5,2b7e98bb978df25754060efac080d99dfdc92f4d160cf1e6aa2803eefe808da8,
+tests/fixtures/mcp/invalid/endorse_illegal_dimension.json,6,c407a7a01c4fd78ea21bc83057ae4af8fbc59e8ddb1baf9c46317c13bc3196f5,
+tests/fixtures/mcp/invalid/endorse_with_owner_id.json,6,23e4e8b6c7a900d4d7c0f75bd98cb15f8209034568df2fe6d131205bccca180f,
+tests/fixtures/mcp/invalid/endorse_with_source_type.json,6,f779724ee6138a7c7f378a75636056ccf4f10660acb927c25196996e43c11593,
+tests/fixtures/mcp/invalid/record_non_private_visibility.json,19,a63166593ee15a41eb2dd3849a4d97f326a0186ac701b1eacd96fb498ff46211,
+tests/fixtures/mcp/invalid/search_limit_too_high.json,3,6e5ee5af318eb4ffef797780b5242c8fa7d205a5c9898d25d8e04703b708e680,
+tests/fixtures/mcp/valid/yescue_discover.input.json,8,9fc39a20770ebdd71c516003c839dc62864060970a47500867e5a001626af488,
+tests/fixtures/mcp/valid/yescue_discover.output.json,8,b96d75c54117f75e1e910464366afcae4542ca045954451f6d9642e6107356a3,
+tests/fixtures/mcp/valid/yescue_endorse.input.json,7,dff22d44ca8db07d161f8687c0bf52a3feb97f6ba1d0dfbca2bbf76e3f2c566d,
+tests/fixtures/mcp/valid/yescue_endorse.output.json,6,cef6dc64a892f2d927de0dc3f3d8d82ea508f0abc8bd28374ca1dcceaca0ba00,
+tests/fixtures/mcp/valid/yescue_get.input.json,3,ae46d2d9deb0f6ae85d757a18ed8156c26220e216e776ef08c0a7d10c84f3068,
+tests/fixtures/mcp/valid/yescue_get.output.json,19,d96ce610294f184e1ce95a54a0b60297aa5e6f3df6c97320cead20d2cd42bc16,
+tests/fixtures/mcp/valid/yescue_get_profile.input.json,1,ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356,
+tests/fixtures/mcp/valid/yescue_get_profile.output.json,11,46a2eaa3830c33e1d0c2bdaccbffdb1ee46ca37bf9feb32f54fd8e88ac1355b3,
+tests/fixtures/mcp/valid/yescue_revoke.input.json,5,752dd1f9aad700814ded622d836054934751f06ad930f32a0e8394d1e7b98ab7,
+tests/fixtures/mcp/valid/yescue_revoke.output.json,6,40239d41e62001a69eef942bfbb7a3df4e02ed9de09a0d41a8ffdf7a9e52fce6,
+tests/fixtures/mcp/valid/yescue_search.input.json,5,9286186a4f2485f46822c5e4068c09579792e3268a1432fcd5418f92bca71e50,
+tests/fixtures/mcp/valid/yescue_search.output.json,5,16b1aff4672d987b8bb18c7927553e6810aa1a2f027780639e54162d411ce5d9,
+tests/test_api.py,425,504d42c935b37eaa8b8bfa8950527f7ff6fa0ae2c77bd33f4a6c8424a0fa3e6e,api_db | app | client | _pair | test_rejects_unpaired_and_bad_host_origin | test_expired_or_reused_pairing_code | test_endorsement_write_search_cursor_and_csrf | test_profile_v1_dictionary_sample | test_graph_empty_without_peers | test_clients_approvals_export_openapi | test_github_import_route_with_fixture_client | factory
+tests/test_discovery.py,146,f3e3a734255b619fe9c87a71afa88eb19ccda0aeb2b4b95261d4a54b47ffa60d,test_jaccard_and_score_deterministic | test_indie_heuristic | test_discover_filters_known_stars_and_indie | test_discover_insufficient_profile | fake_fetch
+tests/test_endorsements.py,293,0f8ada23779e6a4947b3e60a2597e3e5b8420196bad2ea6bb46c664b2d9510f4,test_create_update_same_content_and_stale_version | test_idempotent_replay_and_param_conflict | test_revoke_restore_and_multi_source | test_agent_approval_queue_flow | test_reject_and_expire_prevent_write | test_export_delete_tombstone_and_clear
+tests/test_github_import.py,376,6bd8e6eca543063464bc2ae1a8347f9b66f945883ee308180898e397c708c4e4,_load | _star_client | test_missing_credential_preview | test_reject_cross_host_next_and_redirect | test_parse_two_pages_whitelist_and_times | test_import_two_pages_mutex_cancel_and_counts | test_rate_limit_uses_retry_after_and_permission_fails | test_reconcile_revokes_only_confirmed_missing | test_switched_user_refused | test_5xx_retries_then_fails | test_real_import_blocked_without_token
+tests/test_graph_collaborative.py,114,fa9d434e9548c25f29b25e98afc55c82f744efdee2793aa500c92ab75bb78815,test_diagram_jaccard_recommends_project_e | test_peer_corpus_roundtrip
+tests/test_identity_policy.py,74,04db8e468271d9d44a490883949481a2f2ca6c36ec5573f6fc3f31afaf6b930b,test_owner_isolation_get_search_export | test_agent_cannot_modify_human_record | test_cross_owner_identity_reference_denied
+tests/test_mcp_stdio_probe.py,55,932c646c08f2f2348044b73e106a8f10482905f7e9a8e2708d17476fa779d2ec,test_stdio_initialize_and_tools_list
+tests/test_mcp_tools.py,284,f16e87fa63ff83b4c1081814bc1252680a7d9843a421a973ce8bf83bffff0056,_boot_db | _issue_mcp_secret | _call_tool | test_unknown_token_rejected | test_rest_mcp_read_parity_and_revoke_auth | test_endorse_approval_flow_and_replay
+tests/test_migrations.py,139,946fcfcff26589862b406542a3829afdef9772fc6cc0916987789d5b022fe38c,test_upgrade_downgrade_reupgrade | test_seed_dimensions_idempotent | test_reject_conflicting_current_alias | test_reject_cross_owner_credential_writer
+tests/test_objects_urls.py,101,e1c877e3b31884852f60b381754dc8d09bd5fe5dc6678cb5f0926f1f75dcd1fe,test_github_rename_keeps_same_object | test_reused_full_name_does_not_inherit_history | test_url_normalization_rules | test_web_url_register_dedupes_normalized | test_github_root_url_requires_import | test_alias_conflict_refuses_merge
+tests/test_p1_07_resilience.py,115,8450f891718426cfff3e6fc9c075a7e7e9f051761bf017faf5b681304159480b,_pair | test_upgrade_head_idempotent | test_concurrent_human_endorse_same_url | test_export_has_no_secrets_and_clear_needs_confirm | once
+tests/test_paths.py,54,7a729aa07576381944bc6d8ff502d41b567ad76d3a41937b9a92e3bdf56896ae,test_find_project_root_from_repo_subdir | test_relative_data_dir_stable_across_cwd | test_temp_database_override_never_uses_personal_store
+tests/test_schemas.py,109,78b67f9c4e0e3974815e8a1fa1b6927514094249a07bb4de2716886e07867a94,test_valid_input_and_output_samples | test_rejects_forged_owner_id | test_rejects_client_supplied_source_type | test_rejects_illegal_dimension | test_rejects_non_private_visibility | test_rejects_search_limit_over_max | test_error_codes_cover_contract
+uv.lock,1604,5b41fef00171187086efb9e2c62064b73e854494bd7cfa8fa7b95d35f7093c57,

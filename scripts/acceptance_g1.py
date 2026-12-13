@@ -1,7 +1,7 @@
 """G1 acceptance driver: real GitHub import + A2–A6 API/MCP on a temp DB.
 
 Does not print tokens or personal repo names beyond counts/login length.
-Requires UNILIKE_GITHUB_TOKEN in the environment for A1.
+Requires YESCUE_GITHUB_TOKEN in the environment for A1.
 """
 
 from __future__ import annotations
@@ -15,16 +15,16 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from unilike.api.app import create_app
-from unilike.db.engine import create_session_factory, make_engine
-from unilike.db.migrate import upgrade_head
-from unilike.db.seeds import seed_dimensions
-from unilike.domain_errors import ApprovalRequired
-from unilike.endorsements import EndorsementService, WriteRequestService
-from unilike.github.client import GitHubClient
-from unilike.github.import_service import StarImportService
-from unilike.identity import IdentityService, Scope, bootstrap_owner
-from unilike.mcp.runtime import McpRuntime, tool_endorse, tool_get, tool_profile, tool_revoke, tool_search
+from yescue.api.app import create_app
+from yescue.db.engine import create_session_factory, make_engine
+from yescue.db.migrate import upgrade_head
+from yescue.db.seeds import seed_dimensions
+from yescue.domain_errors import ApprovalRequired
+from yescue.endorsements import EndorsementService, WriteRequestService
+from yescue.github.client import GitHubClient
+from yescue.github.import_service import StarImportService
+from yescue.identity import IdentityService, Scope, bootstrap_owner
+from yescue.mcp.runtime import McpRuntime, tool_endorse, tool_get, tool_profile, tool_revoke, tool_search
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "delivery" / "reports" / "g1-acceptance-latest.json"
@@ -42,7 +42,7 @@ def pair(client: TestClient, app) -> dict:
 
 def main() -> int:
     report: dict = {"scenarios": {}, "ok": True}
-    token = os.environ.get("UNILIKE_GITHUB_TOKEN", "").strip()
+    token = os.environ.get("YESCUE_GITHUB_TOKEN", "").strip()
     work = ROOT / ".local" / "g1-acceptance"
     work.mkdir(parents=True, exist_ok=True)
     db = work / "g1.sqlite3"
@@ -55,7 +55,7 @@ def main() -> int:
 
     # --- A1 real import ---
     if not token:
-        report["scenarios"]["A1"] = {"status": "blocked", "reason": "UNILIKE_GITHUB_TOKEN missing"}
+        report["scenarios"]["A1"] = {"status": "blocked", "reason": "YESCUE_GITHUB_TOKEN missing"}
         report["ok"] = False
     else:
         upgrade_head(database_path=db)
@@ -80,7 +80,7 @@ def main() -> int:
             session.commit()
             progress2 = svc.get_progress(finished2.id, owner_id=owner.id)
             from sqlalchemy import func, select
-            from unilike.db.models import Endorsement
+            from yescue.db.models import Endorsement
 
             native = session.scalar(
                 select(func.count()).select_from(Endorsement).where(
@@ -108,7 +108,7 @@ def main() -> int:
             session.close()
             engine.dispose()
 
-    os.environ["UNILIKE_DATABASE_PATH"] = str(db)
+    os.environ["YESCUE_DATABASE_PATH"] = str(db)
     app = create_app(database_path=db)
     api = TestClient(app, base_url="http://127.0.0.1:8765")
     tokens = pair(api, app)
@@ -196,7 +196,7 @@ def main() -> int:
     session.close()
     engine.dispose()
 
-    os.environ["UNILIKE_MCP_TOKEN"] = secret
+    os.environ["YESCUE_MCP_TOKEN"] = secret
     rt = McpRuntime(db)
     searched = tool_search(rt, q="g1-a2", limit=10)
     got = tool_get(rt, human_id) if human_id else None

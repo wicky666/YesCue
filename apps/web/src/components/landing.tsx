@@ -2,6 +2,7 @@
 
 import type { FormEvent } from "react";
 import { LocaleToggle } from "@/components/locale-toggle";
+import { Brand } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,7 +27,7 @@ export function Landing({
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
         <div>
-          <p className="brand-mark text-xl font-semibold">UniLike</p>
+          <div className="text-xl"><Brand /></div>
           <p className="text-xs text-muted-foreground">{t.brandTag}</p>
         </div>
         <div className="flex items-center gap-1">

@@ -41,7 +41,7 @@ export default defineConfig({
       timeout: 120_000,
       env: {
         ...process.env,
-        UNILIKE_API_ORIGIN: `http://127.0.0.1:${apiPort}`,
+        YESCUE_API_ORIGIN: `http://127.0.0.1:${apiPort}`,
       },
     },
   ],
