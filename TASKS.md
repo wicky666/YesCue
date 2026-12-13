@@ -1,6 +1,6 @@
 # 执行索引
 
-2026-12-13 · D027 品牌迁移完成。D028 批准 Phase E（V00–V08）本地实现，见 [Phase E 报告](docs/delivery/reports/2026-12-13-PHASE-E.md)。V09+ 真人验收仍待 Founder。
+2026-12-13 · D029 Phase E 已合入 `main`，V09 已领取。[V09 报告](docs/delivery/reports/2026-12-13-V09.md)。V09.2 五名新手由 Founder 执行。
 
 [当前接续点](docs/delivery/reports/PROJECT-STATUS.md) · [Cursor 指令](START-HERE.md) · [验收场景](docs/delivery/ACCEPTANCE.md)
 
