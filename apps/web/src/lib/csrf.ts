@@ -1,4 +1,4 @@
-const CSRF_KEY = "unilike_csrf";
+const CSRF_KEY = "yescue_csrf";
 
 export function getCsrf(): string | null {
   if (typeof window === "undefined") return null;

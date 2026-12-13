@@ -1,1 +1,1 @@
-"""Discovery package marker — implementation lives in unilike.discovery."""
+"""Discovery package marker — implementation lives in yescue.discovery."""

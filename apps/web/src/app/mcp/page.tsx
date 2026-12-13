@@ -16,12 +16,15 @@ import {
 import type { ApprovalItem, ClientItem, CreatedClient } from "@/lib/types";
 
 export default function McpPage() {
-  const { t } = useLocale();
+  const { t,locale } = useLocale();
+  const zh=locale==="zh";
+  const [recent,setRecent]=useState<Awaited<ReturnType<typeof listApprovals>>["recent"]>([]);
+  const [notice,setNotice]=useState("");
   const [clients, setClients] = useState<ClientItem[]>([]);
   const [approvals, setApprovals] = useState<ApprovalItem[]>([]);
   const [created, setCreated] = useState<CreatedClient | null>(null);
   const [name, setName] = useState("codex");
-  const [requestWrite, setRequestWrite] = useState(true);
+  const [requestWrite, setRequestWrite] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -31,13 +34,15 @@ export default function McpPage() {
       const [c, a] = await Promise.all([listClients(), listApprovals()]);
       setClients(c.items);
       setApprovals(a.items);
+      setRecent(a.recent);
     } catch (err) {
       setError(err instanceof Error ? err.message : t.loadFailed);
     }
   }, [t.loadFailed]);
 
   useEffect(() => {
-    void refresh();
+    const timer = setTimeout(refresh, 0);
+    return () => clearTimeout(timer);
   }, [refresh]);
 
   async function onCreate(e: React.FormEvent) {
@@ -77,6 +82,7 @@ export default function McpPage() {
     setBusy(true);
     try {
       await decideApproval(requestId, decision);
+      setNotice(decision==="approve"?(zh?"已批准。请让同一客户端在到期前用原参数和原键重试，再刷新查看结果。":"Approved. Retry in the same client with identical inputs and key before expiry, then refresh."):(zh?"已拒绝。":"Denied."));
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : t.loadFailed);
@@ -90,6 +96,12 @@ export default function McpPage() {
       <PageHeader title={t.mcpTitle} description={t.mcpDesc} />
       <p className="text-sm text-muted-foreground">{t.mcpGuide}</p>
 
+      <details><summary>{zh?"连接模板与只读自检":"Connection template & read check"}</summary>
+        <p className="my-3 text-sm">{zh?"将目录改为实际路径，使用客户端的密钥管理器传入环境变量。读取内容可能发送到你的模型服务。":"Set the local directory and supply the token using your client’s secret store. Retrieved data may reach its model provider."}</p>
+        <pre className="overflow-auto bg-muted p-3 text-xs">{JSON.stringify({mcpServers:{yescue:{command:"uv",args:["--directory","<local-YesCue-path>","run","--locked","python","-m","yescue.mcp"]}}},null,2)}</pre>
+        <p className="mt-3 text-sm">{zh?"在同一凭据环境下从项目根目录运行":"Run from the repository with the same environment"} <code>uv run --locked python scripts/check_mcp.py</code></p>
+      </details>
+      <p role="status">{notice}</p>
       {error ? (
         <p className="text-sm text-destructive" role="alert">
           {error}
@@ -141,7 +153,7 @@ export default function McpPage() {
             <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
               <div>
                 <p className="text-sm">
-                  {c.id.slice(0, 8)}… · {c.scopes.join(", ")}
+                  {c.name} · {c.id.slice(0, 8)}… · {c.scopes.join(", ")}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {t.expires} {c.expires_at}
@@ -174,12 +186,11 @@ export default function McpPage() {
         <ul className="divide-y divide-border" data-testid="approval-list">
           {approvals.map((a) => (
             <li key={a.request_id} className="space-y-2 py-3">
-              <p className="text-sm">
-                <span className="font-medium">{a.operation}</span> · {a.request_id}
-              </p>
-              <pre className="overflow-x-auto rounded-md border border-border bg-muted/40 p-2 font-mono text-xs">
-                {JSON.stringify(a.after, null, 2)}
-              </pre>
+              <h3 className="font-semibold">{a.client_name} · {a.client_id.slice(0,8)} · {a.operation}</h3>
+              <p>{a.target_url || a.target} · {zh?"受指令 Agent":"User-directed agent"}</p>
+              <p>{zh?"当前":"Before"} v{a.before?.version??0} · {a.before?.dimensions?.join(", ")} {a.before?.reason||"—"}</p>
+              <p>{zh?"请求":"Request"} v{a.after.expected_version} → {a.operation==="revoke"?t.revoke:a.after.dimensions?.join(", ")} {a.after.reason}</p>
+              <p className="text-sm">{t.expires} {new Date(a.expires_at).toLocaleString()} · #{a.request_id.slice(-8)}</p>
               <div className="flex flex-wrap gap-2">
                 <Button
                   type="button"
@@ -205,6 +216,7 @@ export default function McpPage() {
           <p className="text-sm text-muted-foreground">{t.noApprovals}</p>
         ) : null}
       </section>
+    <details><summary>{zh?"最近的请求":"Recent requests"}</summary>{recent.map(r=><p key={r.request_id} className="py-2 text-sm">{r.client_id.slice(0,8)} · {r.operation} #{r.request_id.slice(-8)} · {r.state}</p>)}</details>
     </>
   );
 }

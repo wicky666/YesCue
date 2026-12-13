@@ -11,13 +11,13 @@
 
 | 子项 | 产物 |
 | --- | --- |
-| P1-04.01 | `unilike.api`：`127.0.0.1` Host/Origin、一次性配对、HttpOnly 会话、CSRF、日志脱敏、`Cache-Control: no-store` |
+| P1-04.01 | `yescue.api`：`127.0.0.1` Host/Origin、一次性配对、HttpOnly 会话、CSRF、日志脱敏、`Cache-Control: no-store` |
 | P1-04.02 | 详情/搜索、签名游标（绑定 owner+筛选+data_revision）、篡改游标 400 |
 | P1-04.03 | `profile-v1`：字典样本 mcp=2/agent=1/Python=1/缺语言=1；撤 human 后样本仍 2 |
 | P1-04.04 | 写入/撤回/删除、clients、approvals、github import（可注入 fixture client）、export |
 | P1-04.05 | FastAPI `/openapi.json`；路径清单 [openapi-p1-04.paths.json](openapi-p1-04.paths.json)；前端可按 `/v1` 接入 |
 
-启动：`uv run unilike-api`（控制台打印 pairing/confirm code）
+启动：`uv run yescue-api`（控制台打印 pairing/confirm code）
 
 ## 验证
 
@@ -30,17 +30,17 @@
 
 ### 前端接入标记
 
-契约版本：`UniLike Local API` / 包版本 `0.1.0`。建议下一包 P1-06 用 OpenAPI 生成 TS 客户端；生成命令待前端脚手架后执行，例如 `npx openapi-typescript http://127.0.0.1:8765/openapi.json -o src/api/schema.ts`（需本机 API 已启动）。
+契约版本：`YesCue Local API` / 包版本 `0.1.0`。建议下一包 P1-06 用 OpenAPI 生成 TS 客户端；生成命令待前端脚手架后执行，例如 `npx openapi-typescript http://127.0.0.1:8765/openapi.json -o src/api/schema.ts`（需本机 API 已启动）。
 
 ## 可复演
 
 ```powershell
-cd D:\Git_Workspace\UniLike
+cd D:\Git_Workspace\YesCue
 git checkout p1-04-rest-profile
 .\scripts\check-genesis.cmd
 uv sync --frozen --extra dev
 uv run pytest -q
-# 可选：uv run unilike-api
+# 可选：uv run yescue-api
 ```
 
 ## 剩余风险

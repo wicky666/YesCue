@@ -77,7 +77,7 @@ export async function apiFetch<T>(
     if (response.status === 401) {
       clearCsrf();
       if (typeof window !== "undefined" && !path.includes("/v1/session")) {
-        window.dispatchEvent(new Event("unilike:unauthorized"));
+        window.dispatchEvent(new Event("yescue:unauthorized"));
       }
     }
 

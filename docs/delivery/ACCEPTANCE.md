@@ -17,13 +17,13 @@
 
 ```powershell
 uv sync --frozen --extra dev
-uv run unilike-db upgrade
+uv run yescue-db upgrade
 uv run pytest -q
 npm.cmd --prefix apps/web ci
 npm.cmd --prefix apps/web run typecheck
 npm.cmd --prefix apps/web run build
 npm.cmd --prefix apps/web run test:e2e
-# 手工：uv run unilike-api  +  npm.cmd --prefix apps/web run dev
+# 手工：uv run yescue-api  +  npm.cmd --prefix apps/web run dev
 # 安装说明：docs/delivery/INSTALL_WINDOWS.md
 ```
 

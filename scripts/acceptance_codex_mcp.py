@@ -8,12 +8,12 @@ from datetime import timedelta
 from pathlib import Path
 from uuid import uuid4
 
-from unilike.db.engine import create_session_factory, make_engine
-from unilike.db.migrate import upgrade_head
-from unilike.db.seeds import seed_dimensions
-from unilike.endorsements import EndorsementService
-from unilike.identity import IdentityService, Scope, bootstrap_owner
-from unilike.identity.context import AccessContext
+from yescue.db.engine import create_session_factory, make_engine
+from yescue.db.migrate import upgrade_head
+from yescue.db.seeds import seed_dimensions
+from yescue.endorsements import EndorsementService
+from yescue.identity import IdentityService, Scope, bootstrap_owner
+from yescue.identity.context import AccessContext
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / ".local" / "g1-codex"

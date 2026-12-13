@@ -1,5 +1,5 @@
-"""Endorsement domain — implementation lives in unilike.endorsements."""
+"""Endorsement domain — implementation lives in yescue.endorsements."""
 
-from unilike.endorsements import EndorsementService, ExportSnapshot, WriteRequestService
+from yescue.endorsements import EndorsementService, ExportSnapshot, WriteRequestService
 
 __all__ = ["EndorsementService", "ExportSnapshot", "WriteRequestService"]

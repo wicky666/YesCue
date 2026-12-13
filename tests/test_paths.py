@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from unilike.paths import (
+from yescue.paths import (
     find_project_root,
     resolve_data_dir,
     resolve_database_path,
@@ -19,7 +19,7 @@ def test_find_project_root_from_repo_subdir(project_root: Path) -> None:
 def test_relative_data_dir_stable_across_cwd(
     project_root: Path, tmp_path: Path
 ) -> None:
-    env = {"UNILIKE_DATA_DIR": ".local"}
+    env = {"YESCUE_DATA_DIR": ".local"}
     expected = (project_root / ".local").resolve()
     previous = Path.cwd()
     other = tmp_path / "other-cwd"
@@ -40,15 +40,15 @@ def test_temp_database_override_never_uses_personal_store(
     project_root: Path, temp_database_path: Path
 ) -> None:
     personal = resolve_database_path(
-        env={"UNILIKE_DATA_DIR": ".local"},
+        env={"YESCUE_DATA_DIR": ".local"},
         project_root=project_root,
     )
     isolated = resolve_database_path(
-        env={"UNILIKE_DATA_DIR": ".local"},
+        env={"YESCUE_DATA_DIR": ".local"},
         project_root=project_root,
         override=temp_database_path,
     )
     assert isolated == temp_database_path.resolve()
     assert isolated != personal
-    assert personal.name == "unilike.sqlite3"
+    assert personal.name == "yescue.sqlite3"
     assert ".local" in personal.parts

@@ -9,19 +9,19 @@ from uuid import uuid4
 
 import pytest
 
-from unilike.domain_errors import Busy
-from unilike.github.client import GitHubClient
-from unilike.github.clock import FakeClock
-from unilike.github.errors import (
+from yescue.domain_errors import Busy
+from yescue.github.client import GitHubClient
+from yescue.github.clock import FakeClock
+from yescue.github.errors import (
     GitHubForbiddenError,
     GitHubRateLimitError,
     GitHubRedirectError,
     MissingCredentialError,
 )
-from unilike.github.import_service import StarImportService
-from unilike.github.parse import parse_starred_page
-from unilike.github.transport import FixtureTransport, HttpResponse
-from unilike.db.models import Endorsement
+from yescue.github.import_service import StarImportService
+from yescue.github.parse import parse_starred_page
+from yescue.github.transport import FixtureTransport, HttpResponse
+from yescue.db.models import Endorsement
 from sqlalchemy import select
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "github"
@@ -370,7 +370,7 @@ def test_5xx_retries_then_fails() -> None:
 
 
 def test_real_import_blocked_without_token() -> None:
-    """P1-03.06 requires Founder-configured UNILIKE_GITHUB_TOKEN."""
+    """P1-03.06 requires Founder-configured YESCUE_GITHUB_TOKEN."""
     client = GitHubClient(token="")
     with pytest.raises(MissingCredentialError):
         client.require_token()

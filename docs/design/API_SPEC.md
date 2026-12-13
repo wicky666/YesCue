@@ -52,3 +52,14 @@
 | MCP 专用 | APPROVAL_REQUIRED、APPROVAL_DENIED、APPROVAL_EXPIRED | 待批准时引导用户确认，拒绝或过期终止 |
 
 示例先 `GET /v1/endorsements?source_type=native_star&limit=1`，将返回的 `items[0].object.object_id` 用于 POST /v1/endorsements，正文按 [MCP 样本](MCP_SPEC.md) 的输入对象生成新键。按响应 endorsement_id 查询并核对 human_direct，同时原 Star 仍可查询。
+
+## Phase E · D028 接口增量（优先于上文）
+
+所有新增路由均在 /v1，使用同一回环、会话、写 Origin 与 CSRF。主体由服务器决定。
+
+- POST /objects/resolve-github 接受 {"full_name":"sample/demo-800","expected_repo_id":"800"}。手贴可省预期 ID。只核验 GitHub 公有仓库，返回 object_id、github_repo_id、full_name、verified_at。409 表示身份冲突，422 表示无法验证。解析不算认可。客户端随后以 object_id、expected_version=0、动作 UUID 提交已有 /endorsements，不传系统理由。
+- 上游认证失败用 424 GITHUB_AUTH_REQUIRED，网络故障用 503 GITHUB_UNAVAILABLE。本机会话无效仍用 401。POST /imports/github 先提交任务并返回 202，用 run_id 查询或取消。重试保留原键，成功后用户发起新动作换键。
+- GET /discover 与 MCP 共用有效过滤器、来源、数据不足状态。POST /discovery/peers 在实库拒绝未经独立核验的声明。未复核语料不参与结果。GET /feedback 返回本人标记。PUT /feedback/800 接受 {"kind":"known"}，kind 另可为 irrelevant、later。DELETE 同路径撤回。均只影响发现排序，非认可。
+- GET /approvals 的 request_id 为 writer_id:operation:key，决定绑定当前 owner。旧 operation:key 仅在唯一时接受。GET /clients 供自检。导出仍走 POST /me/export，不含第三方语料、凭据和审批正文。
+
+Phase E 补充。核验响应的 revoked_version 仅在本人有已撤回的直接认可时返回版本，恢复仍须乐观锁。GET /approvals 附最近 20 条 recent，限本人的请求号、客户端、操作和状态，无提交正文。

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YesCue · Offline sample</title>
+<style>
+*{box-sizing:border-box}body{background:#fbfaf8;color:#172e25;font:16px/1.5 system-ui;margin:0 auto;max-width:700px;padding:clamp(16px,5vw,36px)}header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}strong{font-size:22px;letter-spacing:-1px}small{font-weight:600;color:#47685b}article{border-block:1px solid #d8dfd9;padding:20px 0;margin:16px 0}h1{margin:8px 0;line-height:1.1;font-size:clamp(26px,6vw,40px);letter-spacing:-1px}p{margin:12px 0}button{font:inherit;border:1px solid #c1cfc8;border-radius:7px;background:none;color:inherit;cursor:pointer;padding:10px 15px}#yes{background:#1b4033;color:white}#why{border-left:3px solid #2e614a;padding-left:12px}button:focus-visible{outline:3px solid #588675;outline-offset:3px}
+</style></head>
+<body>
+<header><strong>YesCue.</strong><small id="sample"></small><button id="lang">中文</button></header>
+<article><small id="count"></small><h1 id="project"></h1><p id="desc"></p><p id="why"></p></article>
+<footer><button id="yes"></button><button id="next"></button></footer>
+<p id="status" role="status"></p><small id="privacy"></small>
+<script>
+const el=id=>document.getElementById(id);
+const samples=[
+["sample/needle","A tiny local code search engine.","本地代码搜索工具。","Rust · search"],
+["sample/tide","Visualize your SQLite query plans.","可视化 SQLite 查询计划。","SQLite · tools"],
+["sample/orbit","Inspect local AI tool calls.","检查本地 AI 工具调用。","MCP · Python"]
+];
+let zh=location.hash==="#zh", i=0;
+const kept=new Set();
+function draw(){
+ document.documentElement.lang=zh?"zh":"en";
+ const row=samples[i];
+ el("lang").textContent=zh?"English":"中文";
+ el("sample").textContent=zh?"虚构示例 · 仅本页可见":"Fictional sample · Only visible here";
+ el("count").textContent=(i+1)+" / "+samples.length;
+ el("project").textContent=row[0];
+ el("desc").textContent=row[zh?2:1];
+ el("why").textContent=(zh?"与你的示例 Stars 主题重合 · ":"Shared topics with sample Stars · ")+row[3];
+ el("yes").textContent=kept.has(i)?zh?"撤销认可":"Undo endorsement":zh?"认可 · 值得研究":"Endorse · Worth studying";
+ el("next").textContent=zh?"下一个 →":"Next →";
+ el("status").textContent=(zh?"示例清单 · ":"Sample list · ")+([...kept].map(n=>samples[n][0]).join(", ")||(zh?"空":"Empty"));
+ el("privacy").textContent=zh?"不联网，不写入你的清单。刷新即重置。":"Offline. Your real list is untouched. Reload to reset.";
+}
+el("lang").onclick=()=>{zh=!zh;draw()};
+el("yes").onclick=()=>{if(kept.has(i))kept.delete(i);else kept.add(i);draw()};
+el("next").onclick=()=>{i=(i+1)%samples.length;draw()};
+draw();
+</script></body></html>

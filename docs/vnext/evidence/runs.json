@@ -1,0 +1,222 @@
+[
+  {
+    "chrome": "158.0.8127.108"
+  },
+  {
+    "label": "01-start",
+    "ms": 243,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "02-likes",
+    "ms": 268,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "04-empty",
+    "ms": 647,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "05-link",
+    "ms": 765,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "06-creator",
+    "ms": 357,
+    "errors": [
+      [
+        "/v1/endorsements",
+        422
+      ]
+    ],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "07-mcp",
+    "ms": 624,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "08-approval",
+    "ms": 8376,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "pendingAfter750ms": 0
+  },
+  {
+    "label": "09-replay",
+    "ms": 1962,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "stdio": [
+      "yescue_endorse,yescue_revoke,yescue_get,yescue_search,yescue_get_profile,yescue_discover",
+      "APPROVAL_REQUIRED",
+      "('active', False)",
+      "('active', True)"
+    ]
+  },
+  {
+    "label": "10-home",
+    "ms": 623,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "backAtPair": 1
+  },
+  {
+    "label": "03-missing",
+    "ms": 1382,
+    "errors": [
+      [
+        "/v1/github/account",
+        401
+      ]
+    ],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "11-pair",
+    "ms": 195,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "12-likes",
+    "ms": 169,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "13-preview",
+    "ms": 720,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "14-import",
+    "ms": 1377,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "sameRun": true
+  },
+  {
+    "label": "14b-resync",
+    "ms": 638,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "15-profile",
+    "ms": 669,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "16-search",
+    "ms": 1341,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "17-discover",
+    "ms": 970,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "18-default",
+    "ms": 704,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "19-candidate",
+    "ms": 816,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "20-endorse",
+    "ms": 582,
+    "errors": [
+      [
+        "/v1/endorsements",
+        422
+      ]
+    ],
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "label": "21-phone",
+    "ms": 666,
+    "errors": [],
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "firstResultY": 1602,
+    "phoneHeight": 844
+  },
+  {
+    "label": "22-graph",
+    "ms": 704,
+    "errors": [],
+    "width": 390,
+    "overflow": 0
+  },
+  {
+    "exportKeys": [
+      "format",
+      "exported_at",
+      "owner_id",
+      "endorsements",
+      "objects",
+      "aliases",
+      "import_runs",
+      "dimensions",
+      "schema_version"
+    ]
+  },
+  {
+    "label": "23-portability",
+    "ms": 1975,
+    "errors": [],
+    "width": 1440,
+    "overflow": 0
+  }
+]

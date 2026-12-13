@@ -1,4 +1,4 @@
-# UniLike 商业方向 · Open Core
+# YesCue 商业方向 · Open Core
 
 2026-12-13 · Founder 产品方向纪要。下列定价与收入情景均为**待验证假设**，不是承诺、预测或已授权建设范围。支付、托管、公开发布与许可证选择仍需单独决策。
 
@@ -43,12 +43,12 @@
 
 | 产品 | 客户 | 试价假设 | 优先级 |
 | --- | --- | --- | --- |
-| UniLike Pro | 独立开发者、创业者 | $9.9/月 | P0 |
-| UniLike Radar | 研究员、内容创作者 | $29/月 | P0 |
-| UniLike Promotion | 开源项目、AI 工具厂商 | $99–999/次 | P1 |
-| UniLike MCP Cloud | AI 应用、Agent 开发者 | $19–99/月 | P1 |
-| UniLike Intelligence | 科技企业、投资机构 | $299–1,999/月 | P2 |
-| UniLike Marketplace | 专业研究者、开发者 | 15%–20% 佣金 | P3 |
+| YesCue Pro | 独立开发者、创业者 | $9.9/月 | P0 |
+| YesCue Radar | 研究员、内容创作者 | $29/月 | P0 |
+| YesCue Promotion | 开源项目、AI 工具厂商 | $99–999/次 | P1 |
+| YesCue MCP Cloud | AI 应用、Agent 开发者 | $19–99/月 | P1 |
+| YesCue Intelligence | 科技企业、投资机构 | $299–1,999/月 | P2 |
+| YesCue Marketplace | 专业研究者、开发者 | 15%–20% 佣金 | P3 |
 
 近期待验证的双边价值：
 

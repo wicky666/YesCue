@@ -1,6 +1,6 @@
-"""GitHub adapter surface — implementation lives in unilike.github."""
+"""GitHub adapter surface — implementation lives in yescue.github."""
 
-from unilike.github import (
+from yescue.github import (
     GitHubClient,
     GitHubClientError,
     ParsedStar,

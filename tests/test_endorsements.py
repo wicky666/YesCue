@@ -9,11 +9,11 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from unilike.domain_errors import ApprovalRequired, Conflict, Forbidden
-from unilike.endorsements import EndorsementService, WriteRequestService
-from unilike.identity import IdentityService, Scope
-from unilike.objects import ObjectService
-from unilike.timeutil import utcnow
+from yescue.domain_errors import ApprovalRequired, Conflict, Forbidden
+from yescue.endorsements import EndorsementService, WriteRequestService
+from yescue.identity import IdentityService, Scope
+from yescue.objects import ObjectService
+from yescue.timeutil import utcnow
 
 
 def test_create_update_same_content_and_stale_version(db_session, owner_web_context) -> None:
@@ -222,7 +222,10 @@ def test_reject_and_expire_prevent_write(db_session, agent_context) -> None:
         operation="endorse",
         key=str(key),
     )
-    # After reject, same key can start a new pending cycle.
+    with pytest.raises(Conflict):
+        svc.request_agent_endorse(agent_ctx, url="https://example.org/reject",
+                                  expected_version=0, idempotency_key=key)
+    key = uuid4()
     with pytest.raises(ApprovalRequired):
         svc.request_agent_endorse(
             agent_ctx,
@@ -231,7 +234,7 @@ def test_reject_and_expire_prevent_write(db_session, agent_context) -> None:
             idempotency_key=key,
         )
     row = db_session.get(
-        __import__("unilike.db.models", fromlist=["WriteRequest"]).WriteRequest,
+        __import__("yescue.db.models", fromlist=["WriteRequest"]).WriteRequest,
         (str(agent_ctx.owner_id), str(agent_ctx.writer_id), "endorse", str(key)),
     )
     assert row is not None
@@ -266,7 +269,7 @@ def test_export_delete_tombstone_and_clear(
     )
     snap = svc.export_owner(ctx)
     parsed = json.loads(snap.to_json())
-    assert parsed["format"] == "unilike-export-v1"
+    assert parsed["format"] == "yescue-export-v1"
     assert "credentials" not in parsed
     assert "write_requests" not in parsed
     assert parsed["endorsements"][0]["reason"] == "keep private"
@@ -274,7 +277,7 @@ def test_export_delete_tombstone_and_clear(
     deleted_id = UUID(row.id)
     svc.delete_endorsement(ctx, deleted_id)
     db_session.commit()
-    from unilike.domain_errors import NotFound
+    from yescue.domain_errors import NotFound
 
     with pytest.raises(NotFound):
         svc.get(ctx, deleted_id)

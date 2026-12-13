@@ -1,6 +1,6 @@
-"""Run ``python -m apps.mcp`` after installing the unilike package."""
+"""Run ``python -m apps.mcp`` after installing the yescue package."""
 
-from unilike.mcp.server import main
+from yescue.mcp.server import main
 
 if __name__ == "__main__":
     main()

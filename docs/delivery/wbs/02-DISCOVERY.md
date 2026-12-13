@@ -1,6 +1,6 @@
 # 受控群体发现 · WBS
 
-共 20 项，初估 102 人时。见[执行规则](../../../START-HERE.md)、[里程碑](../../../ROADMAP.md)与[验收手册](../ACCEPTANCE.md)。Cursor 负责技术与文档，涉及真实参与者、授权、访谈、收款或发布时由 Founder 主责，Cursor 负责准备与核验。每行完成后在最后一列附脱敏报告链接。阶段门独立于任务勾选。
+共 23 项，初估 120 人时，含 D019 后追加的 P2-00 三项。见[执行规则](../../../START-HERE.md)、[里程碑](../../../ROADMAP.md)与[验收手册](../ACCEPTANCE.md)。Cursor 负责技术与文档，涉及真实参与者、授权、访谈、收款或发布时由 Founder 主责，Cursor 负责准备与核验。每行完成后在最后一列附脱敏报告链接。阶段门独立于任务勾选。
 
 **D019：** G1 已通过；允许先交付 **个人 Discover**（`personal_match`），群体证据仍待 P2-02。
 
@@ -9,7 +9,7 @@
 | 状态 | WBS | 前置 | 人时 | 工作与产物 | 验收及证据 |
 | --- | --- | --- | ---: | --- | --- |
 | [x] | P2-00.01 | D019 | 8 | 已知集过滤 + 主题 Jaccard 基线 + GitHub Search 候选 + `GET /v1/discover` + Web Discover | 排除已 Star/认可；标明 personal_match；缺画像/Token/候选有明确状态 · [报告](../reports/2026-12-13-P2-00-PERSONAL-DISCOVER.md) |
-| [x] | P2-00.02 | P2-00.01 | 4 | Discover v2 过滤器 + MCP `unilike_discover`（30 天 / stars&lt;500 / indie / 商业研究） | Agent 话术可查询；诚实 `unavailable` · [报告](../reports/2026-12-13-P2-DISCOVER-V2-AGENT.md) |
+| [x] | P2-00.02 | P2-00.01 | 4 | Discover v2 过滤器 + MCP `yescue_discover`（30 天 / stars&lt;500 / indie / 商业研究） | Agent 话术可查询；诚实 `unavailable` · [报告](../reports/2026-12-13-P2-DISCOVER-V2-AGENT.md) |
 | [x] | P2-00.03 | P2-00.02 | 6 | 授权同伴语料 + Jaccard/Cosine 协同过滤（图示 CF，无 LLM）+ `mode=auto\|personal\|collaborative` + Web peers | 图示用例推荐「项目 E」；无同伴不伪造背书 · [报告](../reports/2026-12-13-P2-COLLABORATIVE-CF.md) |
 
 ## P2-01 · 个人复用与试点准备

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from unilike.graph.collaborative import PeerSet, collaborative_recommend
-from unilike.graph.similarity import cosine_binary, jaccard
+from yescue.graph.collaborative import PeerSet, collaborative_recommend
+from yescue.graph.similarity import cosine_binary, jaccard
 
 
 def test_diagram_jaccard_recommends_project_e() -> None:
@@ -47,11 +47,11 @@ def test_diagram_jaccard_recommends_project_e() -> None:
 
 
 def test_peer_corpus_roundtrip(db_session, owner_web_context) -> None:
-    from unilike.discovery.collaborative_service import CollaborativeDiscoverService
-    from unilike.discovery.peers import PeerService
-    from unilike.endorsements import EndorsementService
-    from unilike.objects import ObjectService
-    from unilike.timeutil import utcnow
+    from yescue.discovery.collaborative_service import CollaborativeDiscoverService
+    from yescue.discovery.peers import PeerService
+    from yescue.endorsements import EndorsementService
+    from yescue.objects import ObjectService
+    from yescue.timeutil import utcnow
 
     ctx, _ = owner_web_context
     objects = ObjectService(db_session)
@@ -76,6 +76,7 @@ def test_peer_corpus_roundtrip(db_session, owner_web_context) -> None:
             allow_empty_dimensions=True,
         )
 
+    db_session.info["fixture_peer_keys"] = {"user-b"}
     peers = PeerService(db_session)
     peers.upsert_peer(
         ctx,
@@ -102,7 +103,7 @@ def test_peer_corpus_roundtrip(db_session, owner_web_context) -> None:
     assert result["items"][0]["full_name"] == "example/project-e"
     assert "No LLM" in result["items"][0]["explanation"]
 
-    from unilike.graph.service import GraphService
+    from yescue.graph.service import GraphService
 
     graph = GraphService(db_session).get_graph(ctx, object_limit=20)
     assert graph["status"] == "ok"
@@ -112,3 +113,10 @@ def test_peer_corpus_roundtrip(db_session, owner_web_context) -> None:
     early = graph["early_items"]
     assert early[0]["github_repo_id"] == "5"
     assert any(edge["target"] == "object:5" for edge in graph["edges"])
+    # No session-independent authority is conferred by the stored consent note.
+    db_session.info.clear()
+    assert not peers.load_peer_sets(ctx)
+    assert GraphService(db_session).get_graph(ctx)["peer_count"] == 0
+    db_session.info["fixture_peer_keys"] = {"user-b"}
+    peers.revoke_peer(ctx, peers.list_peers(ctx)[0]["peer_id"])
+    assert peers.load_peer_sets(ctx) == []

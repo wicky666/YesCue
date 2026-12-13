@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YesCue — Every Yes Is a Signal.</title>
+<meta name="description" content="Endorse Everything. Discover What Matters. A local-first home for the judgments behind your GitHub Stars.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f3;color:#19342b;font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.55}main{max-width:1320px;width:89%;margin:auto}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;background:none;padding:0}a:hover,button:hover{text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #cc6b27;outline-offset:4px}
+header,nav,.row,footer,.logo{display:flex;gap:24px;align-items:center;justify-content:space-between}header{height:96px}.logo{justify-content:flex-start;gap:11px;font-size:29px;letter-spacing:-1.3px;font-weight:700}.logo svg{width:40px}.pill{border:1px solid #a3b4aa;border-radius:50px;padding:9px 18px;font-weight:600}
+.hero,.story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:58px 0 80px}.mono{font:600 13px/1.55 Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(51px,5.2vw,88px);letter-spacing:-.062em;line-height:1.15;margin:25px 0 24px;font-weight:650}html[lang=en] h1{font-size:clamp(50px,5.7vw,92px);line-height:1.03}em{font-family:Georgia,serif;font-weight:400;color:#287455}
+.lead{color:#4c655b;font-size:clamp(17px,1.36vw,22px);max-width:510px;line-height:1.8}.cta{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:34px}.fill{color:white;background:#193b30;border-radius:9px;display:inline-flex;align-items:center;gap:16px;padding:15px 22px;font-weight:600}
+.demo{padding:32px;background:#16352b;color:#eaf6eb;border-radius:22px;min-height:465px;display:flex;flex-direction:column;justify-content:space-between}.demo .mono{font-size:12px;color:#c3e3c7}.steps{display:flex;gap:4px;margin:30px 0 8px}.steps button{text-align:left;flex:1;font-size:14px;color:#c1d7ca;border-top:2px solid #658175;padding:10px 0;min-height:46px}.steps button[aria-pressed=true]{color:#e1ffc2;border-color:#d4f499;font-weight:600}
+.record{background:#fafbf5;color:#152f27;border-radius:12px;padding:26px 25px;margin:7px 0 22px;min-height:216px}.record .mono{color:#416b59}.record b{font-size:23px;letter-spacing:-.6px;line-height:1.25;display:block;margin:14px 0}.record p{color:#496154;line-height:1.65}.next{min-height:44px;color:#def9af;white-space:nowrap}small{color:#c8ddd2;font-size:13px}.values{border-top:1px solid #b5c7bc;border-bottom:1px solid #b5c7bc;padding:23px 0}.values span{font-size:16px}.story{padding:80px 0}.story h2{font:normal 51px/1.1 Georgia,serif;letter-spacing:-2px}.story p{font-size:18px;color:#496154;line-height:1.85}footer{padding:32px 0;border-top:1px solid #b5c7bc;font-size:14px}
+@media(max-width:900px){header{height:78px}.hero,.story{grid-template-columns:100%;gap:34px;padding:28px 0 44px}h1,html[lang=en] h1{font-size:clamp(40px,10.8vw,68px)}.logo{font-size:24px}.logo svg{width:33px}nav,.row{gap:12px}.pill{padding:7px 11px}nav{font-size:14px}.demo{padding:22px;min-height:438px}.record{min-height:233px;padding:21px}.record b{font-size:20px}.values,footer{align-items:flex-start;flex-direction:column;gap:8px}.story h2{font-size:40px}.cta{gap:14px}.mono{font-size:11px}.story{padding-top:45px}.demo .mono{font-size:11px}}
+</style>
+<main><header><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#203b33"/><g stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="31" r="20"/><path d="m22 31 7 7 13-15m1 20 10 10"/></g></svg> YesCue</div><nav><button class="pill" id="locale">English</button><a href="https://github.com/wicky666/YesCue">GitHub ↗</a></nav></header>
+<section class="hero"><div><div class="mono">Every Yes Is a Signal.</div><h1 id="headline"></h1><p class="lead" id="intro"></p><div class="cta"><a class="fill" href="../prototype/index.html" id="demo"></a><a id="download" href="yescue-social.png" target="_blank" rel="noopener"></a></div></div>
+<section class="demo"><div class="row"><div class="mono" id="label"></div><div class="mono" id="counter"></div></div>
+<nav class="steps"></nav><div class="record" aria-live="polite"><div class="mono" id="source"></div><b id="title"></b><p id="copy"></p></div><div class="row"><small id="privacy"></small><button id="next" class="next"></button></div></section></section>
+<div class="row values"><span>01　<b id="v1"></b></span><span>02　<b id="v2"></b></span><span>03　<b id="v3"></b></span></div>
+<section class="story"><h2>Endorse Everything.<br><em>Discover What Matters.</em></h2><p id="story"></p></section>
+<footer><b>YesCue　 /　 The Human Value Network for AI.</b><a href="https://github.com/wicky666/YesCue" id="more"></a></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+let en=false,step=0
+const scenes=[
+[['兴趣线索','GitHub Star · 示例','我标记过一个离线搜索工具。','当时点了 Star，只代表我想看看它。等到要做技术选型，我还需要知道它适不适合这个项目。'],['我的判断','本人记录 · 示例','为什么值得研究？','我给项目文档加了一条私有理由：“支持离线搜索，适合出差演示。多人权限还没验证。”'],['助手复用','MCP · 模拟回答','上次哪个方案适合离线演示？','你曾给一份搜索工具文档写过理由，提到可以离线检索。多人权限仍待确认。来源为你的私有记录。']],
+[['Interest','GitHub Star · Example','I starred an offline search tool.','A star tells me it caught my eye. Six weeks later, I need to know whether it fits the project.'],['Judgment','My private note · Example','Why keep it on the shortlist?','I endorsed the documentation with a note. “Works offline for client demos. Team permissions still need testing.”'],['Recall','MCP · Illustrative answer','What worked for offline demos?','Your note on the search tool says it works offline. Team permissions are still unverified. Source: your private endorsement.']]]
+function draw(){
+document.documentElement.lang=en?'en':'zh-CN'
+const t=en?['中文','A star is easy.<br>Remembering<br><em>why</em> is harder.','Bring your GitHub Stars into a private library. Add your own reasons. Let a trusted AI assistant find them again through MCP.','Try the prototype　↗','Open the image ↓','Interactive story · Sample','No account or live connection.','Next','Replay','Local-first','Sources stay distinct','Approve AI writes','A star is a clue. An endorsement is your judgment. YesCue keeps them separate and lets you compare new projects with your interests. An assistant can search your records with permission. You decide what it may write.','Explore the repository ↗']:
+['English','还记得当初<br>为什么点下<br>那颗 <em>Star</em> 吗？','把 GitHub Stars 带回本地，写下你认可一个项目的理由。下次选型，让获准的 AI 助手通过 MCP 找回当时的判断。','试用离线原型　↗','查看分享图 ↓','交互故事 · 示例数据','无需账号，未连接真实服务。','下一步','再看一次','本地优先','兴趣与认可分开','助手写入逐条审批','一颗 Star 记录兴趣，一条理由保留判断。YesCue 能根据兴趣匹配新项目，也能让获准的助手检索私有记录。助手希望写入新判断时，由你决定是否批准。','查看 GitHub 仓库 ↗']
+const list=scenes[Number(en)],item=list[step]
+$('headline').innerHTML=t[1]
+for(let [id,pos] of Object.entries({locale:0,intro:2,demo:3,download:4,label:5,privacy:6,v1:9,v2:10,v3:11,story:12,more:13}))$(id).textContent=t[pos]
+$('counter').textContent='0'+(step+1)+' / 03'
+$('next').textContent=t[step===2?8:7]+'　→'
+document.querySelector('.steps').innerHTML=list.map((r,k)=>'<button aria-pressed="'+(k===step)+'" data-k="'+k+'">'+r[0]+'</button>').join('')
+;['source','title','copy'].forEach((id,k)=>$(id).textContent=item[k+1])
+}
+$('locale').onclick=()=>{en=!en;draw()}
+$('next').onclick=()=>{step=(step+1)%3;draw()}
+document.querySelector('.steps').onclick=e=>{if(e.target.tagName==='BUTTON'){step=Number(e.target.dataset.k);draw();document.querySelectorAll('.steps button')[step].focus()}}
+draw()
+</script></html>

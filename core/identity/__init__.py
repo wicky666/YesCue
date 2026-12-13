@@ -1,5 +1,5 @@
-"""Identity domain — implementation lives in unilike.identity."""
+"""Identity domain — implementation lives in yescue.identity."""
 
-from unilike.identity import AccessContext, IdentityService, Scope, bootstrap_owner
+from yescue.identity import AccessContext, IdentityService, Scope, bootstrap_owner
 
 __all__ = ["AccessContext", "IdentityService", "Scope", "bootstrap_owner"]

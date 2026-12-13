@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const API_ORIGIN = process.env.UNILIKE_API_ORIGIN ?? "http://127.0.0.1:8765";
+const API_ORIGIN = process.env.YESCUE_API_ORIGIN ?? "http://127.0.0.1:8765";
 
 async function proxy(request: NextRequest, pathSegments: string[]) {
   const suffix = pathSegments.join("/");
@@ -21,8 +21,8 @@ async function proxy(request: NextRequest, pathSegments: string[]) {
     if (value) headers.set(name, value);
   }
   // Preserve browser Origin so FastAPI CSRF/Host gates see loopback web origin.
-  const origin = request.headers.get("origin") ?? "http://127.0.0.1:3000";
-  headers.set("origin", origin);
+  const origin = request.headers.get("origin");
+  if (origin) headers.set("origin", origin);
   headers.set("host", new URL(API_ORIGIN).host);
 
   const init: RequestInit = {
@@ -55,7 +55,7 @@ async function proxy(request: NextRequest, pathSegments: string[]) {
   }
 
   const buffer = await upstream.arrayBuffer();
-  return new NextResponse(buffer, {
+  return new NextResponse(upstream.status===204 ? null : buffer, {
     status: upstream.status,
     headers: responseHeaders,
   });

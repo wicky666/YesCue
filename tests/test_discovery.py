@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from unilike.discovery.filters import DiscoverQuery, is_indie_candidate
-from unilike.discovery.known import build_known_set
-from unilike.discovery.score import jaccard, score_candidate
-from unilike.discovery.service import DiscoverService
-from unilike.endorsements import EndorsementService
-from unilike.objects import ObjectService
-from unilike.timeutil import utcnow
+from datetime import date
+from yescue.discovery.filters import DiscoverQuery, is_indie_candidate
+from yescue.discovery.known import build_known_set
+from yescue.discovery.score import jaccard, score_candidate
+from yescue.discovery.service import DiscoverService
+from yescue.endorsements import EndorsementService
+from yescue.objects import ObjectService
+from yescue.timeutil import utcnow
 
 
 def test_jaccard_and_score_deterministic() -> None:
@@ -81,7 +82,7 @@ def test_discover_filters_known_stars_and_indie(db_session, owner_web_context) -
                 "language": "Python",
                 "topics": ["mcp"],
                 "stargazers_count": 10,
-                "private": False,
+                "private": False, "created_at": date.today().isoformat(),
                 "owner": {"login": "acme", "type": "User"},
             },
             {
@@ -92,7 +93,7 @@ def test_discover_filters_known_stars_and_indie(db_session, owner_web_context) -
                 "language": "Python",
                 "topics": ["mcp", "agents"],
                 "stargazers_count": 42,
-                "private": False,
+                "private": False, "created_at": date.today().isoformat(),
                 "owner": {"login": "indie", "type": "User"},
             },
             {
@@ -103,7 +104,7 @@ def test_discover_filters_known_stars_and_indie(db_session, owner_web_context) -
                 "language": "Python",
                 "topics": ["mcp"],
                 "stargazers_count": 100,
-                "private": False,
+                "private": False, "created_at": date.today().isoformat(),
                 "owner": {"login": "microsoft", "type": "Organization"},
             },
             {
@@ -114,7 +115,7 @@ def test_discover_filters_known_stars_and_indie(db_session, owner_web_context) -
                 "language": "Python",
                 "topics": ["mcp"],
                 "stargazers_count": 900,
-                "private": False,
+                "private": False, "created_at": date.today().isoformat(),
                 "owner": {"login": "indie2", "type": "User"},
             },
         ]
@@ -134,7 +135,7 @@ def test_discover_filters_known_stars_and_indie(db_session, owner_web_context) -
     assert result.algorithm_version == "discover-personal-v2"
     assert [item["full_name"] for item in result.items] == ["indie/better-mcp"]
     assert "indie_heuristic" in result.items[0]["reason_codes"]
-    assert "commercial_potential" in result.items[0]["suggested_dimensions"]
+    assert "commercial_potential" not in result.items[0]["suggested_dimensions"]
     assert any(u["capability"] == "find_similar_users" for u in (result.unavailable or []))
 
 

@@ -1,364 +1,156 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Undo2 } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
-import { PageHeader } from "@/components/page-header";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { ApiError } from "@/lib/api";
-import {
-  createEndorsement,
-  getDiscover,
-  listDiscoveryPeers,
-  revokeDiscoveryPeer,
-  upsertDiscoveryPeer,
-} from "@/lib/client";
+import { createEndorsement, getDiscover, listFeedback, markFeedback, revokeEndorsement } from "@/lib/client";
 import { resetIdempotency } from "@/lib/idempotency";
-import type { DiscoverItem, DiscoverResponse, DiscoveryPeer } from "@/lib/types";
+import type {DiscoverResponse, FeedbackKind, Feedback, EndorseResult} from "@/lib/types";
 
-type Mode = "auto" | "personal" | "collaborative";
+export default function Discover() {
+  const {locale,t} = useLocale();
+  const zh = locale === "zh";
+  const [response,setResponse] = useState<DiscoverResponse>();
+  const [marks,setMarks] = useState<Feedback[]>([]);
+  const [selected,select] = useState(0);
+  const [saved,setSaved] = useState<{name:string; result:EndorseResult}>();
+  const [notice,setNotice] = useState("");
+  const [error,setError] = useState("");
+  const [busy,setBusy] = useState(false);
+  const [days,setDays] = useState(30);
+  const [stars,setStars] = useState(500);
+  const [draft,setDraft] = useState<Record<string,string>>({});
+  const focus = useRef<HTMLButtonElement>(null);
+  const items = response?.items.filter(i=>!marks.some(m=>m.github_repo_id===i.github_repo_id)) ?? [];
+  const index = Math.min(selected,Math.max(0,items.length-1));
+  const item = items[index];
+  const labels = {known:zh?"已知":"Already know", irrelevant:zh?"不相关":"Irrelevant", later:zh?"稍后看":"Later"};
+  useEffect(()=>{
+    let live=true;
+    listFeedback().then(data=>{if(live) setMarks(data.items)}).catch(()=>{if(live) setError(t.loadFailed)});
+    return ()=>{live=false};
+  },[t.loadFailed]);
 
-const SAMPLE_OBJECTS = `[
-  {"github_repo_id":"1","full_name":"example/fastmcp"},
-  {"github_repo_id":"2","full_name":"example/karakeep"},
-  {"github_repo_id":"5","full_name":"example/project-e","html_url":"https://github.com/example/project-e"}
-]`;
-
-export default function DiscoverPage() {
-  const { t } = useLocale();
-  const [data, setData] = useState<DiscoverResponse | null>(null);
-  const [peers, setPeers] = useState<DiscoveryPeer[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [busyId, setBusyId] = useState<string | null>(null);
-  const [mode, setMode] = useState<Mode>("auto");
-  const [days, setDays] = useState(30);
-  const [maxStars, setMaxStars] = useState(500);
-  const [preferIndie, setPreferIndie] = useState(true);
-  const [commercial, setCommercial] = useState(true);
-  const [peerKey, setPeerKey] = useState("user-b");
-  const [peerLabel, setPeerLabel] = useState("User B");
-  const [peerConsent, setPeerConsent] = useState("Authorized pilot corpus");
-  const [peerObjects, setPeerObjects] = useState(SAMPLE_OBJECTS);
-
-  const refreshPeers = useCallback(async () => {
-    const listed = await listDiscoveryPeers();
-    setPeers(listed.items);
-  }, []);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      await refreshPeers();
-      setData(
-        await getDiscover({
-          mode,
-          limit: 12,
-          created_within_days: days,
-          max_stars: maxStars,
-          prefer_indie: preferIndie,
-          commercial_research: commercial,
-        }),
-      );
-    } catch (err) {
-      setData(null);
-      setError(err instanceof Error ? err.message : t.loadFailed);
-    } finally {
-      setLoading(false);
-    }
-  }, [mode, days, maxStars, preferIndie, commercial, refreshPeers, t.loadFailed]);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  async function onEndorse(item: DiscoverItem) {
-    if (!item.url) return;
-    setBusyId(item.github_repo_id);
-    setError(null);
-    const actionKey = `discover-endorse:${item.github_repo_id}`;
-    const dimensions =
-      item.suggested_dimensions && item.suggested_dimensions.length > 0
-        ? item.suggested_dimensions
-        : ["worth_studying"];
-    try {
-      await createEndorsement({
-        url: item.url,
-        dimensions,
-        reason: item.explanation,
-        expected_version: 0,
-        actionKey,
-      });
-      resetIdempotency(actionKey);
-      await load();
-    } catch (err) {
-      if (err instanceof ApiError && err.code === "CONFLICT") {
-        setError(t.conflict);
-        resetIdempotency(actionKey);
-      } else {
-        setError(err instanceof Error ? err.message : t.createFailed);
-      }
-    } finally {
-      setBusyId(null);
-    }
+  async function act(fn:()=>Promise<void>) {
+    if(busy) return;
+    setBusy(true);setError("");setNotice("");
+    try { await fn() }
+    catch(err) { setError(err instanceof Error ? err.message : t.loadFailed) }
+    finally {setBusy(false)}
   }
-
-  async function onAddPeer(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    try {
-      const objects = JSON.parse(peerObjects) as {
-        github_repo_id: string;
-        full_name?: string;
-        html_url?: string;
-      }[];
-      await upsertDiscoveryPeer({
-        peer_key: peerKey.trim(),
-        display_label: peerLabel.trim(),
-        consent_note: peerConsent.trim(),
-        consent_confirmed: true,
-        objects,
-      });
-      await load();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.loadFailed);
-    }
+  function refresh(){
+    void act(async()=>{
+      const data=await getDiscover({mode:"personal",limit:5,created_within_days:days,max_stars:stars});
+      setResponse(data);select(0);
+      requestAnimationFrame(()=>focus.current?.focus({preventScroll:true}));
+    });
   }
-
-  return (
-    <>
-      <PageHeader title={t.discoverTitle} description={t.discoverDesc} />
-      <p className="text-sm text-muted-foreground">{t.discoverGuide}</p>
-
-      <form
-        className="flex flex-wrap items-end gap-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void load();
-        }}
-      >
-        <div className="space-y-1.5">
-          <Label htmlFor="discover-mode">{t.discoverMode}</Label>
-          <select
-            id="discover-mode"
-            data-testid="discover-mode"
-            className="flex h-9 rounded-md border border-input bg-transparent px-3 text-sm"
-            value={mode}
-            onChange={(e) => setMode(e.target.value as Mode)}
-          >
-            <option value="auto">{t.discoverModeAuto}</option>
-            <option value="collaborative">{t.discoverModeCollab}</option>
-            <option value="personal">{t.discoverModePersonal}</option>
-          </select>
+  function endorse(){
+    void act(async()=>{
+      const id=item.github_repo_id;
+      const key="discover:"+id;
+      const result=await createEndorsement({url:"https://github.com/"+item.full_name,
+        githubRepoId:id,expected_version:0,dimensions:["worth_studying"],
+        reason:draft[id]?.trim()||null,actionKey:key});
+      resetIdempotency(key);
+      setSaved({name:item.full_name,result});
+    });
+  }
+  function undo(){
+    if(!saved) return;
+    void act(async()=>{
+      const {endorsement_id:id,result_version:version}=saved.result;
+      const key="undo:"+id+":"+version;
+      await revokeEndorsement(id,version,key);
+      resetIdempotency(key);setSaved(undefined);setNotice(zh?"已撤销认可":"Endorsement revoked");
+    });
+  }
+  function mark(id:string,kind?:FeedbackKind){
+    void act(async()=>{
+      await markFeedback(id,kind);
+      setMarks(prev=>{
+        const rest=prev.filter(m=>m.github_repo_id!==id);
+        return kind?[{github_repo_id:id,kind,updated_at:new Date().toISOString()},...rest]:rest;
+      });
+      setNotice(kind?labels[kind]:(zh?"已恢复，可重新查找":"Restored. Search again to refresh."));
+    });
+  }
+  return <section className="discovery space-y-5" onKeyDown={e=>{
+    if(!items.length||busy||e.ctrlKey||e.metaKey||e.altKey||!["j","k"].includes(e.key)||
+      (e.target as Element).matches("input, textarea, select")) return;
+    e.preventDefault();select((index+(e.key==="j"?1:-1)+items.length)%items.length);
+    focus.current?.focus();
+  }}>
+    <header className="flex flex-wrap items-center justify-between gap-2">
+      <h1 className="text-3xl font-semibold tracking-tight">{t.navDiscover}</h1>
+      <Button data-testid="discover-refresh" disabled={busy} onClick={refresh}>
+        {busy?t.loadingShort:zh?"查找公开项目":"Find projects"}
+      </Button>
+    </header>
+    <div className="space-y-2 text-sm text-muted-foreground">
+      <p>{zh?"点击查找会将兴趣主题发送至 GitHub 搜索。你的理由留在本机。":"Search sends your topics to GitHub. Your notes stay local."}</p>
+      <details><summary>{zh?"调整项目范围":"Search filters"}</summary>
+        <div className="mt-2 flex flex-wrap gap-4">
+          <label>{zh?"创建天数以内 ":"Created within "}
+            <select value={days} onChange={e=>setDays(+e.target.value)}>{[7,30,90,180,365].map(n=><option key={n} value={n}>{n}{zh?" 天":" days"}</option>)}</select></label>
+          <label>{zh?"星数低于 ":"Stars below "}
+            <select value={stars} onChange={e=>setStars(+e.target.value)}>{[100,500,1000,5000].map(n=><option key={n}>{n}</option>)}</select></label>
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="discover-days">{t.discoverDays}</Label>
-          <Input
-            id="discover-days"
-            type="number"
-            min={1}
-            max={365}
-            value={days}
-            onChange={(e) => setDays(Number(e.target.value) || 30)}
-            className="w-24"
-          />
+      </details>
+    </div>
+    {error && <p role="alert" className="text-destructive">{error} <Link href="/integrations" className="underline">{zh?"检查连接":"Check connection"}</Link></p>}
+    <div role="status" className="empty:hidden">{notice}{saved && <div className="flex flex-wrap items-center gap-3 bg-accent p-3">
+      <Check size={18}/>{saved.name} · {zh?"已认可":"Endorsed"}
+      <Link className="underline" href={"/likes/"+saved.result.endorsement_id}>{zh?"补充理由":"Edit note"}</Link>
+      <Button variant="outline" disabled={busy} onClick={undo} data-testid="undo"><Undo2 size={16}/>{zh?"撤销":"Undo"}</Button>
+    </div>}</div>
+    {response && <p className="text-xs tracking-wide text-muted-foreground" data-testid="discover-meta">
+      GitHub Search · {response.effective_filters.created_within_days}{zh?" 天内":" days"} · &lt; {response.effective_filters.max_stars} ★
+    </p>}
+    {item ? <div className="grid border-y lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <article className="min-w-0 space-y-4 py-5 lg:pr-8" data-testid="candidate">
+        <div aria-live="polite">
+          <p className="mb-2 text-xs tabular-nums text-muted-foreground">{index+1} / {items.length}　·　{item.language}　{item.stargazers_count} ★</p>
+          <h2 className="text-2xl font-semibold tracking-tight">
+            <a href={"https://github.com/"+item.full_name} rel="noreferrer" target="_blank">{item.full_name} <ArrowUpRight className="inline" size={20}/></a>
+          </h2>
+          <p className="mt-2 line-clamp-3 text-sm">{item.description}</p>
+          <p className="mt-4 border-l-2 border-primary pl-3 text-sm">{zh?"与你重合的主题或语言":"Shared topics or language"} · {item.matched_topics.join(", ")||item.language}</p>
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="discover-stars">{t.discoverMaxStars}</Label>
-          <Input
-            id="discover-stars"
-            type="number"
-            min={1}
-            max={100000}
-            value={maxStars}
-            onChange={(e) => setMaxStars(Number(e.target.value) || 500)}
-            className="w-28"
-          />
-        </div>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={preferIndie}
-            onChange={(e) => setPreferIndie(e.target.checked)}
-          />
-          {t.discoverIndie}
-        </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={commercial}
-            onChange={(e) => setCommercial(e.target.checked)}
-          />
-          {t.discoverCommercial}
-        </label>
-        <Button type="submit" variant="secondary" disabled={loading} data-testid="discover-refresh">
-          {t.discoverRefresh}
-        </Button>
-      </form>
-
-      <section className="space-y-3 border-t border-border pt-4" data-testid="discover-peers">
-        <h2 className="text-sm font-medium">{t.discoverPeers}</h2>
-        <ul className="space-y-1 text-sm text-muted-foreground" data-testid="discover-peer-list">
-          {peers.map((peer) => (
-            <li key={peer.peer_id} className="flex flex-wrap items-center justify-between gap-2">
-              <span>
-                {peer.display_label} ({peer.peer_key}) · {peer.object_count}
-              </span>
-              <Button
-                type="button"
-                size="sm"
-                variant="destructive"
-                onClick={() => void revokeDiscoveryPeer(peer.peer_id).then(() => load())}
-              >
-                {t.revoke}
-              </Button>
-            </li>
-          ))}
-          {peers.length === 0 ? <li>{t.discoverEmpty}</li> : null}
-        </ul>
-        <form className="space-y-3" onSubmit={(e) => void onAddPeer(e)} data-testid="discover-peer-form">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="peer-key">{t.discoverPeerKey}</Label>
-              <Input
-                id="peer-key"
-                data-testid="peer-key"
-                value={peerKey}
-                onChange={(e) => setPeerKey(e.target.value)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="peer-label">{t.discoverPeerLabel}</Label>
-              <Input
-                id="peer-label"
-                data-testid="peer-label"
-                value={peerLabel}
-                onChange={(e) => setPeerLabel(e.target.value)}
-              />
-            </div>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="peer-consent">{t.discoverPeerConsent}</Label>
-            <Input
-              id="peer-consent"
-              data-testid="peer-consent"
-              value={peerConsent}
-              onChange={(e) => setPeerConsent(e.target.value)}
-            />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="peer-objects">{t.discoverPeerObjects}</Label>
-            <Textarea
-              id="peer-objects"
-              data-testid="peer-objects"
-              rows={5}
-              value={peerObjects}
-              onChange={(e) => setPeerObjects(e.target.value)}
-              className="font-mono text-xs"
-            />
-          </div>
-          <Button type="submit" data-testid="peer-add">
-            {t.discoverPeerAdd}
+        <details><summary>{zh?"补充自己的理由（可选）":"Add a note (optional)"}</summary>
+          <textarea aria-label={t.reason} maxLength={1000} value={draft[item.github_repo_id]||""}
+            onChange={e=>setDraft({...draft,[item.github_repo_id]:e.target.value})}
+            className="mt-2 w-full rounded-md border bg-background p-2"/>
+        </details>
+        <div className="flex flex-wrap gap-1">
+          <Button ref={focus} onClick={endorse} disabled={busy||saved?.name===item.full_name} data-testid="discover-endorse">
+            <Check size={17}/>{zh?"认可 · 值得研究":"Endorse · Worth studying"}
           </Button>
-        </form>
-      </section>
-
-      {data ? (
-        <p className="text-xs text-muted-foreground" data-testid="discover-meta">
-          {data.mode || "?"} · {data.algorithm_version} · {data.data_scope} · known{" "}
-          {data.known_count}
-          {typeof data.peer_count === "number" ? ` · peers ${data.peer_count}` : ""}
-        </p>
-      ) : null}
-
-      {data?.similar_peers && data.similar_peers.length > 0 ? (
-        <section className="space-y-2">
-          <h2 className="text-sm font-medium">{t.discoverSimilar}</h2>
-          <ul className="divide-y divide-border text-sm">
-            {data.similar_peers.map((peer) => (
-              <li key={peer.peer_key} className="flex justify-between py-2 text-muted-foreground">
-                <span className="text-foreground">
-                  {peer.label} ({peer.peer_key})
-                </span>
-                <span>
-                  Jaccard {peer.jaccard} · Cosine {peer.cosine} · overlap {peer.overlap}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {error ? (
-        <p className="text-sm text-destructive" role="alert">
-          {error}
-        </p>
-      ) : null}
-      {loading ? <p className="text-sm text-muted-foreground">{t.loadingShort}</p> : null}
-
-      {!loading && data && data.status !== "ok" ? (
-        <p className="text-sm text-muted-foreground" data-testid="discover-status">
-          {data.message || data.status}
-        </p>
-      ) : null}
-
-      <ul className="divide-y divide-border border-t border-border" data-testid="discover-list">
-        {(data?.items ?? []).map((item) => (
-          <li key={item.github_repo_id} className="space-y-2 py-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <a
-                href={item.url ?? undefined}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium hover:underline"
-              >
-                {item.full_name || item.github_repo_id}
-              </a>
-              <span className="text-sm tabular-nums text-muted-foreground">
-                {t.discoverScore} {(item.score * 100).toFixed(0)}
-                {typeof item.support_count === "number" ? ` · n=${item.support_count}` : ""}
-              </span>
-            </div>
-            {item.description ? (
-              <p className="text-sm text-muted-foreground">{item.description}</p>
-            ) : null}
-            <p className="text-xs text-muted-foreground">{item.explanation}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {(item.supporter_peer_keys ?? []).map((key) => (
-                <Badge key={key} variant="outline">
-                  {key}
-                </Badge>
-              ))}
-              {(item.matched_topics ?? []).map((topic) => (
-                <Badge key={topic} variant="outline">
-                  {topic}
-                </Badge>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                type="button"
-                size="sm"
-                disabled={busyId === item.github_repo_id || !item.url}
-                onClick={() => void onEndorse(item)}
-              >
-                {t.discoverEndorse}
-              </Button>
-              {item.url ? (
-                <Button type="button" size="sm" variant="ghost" asChild>
-                  <a href={item.url} target="_blank" rel="noreferrer">
-                    {t.discoverOpen}
-                  </a>
-                </Button>
-              ) : null}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
+          {(Object.keys(labels) as FeedbackKind[]).map(k=><Button key={k} disabled={busy} variant="ghost" data-testid={"mark-"+k} onClick={()=>mark(item.github_repo_id,k)}>{labels[k]}</Button>)}
+        </div>
+      </article>
+      <aside className="min-w-0 border-t py-5 lg:border-l lg:border-t-0 lg:pl-6">
+        <p className="mb-3 text-xs text-muted-foreground">{zh?"本次候选":"This search"}　·　J / K</p>
+        {items.map((row,i)=><button key={row.github_repo_id} aria-pressed={index===i}
+          className="block w-full rounded-md px-3 py-3 text-left text-sm hover:underline aria-pressed:bg-accent"
+          onClick={()=>{select(i);focus.current?.focus()}}>{row.full_name}</button>)}
+      </aside>
+    </div>: !busy && <div className="space-y-4 border-y py-8">
+      <h2 className="text-xl font-medium">{!response || response.status==="insufficient_profile"?
+        zh?"先导入 Stars，再按兴趣发现项目":"Start with your GitHub Stars":
+        response.status==="missing_github_token"?zh?"需要 GitHub 凭据":"Connect GitHub":
+        zh?"暂无新候选，试试扩大范围":"No new matches. Try broader filters."}</h2>
+      <Link className="underline" href="/integrations">{zh?"连接 GitHub":"Connect GitHub"}</Link>
+      <Link className="ml-5 underline" href="/likes">{t.navLikes}</Link>
+    </div>}
+    <details className="text-sm"><summary>{zh?"稍后与隐藏项目":"Later & hidden"} · {marks.length}</summary>
+      <p className="my-2 text-muted-foreground">{zh?"仅本地保留，移除前不再推荐，不计为认可。":"Hidden locally until restored. These choices never count as endorsements."}</p>
+      {marks.map(m=><div key={m.github_repo_id} className="flex items-center justify-between gap-2 border-t py-2">
+        <a href={"https://api.github.com/repositories/"+m.github_repo_id} rel="noreferrer" target="_blank">{labels[m.kind]} · GitHub #{m.github_repo_id}</a>
+        <Button variant="outline" disabled={busy} onClick={()=>mark(m.github_repo_id)} data-testid="restore">{zh?"恢复":"Restore"}</Button>
+      </div>)}
+    </details>
+  </section>
 }

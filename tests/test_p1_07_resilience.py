@@ -8,11 +8,11 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from unilike.api.app import create_app
-from unilike.db.engine import create_session_factory, make_engine
-from unilike.db.migrate import upgrade_head
-from unilike.db.seeds import seed_dimensions
-from unilike.identity import bootstrap_owner
+from yescue.api.app import create_app
+from yescue.db.engine import create_session_factory, make_engine
+from yescue.db.migrate import upgrade_head
+from yescue.db.seeds import seed_dimensions
+from yescue.identity import bootstrap_owner
 
 
 def _pair(client: TestClient, app) -> dict:
@@ -67,7 +67,7 @@ def test_concurrent_human_endorse_same_url(tmp_path: Path) -> None:
     with ThreadPoolExecutor(max_workers=4) as pool:
         codes = list(pool.map(once, range(4)))
     # Exactly one create wins at expected_version=0; others conflict — no duplicates.
-    assert any(c == 200 for c in codes)
+    assert codes.count(200) == 1
     assert all(c in {200, 409} for c in codes)
     listed = client.get("/v1/endorsements?q=concurrent", headers={"Host": "127.0.0.1:8765"})
     assert listed.status_code == 200

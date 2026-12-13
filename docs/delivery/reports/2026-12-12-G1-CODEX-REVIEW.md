@@ -1,4 +1,4 @@
-# UniLike G1 独立评审与 Cursor 修复清单
+# YesCue G1 独立评审与 Cursor 修复清单
 
 2026-12-12 · Codex 评审 · 供 Founder、ChatGPT 与 Cursor 使用
 
@@ -29,7 +29,7 @@
 - 新建、编辑共用六维契约，默认 general，支持多选，改理由时保留所有已选维度。服务端在提交事务前校验枚举与目标，错误返回结构化 4xx。
 - 复验同一仓库原生、真人和受托三来源并存、分别撤回，计数按对象去重。验证从列表到详情再到 MCP 均可见同一条理由。
 
-位置为 [My Likes](../../../apps/web/src/app/likes/page.tsx) 21、63、143 行，[详情](../../../apps/web/src/app/likes/[id]/page.tsx) 32、50、140 行，[客户端](../../../apps/web/src/lib/client.ts) 77–82 行，[对象解析](../../../src/unilike/objects/service.py) 96 行及 [关系服务](../../../src/unilike/endorsements/lifecycle.py) 427 行。
+位置为 [My Likes](../../../apps/web/src/app/likes/page.tsx) 21、63、143 行，[详情](../../../apps/web/src/app/likes/[id]/page.tsx) 32、50、140 行，[客户端](../../../apps/web/src/lib/client.ts) 77–82 行，[对象解析](../../../src/yescue/objects/service.py) 96 行及 [关系服务](../../../src/yescue/endorsements/lifecycle.py) 427 行。
 
 ### R2 · A6 删除、清空与撤权的真实结果
 
@@ -38,7 +38,7 @@
 - 无正文状态转发 null 并保留 Set-Cookie。清空前先确认独占条件，区分“尚未执行”和“逻辑清空已完成但文件清理待处理”。明确重启、会话失效和重新配对行为。
 - 只用临时库，经浏览器代理实测删除一条、注销、撤销客户端、清空及 MCP 占用文件，检查响应、复查结果和重启后一致性。
 
-位置为 [Web 代理](../../../apps/web/src/app/v1/[...path]/route.ts) 57 行、[清空路由](../../../src/unilike/api/routes/me.py) 40 行及 [清空事务](../../../src/unilike/endorsements/lifecycle.py) 357 行。
+位置为 [Web 代理](../../../apps/web/src/app/v1/[...path]/route.ts) 57 行、[清空路由](../../../src/yescue/api/routes/me.py) 40 行及 [清空事务](../../../src/yescue/endorsements/lifecycle.py) 357 行。
 
 ### R3 · A2/A6 并发一致性
 
@@ -47,7 +47,7 @@
 - 对象创建用唯一键冲突可恢复的写入并重读，版本更新使用原子条件。对象、关系、历史和请求结果在同一业务事务内保证一致，避免笼统吞掉数据库异常。
 - 保留现有用例，增加同步起跑、同键重放、不同键同目标、并发更新。建议连续 20 轮，首次同目标不同键的版本 0 创建恰好一次成功，其他均为受控冲突，只有一条对象、关系与创建历史。
 
-位置为 [并发回归](../../../tests/test_p1_07_resilience.py) 42 行、[对象登记](../../../src/unilike/objects/service.py) 103–120 行。
+位置为 [并发回归](../../../tests/test_p1_07_resilience.py) 42 行、[对象登记](../../../src/yescue/objects/service.py) 103–120 行。
 
 ### R4 · A5 代写权限与确认
 
@@ -56,7 +56,7 @@
 - 独立唯一审批 ID 绑定客户端、目标、版本和请求内容。在最终事务复核当前凭据、作用域、归属、时效和摘要，原子消费批准。拒绝或到期为终态，重新发起要求新键。审批页面展示可辨认的对象名、客户端和变更前后内容。
 - 用两个临时客户端验证同键各自归属、拒绝、到期、审批后撤权、版本变化、重复消费和仅修改自己受托记录。所有失败路径不得新增或覆盖业务关系。
 
-位置为 [审批路由](../../../src/unilike/api/routes/approvals.py) 58、76 行、[审批队列](../../../src/unilike/endorsements/queue.py) 75–95 行、[关系更新](../../../src/unilike/endorsements/lifecycle.py) 470–517 行。
+位置为 [审批路由](../../../src/yescue/api/routes/approvals.py) 58、76 行、[审批队列](../../../src/yescue/endorsements/queue.py) 75–95 行、[关系更新](../../../src/yescue/endorsements/lifecycle.py) 470–517 行。
 
 ### R5 · A1 导入的进度、取消和重新同步
 
@@ -65,7 +65,7 @@
 - 先提交 queued 并返回 run_id，由现有单进程后台任务独立会话运行。Web 轮询到终态，恢复活动批次，运行中可取消。传输重试复用原键，用户主动重新同步用新键。仅启动恢复时处理已失去执行者的批次。
 - 用延迟两页数据从真实 Web 验证进度和取消，第二个独立请求不得抢占运行批次。取消、部分失败、重复页或覆盖不明均禁止批量推断缺失。导入后使过期列表游标失效。
 
-位置为 [导入路由](../../../src/unilike/api/routes/github_import.py) 68–86 行、[批次服务](../../../src/unilike/github/import_service.py) 67、408 行、[导入页](../../../apps/web/src/app/integrations/page.tsx) 43、135 行、[幂等键管理](../../../apps/web/src/lib/idempotency.ts) 4 行。
+位置为 [导入路由](../../../src/yescue/api/routes/github_import.py) 68–86 行、[批次服务](../../../src/yescue/github/import_service.py) 67、408 行、[导入页](../../../apps/web/src/app/integrations/page.tsx) 43、135 行、[幂等键管理](../../../apps/web/src/lib/idempotency.ts) 4 行。
 
 ### R6 · A3/A4 从兴趣回到理由
 
@@ -74,7 +74,7 @@
 - 统一 UTC 解析、序列化和半开区间校验。对同一仓库做 REST/MCP 对照，覆盖上下边界、空时间、非零时区和非法区间。UI 补齐来源、时间、维度筛选及可见性。
 - 每个画像主题和语言直接显示可回查项目。点击后在同一范围内查看本人认可理由和时间。验收问题为“上个月我为什么认为这个项目值得研究，后来是否标过实际使用？”
 
-位置为 [搜索](../../../src/unilike/endorsements/query.py) 77 行、[画像计算](../../../src/unilike/profile/service.py) 43 行、[日期序列化](../../../src/unilike/api/serializers.py) 26 行及 [画像页面](../../../apps/web/src/app/profile/page.tsx) 130 行。
+位置为 [搜索](../../../src/yescue/endorsements/query.py) 77 行、[画像计算](../../../src/yescue/profile/service.py) 43 行、[日期序列化](../../../src/yescue/api/serializers.py) 26 行及 [画像页面](../../../apps/web/src/app/profile/page.tsx) 130 行。
 
 ### R7 · G1 证据与复验
 
@@ -101,5 +101,5 @@
 ## 四、可直接交给 Cursor 的指令
 
 ```text
-继续 UniLike 本地 Phase 1。先读 docs/delivery/reports/2026-12-12-G1-CODEX-REVIEW.md、AGENTS.md 和当前 WBS。按 R7 先修正验收状态，逐项复现 R1–R6，先补能捕获问题的回归用例，再修实现。优先完成同一仓库从 Star 到真人多维认可的 Web 入口，处理删除反馈、并发、授权、同步与时间筛选。逐项记录实际命令、证据和剩余问题。完成 R7 真实复验，缺凭据或客户端能力时单列阻塞并继续独立项。只提交 G1 复审，不进入 P2，不外发、不付费。保留其他人的改动。
+继续 YesCue 本地 Phase 1。先读 docs/delivery/reports/2026-12-12-G1-CODEX-REVIEW.md、AGENTS.md 和当前 WBS。按 R7 先修正验收状态，逐项复现 R1–R6，先补能捕获问题的回归用例，再修实现。优先完成同一仓库从 Star 到真人多维认可的 Web 入口，处理删除反馈、并发、授权、同步与时间筛选。逐项记录实际命令、证据和剩余问题。完成 R7 真实复验，缺凭据或客户端能力时单列阻塞并继续独立项。只提交 G1 复审，不进入 P2，不外发、不付费。保留其他人的改动。
 ```

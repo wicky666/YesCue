@@ -28,14 +28,14 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setLocaleState(detectLocale());
-    setReady(true);
+    const timer = setTimeout(()=>{ setLocaleState(detectLocale()); setReady(true); },0);
+    return ()=>clearTimeout(timer);
   }, []);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
     try {
-      window.localStorage.setItem("unilike.locale", next);
+      window.localStorage.setItem("yescue.locale", next);
     } catch {
       /* ignore */
     }

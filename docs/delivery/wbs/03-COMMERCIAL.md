@@ -2,7 +2,7 @@
 
 共 28 项，初估 178 人时。产品假设与 Open Core 边界见 [COMMERCIAL.md](../../intent/COMMERCIAL.md)（D018）。见[执行规则](../../../START-HERE.md)、[里程碑](../../../ROADMAP.md)与[验收手册](../ACCEPTANCE.md)。Cursor 负责技术与文档，涉及真实参与者、授权、访谈、收款或发布时由 Founder 主责，Cursor 负责准备与核验。每行完成后在最后一列附脱敏报告链接。阶段门独立于任务勾选。
 
-**产品线假设（未授权实现）：** UniLike Pro · Radar · Promotion · MCP Cloud · Intelligence · Marketplace。P3 人工试点优先 Pro（发现）或 Promotion（标识推广）。
+**产品线假设（未授权实现）：** YesCue Pro · Radar · Promotion · MCP Cloud · Intelligence · Marketplace。P3 人工试点优先 Pro（发现）或 Promotion（标识推广）。
 
 ## P3-01 · 收费假设与人工试点
 

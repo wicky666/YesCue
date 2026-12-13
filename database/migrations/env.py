@@ -1,4 +1,4 @@
-"""Alembic environment. Database URL comes from UNILIKE_DATABASE_PATH."""
+"""Alembic environment. Database URL comes from YESCUE_DATABASE_PATH."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from pathlib import Path
 from alembic import context
 from sqlalchemy import engine_from_config, pool, text
 
-from unilike.db.base import Base
-from unilike.db import models as _models  # noqa: F401
-from unilike.paths import find_project_root, resolve_database_path
+from yescue.db.base import Base
+from yescue.db import models as _models  # noqa: F401
+from yescue.paths import find_project_root, resolve_database_path
 
 config = context.config
 if config.config_file_name is not None:
@@ -21,7 +21,7 @@ target_metadata = Base.metadata
 
 
 def _database_url() -> str:
-    override = os.environ.get("UNILIKE_DATABASE_PATH", "").strip()
+    override = os.environ.get("YESCUE_DATABASE_PATH", "").strip()
     path = resolve_database_path(
         override=Path(override) if override else None,
         project_root=find_project_root(),

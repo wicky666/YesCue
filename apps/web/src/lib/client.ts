@@ -7,7 +7,7 @@ import type {
   CreatedClient,
   ClientItem,
   DiscoverResponse,
-  DiscoveryPeer,
+  Feedback, FeedbackKind,
   GraphResponse,
   EndorseResult,
   Endorsement,
@@ -65,27 +65,13 @@ export function getGraph(params?: { min_similarity?: number; object_limit?: numb
   return apiFetch<GraphResponse>(`/v1/graph${suffix}`);
 }
 
-export function listDiscoveryPeers() {
-  return apiFetch<{ items: DiscoveryPeer[] }>("/v1/discovery/peers");
+export function listFeedback() {
+  return apiFetch<{items:Feedback[]}>("/v1/feedback");
 }
 
-export function upsertDiscoveryPeer(input: {
-  peer_key: string;
-  display_label: string;
-  consent_note: string;
-  consent_confirmed: boolean;
-  objects: { github_repo_id: string; full_name?: string; html_url?: string }[];
-}) {
-  return apiFetch<DiscoveryPeer>("/v1/discovery/peers", {
-    method: "POST",
-    body: input,
-  });
-}
-
-export function revokeDiscoveryPeer(peerId: string) {
-  return apiFetch<{ status: string }>(`/v1/discovery/peers/${peerId}`, {
-    method: "DELETE",
-  });
+export function markFeedback(id:string, kind?:FeedbackKind) {
+  return apiFetch<void>("/v1/feedback/"+encodeURIComponent(id),
+    kind ? {method:"PUT",body:{kind}} : {method:"DELETE"});
 }
 
 export function getProfile(params?: {
@@ -124,7 +110,8 @@ export function getEndorsement(id: string) {
   return apiFetch<Endorsement>(`/v1/endorsements/${id}`);
 }
 
-export function createEndorsement(input: {
+export async function createEndorsement(input: {
+  githubRepoId?: string;
   url?: string;
   object_id?: string;
   dimensions?: string[];
@@ -132,6 +119,22 @@ export function createEndorsement(input: {
   expected_version: number;
   actionKey: string;
 }) {
+  if (input.url && !input.object_id) {
+    const url = new URL(input.url);
+    const name = url.pathname.replace(/^\/|\/$/g,"").replace(/\.git$/i,"");
+    const github = ["github.com","www.github.com"].includes(url.hostname.toLowerCase());
+    if (input.githubRepoId || (github && /^[^/]+\/[^/]+$/.test(name))) {
+      if (!github || url.username || url.password || url.port || url.protocol !== "https:") {
+        throw new Error("Use a public https://github.com/owner/repository link.");
+      }
+      const verified = await apiFetch<{object_id:string; revoked_version?:number}>(
+        "/v1/objects/resolve-github", {method:"POST",body:{
+          full_name:name,expected_repo_id:input.githubRepoId
+        }});
+      input = {...input,url:undefined,object_id:verified.object_id,
+        expected_version:input.expected_version || verified.revoked_version || 0};
+    }
+  }
   return apiFetch<EndorseResult>("/v1/endorsements", {
     method: "POST",
     body: {
@@ -193,7 +196,7 @@ export function revokeClient(id: string) {
 }
 
 export function listApprovals() {
-  return apiFetch<{ items: ApprovalItem[] }>("/v1/approvals");
+  return apiFetch<{ items: ApprovalItem[]; recent:{client_id:string; request_id:string; operation:string; state:string}[] }>("/v1/approvals");
 }
 
 export function decideApproval(requestId: string, decision: "approve" | "deny") {

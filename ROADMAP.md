@@ -33,6 +33,6 @@ P1 自下而上估算 140 人时，按每人日 8 小时约 17.5 人日，完整
 
 产品叙事与 Open Core 边界见 [COMMERCIAL.md](docs/intent/COMMERCIAL.md)（D018）。工程上仍先完成 G1 个人闭环与 P2 授权发现，再谈付费墙外的能力。
 
-近期双边价值优先验证：（1）帮开发者发现值得研究的项目；（2）帮好产品找到真正感兴趣的开发者。首选试验 **UniLike Pro**（发现）与可选 **Promotion**（标识推广，不得干预自然排序）。Radar、MCP Cloud、Intelligence、Marketplace 按授权覆盖与成本另开需求。
+近期双边价值优先验证：（1）帮开发者发现值得研究的项目；（2）帮好产品找到真正感兴趣的开发者。首选试验 **YesCue Pro**（发现）与可选 **Promotion**（标识推广，不得干预自然排序）。Radar、MCP Cloud、Intelligence、Marketplace 按授权覆盖与成本另开需求。
 
 额外本地基础设施支出目标接近零，禁止依赖付费推理、X API 及全网采购。云试验每月 30 美元仅为待批上限。单位贡献以实收扣退款、支付手续费、数据、计算、存储、支持等可变成本后除以付款人数。GitHub Stars ≠ MAU；商业节奏看留存、MCP 调用与付费转化。

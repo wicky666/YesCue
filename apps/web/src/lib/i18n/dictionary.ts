@@ -2,8 +2,8 @@ export type Locale = "en" | "zh";
 
 export const dictionaries = {
   en: {
-    loading: "Loading UniLike…",
-    brandTag: "Early Discovery",
+    loading: "Loading YesCue…",
+    brandTag: "Every Yes Is a Signal.",
     pairTitle: "Pair this browser",
     pairHint: "Copy the one-time pairing code from the API terminal, then paste it here.",
     pairHowTitle: "How to use (first time)",
@@ -11,7 +11,7 @@ export const dictionaries = {
       "Keep the API running (it prints the pairing code).",
       "Paste the code below to unlock this browser.",
       "Open GitHub → Preview account → Import stars.",
-      "Open My Likes to search, endorse a URL, or open a detail.",
+      "Open Research list to search, endorse a URL, or open a detail.",
       "Open My Profile for interest aggregates from your data.",
       "Open MCP Server only if an AI client needs credentials.",
     ],
@@ -22,7 +22,7 @@ export const dictionaries = {
     signOut: "Sign out",
     workspace: "Workspace",
     sources: "Sources",
-    navLikes: "My Likes",
+    navLikes: "Research list",
     navProfile: "My Profile",
     navDiscover: "Discover",
     navGraph: "Value Graph",
@@ -32,10 +32,10 @@ export const dictionaries = {
     soon: "Soon",
     soonHint: "Available after authorized discovery (P2)",
     navHome: "Home",
-    landingKicker: "Endorse Everything · Discover What Matters",
-    landingHero: "See what specific people already care about — before the crowd does.",
+    landingKicker: "The Human Value Network for AI.",
+    landingHero: "Endorse Everything. Discover What Matters.",
     landingSub:
-      "UniLike turns real endorsements into early discovery. Find projects a trusted circle is starring while overall heat is still low. Explainable, private, and ready for agents via MCP.",
+      "Start with your GitHub Stars. Record why a project matters and let your AI assistant find that judgment again through MCP. Private by default.",
     landingBullets: [
       "Early Discovery: high-signal, still-quiet projects",
       "Value Graph: you, peers, and unseen objects",
@@ -141,7 +141,7 @@ export const dictionaries = {
     discoverPeerAdd: "Add peer corpus",
     discoverSimilar: "Similar peers",
 
-    likesTitle: "My Likes",
+    likesTitle: "Research list",
     likesDesc: "Your local endorsements. Import Stars first, then add judgments.",
     likesGuide:
       "1) Import via GitHub  2) Search or open an item  3) Or endorse any URL below",
@@ -185,23 +185,23 @@ export const dictionaries = {
     previewAccount: "Preview account",
     importStars: "Import stars",
     cancelRun: "Cancel run",
-    noAccount: "No account loaded. Set UNILIKE_GITHUB_TOKEN on the API, then preview.",
+    noAccount: "No account loaded. Set YESCUE_GITHUB_TOKEN on the API, then preview.",
     export: "Export",
     downloadExport: "Download snapshot JSON",
     clearData: "Clear local data",
     clearHint: "Requires the confirm code from the API terminal (X-Confirm-Code).",
     confirmCode: "Confirm code",
     clearVault: "Clear vault",
-    clearConfirm: "Clear local UniLike data? This cannot be undone.",
+    clearConfirm: "Clear local YesCue data? This cannot be undone.",
 
     mcpTitle: "MCP Server",
     mcpDesc: "Issue loopback credentials for local AI clients. Writes still need approval.",
-    mcpGuide: "Create a client → copy the secret once into UNILIKE_MCP_TOKEN → never commit it.",
+    mcpGuide: "Create a client → copy the secret once into YESCUE_MCP_TOKEN → never commit it.",
     newClient: "New client",
     name: "Name",
     requestWrite: "Allow request_write (still requires Web approval)",
     createClient: "Create client",
-    secretOnce: "Copy once into UNILIKE_MCP_TOKEN — never commit it.",
+    secretOnce: "Copy once into YESCUE_MCP_TOKEN — never commit it.",
     activeClients: "Active clients",
     noClients: "No active MCP clients.",
     revoke: "Revoke",
@@ -212,7 +212,7 @@ export const dictionaries = {
     approve: "Approve",
     reject: "Reject",
 
-    backLikes: "← My Likes",
+    backLikes: "← Research list",
     openOriginal: "Open original",
     save: "Save",
     revokeEndorse: "Revoke",
@@ -225,8 +225,8 @@ export const dictionaries = {
     backToLikes: "Back to likes",
   },
   zh: {
-    loading: "正在加载 UniLike…",
-    brandTag: "早期价值发现",
+    loading: "正在加载 YesCue…",
+    brandTag: "每一次认可，都是一个价值信号。",
     pairTitle: "配对本浏览器",
     pairHint: "从运行 API 的终端复制一次性配对码，粘贴到下方。",
     pairHowTitle: "怎么用（第一次）",
@@ -234,7 +234,7 @@ export const dictionaries = {
       "先保持 API 在运行（终端会打印配对码）。",
       "在下方粘贴配对码，解锁本机浏览器。",
       "打开「GitHub」→ 预览账户 → 导入 Stars。",
-      "打开「我的认可」搜索、查看详情，或用 URL 主动认可。",
+      "打开「研究清单」搜索、查看详情，或用 URL 主动认可。",
       "打开「我的画像」查看兴趣统计。",
       "只有 AI 客户端要连本地库时，才需要「MCP 服务」。",
     ],
@@ -245,7 +245,7 @@ export const dictionaries = {
     signOut: "退出",
     workspace: "工作区",
     sources: "数据源",
-    navLikes: "我的认可",
+    navLikes: "研究清单",
     navProfile: "我的画像",
     navDiscover: "发现",
     navGraph: "价值图谱",
@@ -255,10 +255,10 @@ export const dictionaries = {
     soon: "稍后",
     soonHint: "需授权发现能力（P2）后再开放",
     navHome: "首页",
-    landingKicker: "认可万物 · 发现真正重要的东西",
-    landingHero: "看见特定的人已经在关注、但整体还不够热的项目。",
+    landingKicker: "The Human Value Network for AI.",
+    landingHero: "认可万物，发现真正重要的事物。",
     landingSub:
-      "UniLike 把真实认可变成早期发现。找到信任圈已经 Star、热度仍低的项目。结果可解释、默认私有，并可通过 MCP 给 Agent 调用。",
+      "从 GitHub Stars 出发，记录你为什么认可一个项目。下次选型时，让获准的 AI 助手通过 MCP 找回你的判断。数据默认私有。",
     landingBullets: [
       "早期发现：高信号、仍安静的项目",
       "价值图谱：你、同伴、尚未看见的对象",
@@ -363,8 +363,8 @@ export const dictionaries = {
     discoverPeerAdd: "添加同伴语料",
     discoverSimilar: "相似同伴",
 
-    likesTitle: "我的认可",
-    likesDesc: "本机认可记录。建议先导入 Stars，再补充判断。",
+    likesTitle: "研究清单",
+    likesDesc: "仅自己可见。导入的 Star 与你的主动认可分开保存。",
     likesGuide: "① 先去 GitHub 导入  ② 搜索或点开条目  ③ 或在下方用 URL 主动认可",
     source: "来源",
     status: "状态",
@@ -405,23 +405,23 @@ export const dictionaries = {
     previewAccount: "预览账户",
     importStars: "导入 Stars",
     cancelRun: "取消任务",
-    noAccount: "尚未加载账户。请在 API 配置 UNILIKE_GITHUB_TOKEN 后预览。",
+    noAccount: "尚未加载账户。请在 API 配置 YESCUE_GITHUB_TOKEN 后预览。",
     export: "导出",
     downloadExport: "下载快照 JSON",
     clearData: "清空本地数据",
     clearHint: "需要 API 终端打印的确认码（X-Confirm-Code）。",
     confirmCode: "确认码",
     clearVault: "清空价值库",
-    clearConfirm: "确定清空本地 UniLike 数据？此操作不可撤销。",
+    clearConfirm: "确定清空本地 YesCue 数据？此操作不可撤销。",
 
     mcpTitle: "MCP 服务",
     mcpDesc: "为本地 AI 客户端签发回环凭证。写入仍需你在本页批准。",
-    mcpGuide: "创建客户端 → 把密钥一次性写入 UNILIKE_MCP_TOKEN → 切勿提交到仓库。",
+    mcpGuide: "创建客户端 → 把密钥一次性写入 YESCUE_MCP_TOKEN → 切勿提交到仓库。",
     newClient: "新建客户端",
     name: "名称",
     requestWrite: "允许 request_write（仍须网页批准）",
     createClient: "创建客户端",
-    secretOnce: "请立即复制到 UNILIKE_MCP_TOKEN — 切勿提交。",
+    secretOnce: "请立即复制到 YESCUE_MCP_TOKEN — 切勿提交。",
     activeClients: "已启用客户端",
     noClients: "暂无 MCP 客户端。",
     revoke: "撤销",
@@ -432,7 +432,7 @@ export const dictionaries = {
     approve: "批准",
     reject: "拒绝",
 
-    backLikes: "← 我的认可",
+    backLikes: "← 研究清单",
     openOriginal: "打开原文",
     save: "保存",
     revokeEndorse: "撤回",
@@ -451,7 +451,7 @@ export type Dictionary = (typeof dictionaries)["en"];
 export function detectLocale(): Locale {
   if (typeof window === "undefined") return "en";
   try {
-    const saved = window.localStorage.getItem("unilike.locale");
+    const saved = window.localStorage.getItem("yescue.locale");
     if (saved === "en" || saved === "zh") return saved;
   } catch {
     /* ignore */

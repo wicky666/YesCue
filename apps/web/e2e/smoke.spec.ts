@@ -22,7 +22,7 @@ function readPairing(): string {
   throw new Error(`Missing pairing file at ${pairingPath}`);
 }
 
-test.describe("UniLike web smoke", () => {
+test.describe("YesCue web smoke", () => {
   test("pair, navigate four pages, endorse URL", async ({ page }) => {
     const consoleErrors: string[] = [];
     page.on("pageerror", (err) => consoleErrors.push(String(err)));
@@ -32,23 +32,24 @@ test.describe("UniLike web smoke", () => {
 
     const code = readPairing();
     await page.addInitScript(() => {
-      window.localStorage.setItem("unilike.locale", "en");
+      if(window.top===window)window.localStorage.setItem("yescue.locale", "en");
     });
     await page.goto("/");
     await expect(page.getByTestId("pairing-code")).toBeVisible();
     await page.getByTestId("pairing-code").fill(code);
     await page.getByTestId("pair-submit").click();
     try {
-      await expect(page.getByRole("heading", { name: "My Likes" })).toBeVisible({
+      await expect(page.getByRole("heading", { name: "Research list" })).toBeVisible({
         timeout: 15_000,
       });
-    } catch (err) {
+    } catch {
       throw new Error(
         `Pairing navigation failed. URL=${page.url()} console=${consoleErrors.join(" | ")} body=${(await page.locator("body").innerText()).slice(0, 500)}`,
       );
     }
 
     await page.getByTestId("endorse-url").fill("https://example.org/e2e-item");
+    await page.getByTestId("more-options").click();
     await page.getByTestId("endorse-reason").fill("playwright smoke");
     await page.getByTestId("endorse-submit").click();
     await expect(page.getByTestId("likes-list")).toContainText("e2e-item", {
@@ -73,16 +74,11 @@ test.describe("UniLike web smoke", () => {
     await expect(page.getByTestId("approval-list")).toBeAttached();
 
     await page.getByRole("link", { name: "Discover" }).click();
-    await expect(page.getByTestId("discover-mode")).toBeVisible({ timeout: 15_000 });
-    await page.getByTestId("discover-mode").selectOption("collaborative");
-    await page.getByTestId("peer-add").click();
-    await expect(page.getByTestId("discover-peer-list")).toContainText("user-b", {
-      timeout: 10_000,
-    });
+    await expect(page.getByTestId("peer-add")).toHaveCount(0);
     await page.getByTestId("discover-refresh").click();
     await expect(page.getByTestId("discover-meta")).toBeVisible({ timeout: 15_000 });
 
-    await page.getByRole("link", { name: "My Likes" }).click();
+    await page.getByRole("navigation").getByRole("link", { name: "Research list" }).click();
     await page.getByTestId("filter-q").focus();
     await page.keyboard.type("playwright");
     await page.keyboard.press("Enter");

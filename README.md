@@ -1,10 +1,20 @@
-# UniLike
+# <img src="apps/web/src/app/icon.svg" width="36" alt=""> YesCue
 
 **Endorse Everything.**  
 **Discover What Matters.**  
-**Give AI Access to Human Judgment.**
+**Every Yes Is a Signal.**
 
-Local-first **Early Discovery** for people and agents: find projects a specific circle already cares about while overall heat is still low.
+You remember starring a project. Do you remember why you trusted it?
+
+YesCue turns private judgments into a research trail you can search from your browser or a trusted MCP client. Import public GitHub Stars as interest signals. Record your own reasons separately. Ask your assistant to find the evidence behind a decision.
+
+**Our vision** · The Human Value Network for AI.
+
+![YesCue — You starred it. Remember why?](docs/vnext/launch/yescue-social.png)
+
+[Download the offline product tour](docs/vnext/launch/YesCue.html) and open it in your browser. The interactive prototype uses sample data and makes no requests to your account.
+
+**Preview limitations** · GitHub repository URLs are verified before they become endorsements. Peer corpora stay closed until independently reviewed. [Known issues and release checks](docs/vnext/ACCEPTANCE_CRITERIA.md)
 
 ```text
 Open-source tool  →  Value relationship network  →  Value discovery engine
@@ -32,16 +42,10 @@ Core ranking uses Jaccard / Cosine — **no LLM on the discovery path**. Scores 
 ## Run locally (Windows)
 
 ```powershell
-uv sync --extra dev
-uv run python -m unilike.api
-
-# another terminal
-cd apps\web
-npm install
-npm run dev
+.\start.cmd
 ```
 
-Pair the browser with the one-time code printed by the API, then open [http://127.0.0.1:3000](http://127.0.0.1:3000).
+This checks ports, installs locked deps, and starts loopback API + Web. Pair the browser with the one-time code printed in the terminal, then open [http://127.0.0.1:3000](http://127.0.0.1:3000). Offline sample: `apps/web/public/demo.html`.
 
 Install: [docs/delivery/INSTALL_WINDOWS.md](docs/delivery/INSTALL_WINDOWS.md) · MCP: [docs/delivery/MCP_LOCAL_CLIENT.md](docs/delivery/MCP_LOCAL_CLIENT.md)
 

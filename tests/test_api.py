@@ -9,13 +9,13 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from unilike.api.app import create_app
-from unilike.github.client import GitHubClient
-from unilike.github.transport import FixtureTransport, HttpResponse
-from unilike.objects import ObjectService
-from unilike.db.engine import create_session_factory, make_engine
-from unilike.identity import bootstrap_owner
-from unilike.db.seeds import seed_dimensions
+from yescue.api.app import create_app
+from yescue.github.client import GitHubClient
+from yescue.github.transport import FixtureTransport, HttpResponse
+from yescue.objects import ObjectService
+from yescue.db.engine import create_session_factory, make_engine
+from yescue.identity import bootstrap_owner
+from yescue.db.seeds import seed_dimensions
 
 
 @pytest.fixture
@@ -66,7 +66,7 @@ def test_expired_or_reused_pairing_code(client, app) -> None:
     session = _pair(client, app)
     assert "csrf_token" in session
     # Pairing code is one-time; rotate and ensure old fails after consume
-    app.state.unilike.security.rotate_pairing()
+    app.state.yescue.security.rotate_pairing()
     r = client.post(
         "/v1/session",
         json={"code": app.state.pairing_code},
@@ -192,10 +192,10 @@ def test_profile_v1_dictionary_sample(api_db: Path, app, client) -> None:
     engine.dispose()
 
     # native via import-like upsert through human + we'll add native using endorsement service in DB
-    from unilike.endorsements import EndorsementService
-    from unilike.identity import IdentityService, Scope
+    from yescue.endorsements import EndorsementService
+    from yescue.identity import IdentityService, Scope
     from datetime import timedelta
-    from unilike.identity.context import AccessContext
+    from yescue.identity.context import AccessContext
     from uuid import UUID
 
     engine = make_engine(api_db)
@@ -323,11 +323,11 @@ def test_clients_approvals_export_openapi(client, app) -> None:
     assert len(listed.json()["items"]) == 1
 
     # Agent write requires approval
-    from unilike.identity import IdentityService
-    from unilike.endorsements import EndorsementService
-    from unilike.domain_errors import ApprovalRequired
+    from yescue.identity import IdentityService
+    from yescue.endorsements import EndorsementService
+    from yescue.domain_errors import ApprovalRequired
 
-    engine = make_engine(app.state.unilike.database_path)
+    engine = make_engine(app.state.yescue.database_path)
     session = create_session_factory(engine)()
     agent_ctx = IdentityService(session).authenticate(secret)
     svc = EndorsementService(session)
@@ -367,7 +367,7 @@ def test_clients_approvals_export_openapi(client, app) -> None:
     assert exported.status_code == 200
     payload = exported.json()
     assert "credentials" not in payload
-    assert payload.get("schema_version") == "unilike-export-v1"
+    assert payload.get("schema_version") == "yescue-export-v1"
 
     openapi = client.get("/openapi.json", headers={"Host": "127.0.0.1:8765"})
     assert openapi.status_code == 200

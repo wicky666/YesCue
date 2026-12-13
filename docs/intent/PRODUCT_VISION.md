@@ -1,10 +1,10 @@
-# UniLike 产品愿景
+# YesCue 产品愿景
 
 **Bookmark Everything → Endorse Everything**
 
 **Endorse Everything. Discover What Matters. Give AI Access to Human Judgment.**
 
-UniLike（全量赞，暂名）要成为 **AI 时代的价值关系网络**：认可关系独立于内容平台和大模型。最小单位是一条可撤回的关系——主体、对象、维度、理由、时间、来源、授权边界。人类写入判断，AI 按授权读取与复用；调用者自行推理，UniLike 不绑定付费模型 API。
+YesCue（全量赞，暂名）要成为 **AI 时代的价值关系网络**：认可关系独立于内容平台和大模型。最小单位是一条可撤回的关系——主体、对象、维度、理由、时间、来源、授权边界。人类写入判断，AI 按授权读取与复用；调用者自行推理，YesCue 不绑定付费模型 API。
 
 希望用户能核实：
 
