@@ -1,0 +1,8 @@
+{
+  "mode": "auto",
+  "created_within_days": 30,
+  "max_stars": 500,
+  "prefer_indie": true,
+  "commercial_research": true,
+  "limit": 10
+}

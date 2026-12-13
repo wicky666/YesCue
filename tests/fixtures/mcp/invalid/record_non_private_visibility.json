@@ -1,0 +1,19 @@
+{
+  "endorsement_id": "00000000-0000-4000-8000-000000000003",
+  "object": {
+    "object_id": "00000000-0000-4000-8000-000000000001",
+    "type": "url",
+    "url": "https://example.org/",
+    "title": null,
+    "observed_at": null
+  },
+  "source_type": "human_direct",
+  "dimensions": ["general"],
+  "reason": null,
+  "visibility": "public",
+  "status": "active",
+  "version": 1,
+  "occurred_at": "2026-12-12T01:00:00Z",
+  "imported_at": null,
+  "updated_at": "2026-12-12T01:00:00Z"
+}

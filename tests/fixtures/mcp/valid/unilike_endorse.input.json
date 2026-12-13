@@ -1,0 +1,7 @@
+{
+  "object_id": "00000000-0000-4000-8000-000000000001",
+  "expected_version": 0,
+  "dimensions": ["worth_studying"],
+  "reason": "offline sample",
+  "idempotency_key": "00000000-0000-4000-8000-000000000002"
+}

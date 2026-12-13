@@ -1,0 +1,31 @@
+[
+  {
+    "starred_at": "2024-03-01T08:00:00Z",
+    "repo": {
+      "id": 14,
+      "full_name": "acme/gamma-renamed",
+      "html_url": "https://github.com/acme/gamma-renamed",
+      "description": "renamed",
+      "topics": ["mcp"],
+      "language": "Go",
+      "license": {"spdx_id": "Apache-2.0"},
+      "stargazers_count": 5,
+      "private": false,
+      "name": "gamma-renamed",
+      "owner": {"login": "acme"}
+    }
+  },
+  {
+    "starred_at": null,
+    "repo": {
+      "id": 15,
+      "full_name": "acme/delta",
+      "html_url": "https://github.com/acme/delta",
+      "topics": [],
+      "language": "Rust",
+      "private": false,
+      "name": "delta",
+      "owner": {"login": "acme"}
+    }
+  }
+]

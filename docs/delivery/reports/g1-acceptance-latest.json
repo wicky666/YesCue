@@ -1,0 +1,61 @@
+{
+  "scenarios": {
+    "A1": {
+      "status": "passed",
+      "login_present": true,
+      "first_status": "succeeded",
+      "first_counts": {
+        "seen": 29,
+        "created": 27,
+        "updated": 0,
+        "unchanged": 0,
+        "skipped": 2,
+        "revoked": 0,
+        "unresolved": 0
+      },
+      "second_status": "succeeded",
+      "second_counts": {
+        "seen": 29,
+        "created": 0,
+        "updated": 0,
+        "unchanged": 27,
+        "skipped": 2,
+        "revoked": 0,
+        "unresolved": 0
+      },
+      "active_native_star": 27
+    },
+    "A2": {
+      "status": "passed",
+      "create": 200,
+      "replay": 200,
+      "replayed": true
+    },
+    "A3": {
+      "status": "passed",
+      "search": 200,
+      "bad_cursor": 400,
+      "missing": 404,
+      "items": 1
+    },
+    "A4": {
+      "status": "passed",
+      "sample_count": 27
+    },
+    "A5": {
+      "status": "passed",
+      "client": "official-python-mcp-runtime",
+      "approval_required": true,
+      "agent_status": "active",
+      "restart_same_id": true,
+      "codex_cli": "see companion probe"
+    },
+    "A6": {
+      "status": "passed",
+      "export": 200,
+      "revoke": 200,
+      "clear": 204
+    }
+  },
+  "ok": true
+}

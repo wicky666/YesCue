@@ -1,0 +1,58 @@
+[
+  {
+    "starred_at": "2024-01-15T10:00:00Z",
+    "repo": {
+      "id": 11,
+      "full_name": "acme/alpha",
+      "html_url": "https://github.com/acme/alpha",
+      "description": "first",
+      "topics": ["MCP", "Agent"],
+      "language": "Python",
+      "license": {"spdx_id": "MIT"},
+      "stargazers_count": 10,
+      "private": false,
+      "name": "alpha",
+      "owner": {"login": "acme"}
+    }
+  },
+  {
+    "starred_at": "2024-02-01T12:00:00Z",
+    "repo": {
+      "id": 12,
+      "full_name": "acme/beta",
+      "html_url": "https://github.com/acme/beta",
+      "description": null,
+      "topics": [],
+      "language": null,
+      "license": null,
+      "stargazers_count": 2,
+      "private": false,
+      "name": "beta",
+      "owner": {"login": "acme"}
+    }
+  },
+  {
+    "starred_at": "2024-02-02T12:00:00Z",
+    "repo": {
+      "id": 13,
+      "full_name": "acme/private-one",
+      "html_url": "https://github.com/acme/private-one",
+      "topics": [],
+      "private": true,
+      "name": "private-one",
+      "owner": {"login": "acme"}
+    }
+  },
+  {
+    "repo": {
+      "id": 11,
+      "full_name": "acme/alpha",
+      "html_url": "https://github.com/acme/alpha",
+      "topics": ["mcp"],
+      "language": "Python",
+      "private": false,
+      "name": "alpha",
+      "owner": {"login": "acme"}
+    }
+  }
+]

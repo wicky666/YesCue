@@ -1,0 +1,26 @@
+Reading additional input from stdin...
+2026-12-12T15:45:42.042466Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-12T15:45:42.072469Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+OpenAI Codex v0.167.0-alpha.4.1
+--------
+workdir: D:\Git_Workspace\UniLike
+model: gpt-5.2-codex
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a26aee-612b-74b2-99bf-73c43fc96b79
+--------
+user
+You have MCP server unilike-g1. Call unilike_search with limit=5, then unilike_get_profile with no filters. Do not edit files. Reply with exactly: TOOLS=<names>; SEARCH_ITEMS=<n>; PROFILE_SAMPLES=<n>; REASON_FOUND=<yes|no>.
+2026-12-12T15:45:47.240584Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+warning: Configured service tier `priority` is not advertised as supported for model `gpt-5.2-codex` and will be omitted from requests.
+warning: Model metadata for `gpt-5.2-codex` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. request timed out
+ERROR: The 'gpt-5.2-codex' model is not supported when using Codex with a ChatGPT account.
+ERROR: The 'gpt-5.2-codex' model is not supported when using Codex with a ChatGPT account.

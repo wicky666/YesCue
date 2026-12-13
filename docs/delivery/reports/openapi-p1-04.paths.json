@@ -1,0 +1,23 @@
+{
+  "openapi": "3.1.0",
+  "title": "UniLike Local API",
+  "version": "0.1.0",
+  "paths": [
+    "/healthz",
+    "/v1/approvals",
+    "/v1/approvals/{request_id}",
+    "/v1/clients",
+    "/v1/clients/{client_id}",
+    "/v1/endorsements",
+    "/v1/endorsements/{endorsement_id}",
+    "/v1/endorsements/{endorsement_id}/revoke",
+    "/v1/github/account",
+    "/v1/imports/github",
+    "/v1/imports/github/{run_id}",
+    "/v1/imports/github/{run_id}/cancel",
+    "/v1/me",
+    "/v1/me/export",
+    "/v1/profile",
+    "/v1/session"
+  ]
+}

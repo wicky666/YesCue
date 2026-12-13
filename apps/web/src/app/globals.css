@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 160 10% 12%;
+    --card: 40 20% 98%;
+    --card-foreground: 160 10% 12%;
+    --popover: 40 20% 98%;
+    --popover-foreground: 160 10% 12%;
+    --primary: 160 18% 22%;
+    --primary-foreground: 40 20% 98%;
+    --secondary: 40 12% 94%;
+    --secondary-foreground: 160 10% 18%;
+    --muted: 40 10% 94%;
+    --muted-foreground: 160 6% 42%;
+    --accent: 40 12% 92%;
+    --accent-foreground: 160 10% 14%;
+    --destructive: 0 62% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 10% 88%;
+    --input: 40 10% 88%;
+    --ring: 160 14% 36%;
+    --radius: 0.375rem;
+    --sidebar: 40 14% 96%;
+    --sidebar-foreground: 160 8% 28%;
+    --sidebar-active: 160 10% 12%;
+  }
+
+  .dark {
+    --background: 160 8% 8%;
+    --foreground: 40 12% 94%;
+    --card: 160 8% 8%;
+    --card-foreground: 40 12% 94%;
+    --popover: 160 8% 10%;
+    --popover-foreground: 40 12% 94%;
+    --primary: 40 14% 90%;
+    --primary-foreground: 160 10% 12%;
+    --secondary: 160 6% 14%;
+    --secondary-foreground: 40 10% 90%;
+    --muted: 160 6% 14%;
+    --muted-foreground: 160 5% 58%;
+    --accent: 160 6% 16%;
+    --accent-foreground: 40 12% 94%;
+    --destructive: 0 55% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 6% 18%;
+    --input: 160 6% 18%;
+    --ring: 160 10% 55%;
+    --sidebar: 160 8% 7%;
+    --sidebar-foreground: 160 5% 62%;
+    --sidebar-active: 40 12% 94%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply min-h-full bg-background text-foreground antialiased;
+    font-family:
+      "IBM Plex Sans",
+      "Segoe UI",
+      "Helvetica Neue",
+      Helvetica,
+      Arial,
+      sans-serif;
+  }
+
+  h1,
+  h2,
+  .brand-mark {
+    font-family:
+      "IBM Plex Sans",
+      "Segoe UI",
+      "Helvetica Neue",
+      Helvetica,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.02em;
+  }
+}

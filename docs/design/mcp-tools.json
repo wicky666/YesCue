@@ -1,0 +1,625 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "source": {
+      "enum": [
+        "native_star",
+        "human_direct",
+        "user_directed_agent"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "general",
+        "technical_value",
+        "commercial_potential",
+        "worth_studying",
+        "used_in_practice",
+        "useful"
+      ]
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 1000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "maxLength": 2048
+    },
+    "status": {
+      "enum": [
+        "active",
+        "revoked"
+      ]
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "object_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "enum": [
+            "repository",
+            "url"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "object_id",
+        "type",
+        "url",
+        "title",
+        "observed_at"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "endorsement_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "object": {
+          "$ref": "#/$defs/object"
+        },
+        "source_type": {
+          "$ref": "#/$defs/source"
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dimension"
+          },
+          "uniqueItems": true,
+          "maxItems": 6
+        },
+        "reason": {
+          "$ref": "#/$defs/reason"
+        },
+        "visibility": {
+          "const": "private"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "occurred_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "imported_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "endorsement_id",
+        "object",
+        "source_type",
+        "dimensions",
+        "reason",
+        "visibility",
+        "status",
+        "version",
+        "occurred_at",
+        "imported_at",
+        "updated_at"
+      ]
+    },
+    "bucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_object_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "key",
+        "count",
+        "evidence_object_ids"
+      ]
+    }
+  },
+  "properties": {
+    "unilike_endorse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "idempotency_key": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "object_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "url": {
+              "$ref": "#/$defs/url"
+            },
+            "dimensions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/dimension"
+              },
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "default": [
+                "general"
+              ]
+            },
+            "reason": {
+              "$ref": "#/$defs/reason"
+            }
+          },
+          "required": [
+            "idempotency_key",
+            "expected_version"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "object_id"
+              ]
+            },
+            {
+              "required": [
+                "url"
+              ]
+            }
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "endorsement_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "result_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            },
+            "replayed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "endorsement_id",
+            "result_version",
+            "status",
+            "replayed"
+          ]
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "unilike_revoke": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "idempotency_key": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "endorsement_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "idempotency_key",
+            "expected_version",
+            "endorsement_id"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "endorsement_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "result_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            },
+            "replayed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "endorsement_id",
+            "result_version",
+            "status",
+            "replayed"
+          ]
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "unilike_get": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "endorsement_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "endorsement_id"
+          ]
+        },
+        "outputSchema": {
+          "$ref": "#/$defs/record"
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "unilike_search": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source_type": {
+              "$ref": "#/$defs/source"
+            },
+            "from": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "to": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "object_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "dimension": {
+              "$ref": "#/$defs/dimension"
+            },
+            "q": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          "required": []
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/record"
+              },
+              "maxItems": 100
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "as_of": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "items",
+            "next_cursor",
+            "as_of"
+          ]
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "unilike_get_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "source_type": {
+              "$ref": "#/$defs/source"
+            },
+            "from": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "to": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": []
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "algorithm_version": {
+              "const": "profile-v1"
+            },
+            "as_of": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "data_scope": {
+              "const": "private"
+            },
+            "sample_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing_topics": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing_language": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/bucket"
+              }
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/bucket"
+              }
+            },
+            "months": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/bucket"
+              }
+            }
+          },
+          "required": [
+            "algorithm_version",
+            "as_of",
+            "data_scope",
+            "sample_count",
+            "missing_topics",
+            "missing_language",
+            "topics",
+            "languages",
+            "months"
+          ]
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "unilike_discover": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["auto", "personal", "collaborative"],
+              "default": "auto"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "default": 10
+            },
+            "created_within_days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365,
+              "default": 30
+            },
+            "max_stars": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 500
+            },
+            "min_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.05
+            },
+            "prefer_indie": {
+              "type": "boolean",
+              "default": true
+            },
+            "commercial_research": {
+              "type": "boolean",
+              "default": true
+            },
+            "min_similarity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.05
+            }
+          },
+          "required": []
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "algorithm_version": {
+              "type": "string"
+            },
+            "data_scope": {
+              "const": "personal_match"
+            },
+            "as_of": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "items": {
+              "type": "array"
+            },
+            "unavailable": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "status",
+            "algorithm_version",
+            "data_scope",
+            "as_of",
+            "items"
+          ]
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "maxProperties": 1
+}
