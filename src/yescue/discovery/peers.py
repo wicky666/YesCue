@@ -37,6 +37,10 @@ class PeerService:
     ) -> dict[str, Any]:
         if ctx.kind != "web":
             raise Forbidden("Peer corpus writes require web credentials")
+        # Only ephemeral, explicitly reviewed fixture sessions can exercise CF.
+        # No HTTP/MCP input, environment flag or persisted note grants permission.
+        if peer_key not in self.session.info.get("fixture_peer_keys", ()):
+            raise Forbidden("Peer intake is closed pending independent consent review")
         if not consent_confirmed:
             raise InvalidArgument("consent_confirmed must be true")
         key = peer_key.strip()
@@ -135,6 +139,9 @@ class PeerService:
         return out
 
     def _active_peers(self, ctx: AccessContext) -> list[DiscoveryPeer]:
+        reviewed = self.session.info.get("fixture_peer_keys")
+        if not reviewed:
+            return []
         now = utcnow()
         rows = list(
             self.session.scalars(
@@ -142,6 +149,7 @@ class PeerService:
                 .where(
                     DiscoveryPeer.owner_id == str(ctx.owner_id),
                     DiscoveryPeer.revoked_at.is_(None),
+                    DiscoveryPeer.peer_key.in_(reviewed),
                 )
                 .options(selectinload(DiscoveryPeer.objects))
             ).all()

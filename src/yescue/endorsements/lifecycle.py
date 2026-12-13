@@ -14,6 +14,9 @@ from sqlalchemy.orm import Session, selectinload
 
 from yescue.db.models import (
     Credential,
+    DiscoveryFeedback,
+    DiscoveryPeer,
+    DiscoveryPeerObject,
     Dimension,
     Endorsement,
     EndorsementHistory,
@@ -323,6 +326,9 @@ class EndorsementService:
             "endorsements": [_endorsement_dict(e) for e in endorsements],
             "objects": [_object_dict(o) for o in objects],
             "aliases": [_alias_dict(a) for a in aliases],
+            "feedback": [{"github_repo_id": f.github_repo_id, "kind": f.kind,
+                          "updated_at": f.updated_at} for f in self.session.scalars(
+                          select(DiscoveryFeedback).where(DiscoveryFeedback.owner_id == owner_id))],
             "import_runs": [_run_dict(r) for r in runs],
             "dimensions": [
                 {"key": d.key, "label": d.label, "description": d.description}
@@ -368,7 +374,9 @@ class EndorsementService:
         owner_id = str(ctx.owner_id)
         engine = self.session.get_bind()
         # Order matters: endorsements reference import_runs via last_seen_run_id.
-        for model in (WriteRequest, RequestKeyTombstone, Credential):
+        peer_ids = select(DiscoveryPeer.id).where(DiscoveryPeer.owner_id == owner_id)
+        self.session.execute(delete(DiscoveryPeerObject).where(DiscoveryPeerObject.peer_id.in_(peer_ids)))
+        for model in (DiscoveryPeer, DiscoveryFeedback, WriteRequest, RequestKeyTombstone, Credential):
             self.session.execute(delete(model).where(model.owner_id == owner_id))  # type: ignore[arg-type]
         endorsements = list(
             self.session.scalars(select(Endorsement).where(Endorsement.owner_id == owner_id)).all()
@@ -589,7 +597,8 @@ def _object_dict(row: ObjectRow) -> dict[str, Any]:
         "external_id": row.external_id,
         "url": row.url,
         "title": row.title,
-        "metadata": row.object_metadata,
+        "metadata": {k:v for k,v in (row.object_metadata or {}).items() if k in {
+            "language","full_name","topics","description","stargazers_count","normalized_url"}},
         "observed_at": row.observed_at,
     }
 

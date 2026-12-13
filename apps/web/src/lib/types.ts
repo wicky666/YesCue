@@ -140,7 +140,12 @@ export type DiscoverItem = {
   supporter_peer_keys?: string[];
 };
 
+export type FeedbackKind = "known" | "irrelevant" | "later";
+export type Feedback = {github_repo_id: string; kind: FeedbackKind; updated_at: string};
 export type DiscoverResponse = {
+  effective_filters: {max_stars?: number; created_within_days?: number};
+  ignored_filters: string[];
+  source_kind: string;
   status: string;
   algorithm_version: string;
   data_scope: string;
@@ -188,8 +193,10 @@ export type ApprovalItem = {
   client_id: string;
   operation: string;
   target: string | null;
-  before: unknown;
-  after: unknown;
+  client_name: string;
+  target_url: string | null;
+  before: {reason?: string; dimensions?: string[]; version: number} | null;
+  after: {reason?: string; dimensions?: string[]; expected_version?: number};
   expires_at: string;
 };
 
@@ -202,5 +209,8 @@ export type GitHubAccount = {
 export type ImportRun = {
   run_id: string;
   status: string;
-  progress?: Record<string, unknown>;
+  page?: number;
+  error_code?: string;
+  retry_at?: string;
+  counts?: Record<string, number>;
 };

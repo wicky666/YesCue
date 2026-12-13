@@ -134,6 +134,7 @@ class StarImportService:
         owner_id: str,
         per_page: int = 100,
         reconcile: bool = True,
+        subject: str | None = None,
     ) -> ImportRun:
         run = self._get_run(run_id, owner_id)
         if run.status == "cancelled":
@@ -147,9 +148,13 @@ class StarImportService:
 
         try:
             preview = self.client.preview_account()
+            if subject is not None and preview.github_user_id != subject:
+                raise GitHubAuthError("Account changed since confirmation")
+            if self._is_cancelled(run_id):
+                return run
             self._ensure_github_identity(owner_id, preview)
             run.status = "running"
-            self.session.flush()
+            self.session.commit()
 
             for page_index, stars, _url in self.client.iter_starred_pages(
                 per_page=per_page,
@@ -188,6 +193,8 @@ class StarImportService:
                     owner_id=owner_id,
                     seen_ids=seen_ids,
                 )
+                if run.status in ("cancelled", "interrupted"):
+                    return run
                 counts = dict(run.counts)
                 counts["revoked"] = int(counts.get("revoked", 0)) + revoked
                 counts["unresolved"] = int(counts.get("unresolved", 0)) + unresolved
@@ -202,10 +209,14 @@ class StarImportService:
         except GitHubAuthError:
             return self._fail(run, "UNAUTHENTICATED", partial=wrote_any)
         except GitHubClientError as exc:
+            if hasattr(exc, "retry_after"):
+                from datetime import timedelta
+                run.retry_at = utcnow() + timedelta(seconds=exc.retry_after)
             code = getattr(exc, "code", None)
             error_code = code.value if code is not None else "GITHUB_ERROR"
             return self._fail(run, error_code, partial=wrote_any)
         except Exception:
+            self.session.rollback()
             return self._fail(run, "INTERNAL", partial=wrote_any)
 
     def _commit_page(
@@ -349,6 +360,8 @@ class StarImportService:
 
         revoked = 0
         now = utcnow()
+        if self._is_cancelled(run.id):
+            return 0, 0
         for row in to_revoke:
             row.status = "revoked"
             row.version += 1
@@ -402,8 +415,8 @@ class StarImportService:
         return run
 
     def _is_cancelled(self, run_id: str) -> bool:
-        run = self.session.get(ImportRun, run_id)
-        return run is not None and run.status == "cancelled"
+        run = self.session.get(ImportRun, run_id, populate_existing=True)
+        return run is None or run.status in ("cancelled", "interrupted")
 
     def _interrupt_stale(self, owner_id: str) -> None:
         rows = self.session.scalars(
@@ -420,6 +433,10 @@ class StarImportService:
             self.session.flush()
 
     def _fail(self, run: ImportRun, error_code: str, *, partial: bool = False) -> ImportRun:
+        status = self.session.scalar(select(ImportRun.status).where(ImportRun.id == run.id))
+        if status in ("cancelled", "interrupted"):
+            self.session.refresh(run)
+            return run
         run.status = "partial" if partial else "failed"
         run.error_code = error_code
         run.finished_at = utcnow()

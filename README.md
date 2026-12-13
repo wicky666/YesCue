@@ -14,7 +14,7 @@ YesCue turns private judgments into a research trail you can search from your br
 
 [Download the offline product tour](docs/vnext/launch/YesCue.html) and open it in your browser. The interactive prototype uses sample data and makes no requests to your account.
 
-**Preview limitations** · Direct endorsements of GitHub repository URLs still need verified identity resolution. Use ordinary web links for the endorsement walkthrough. Keep experimental peer inputs in an isolated test database. [Known issues and release checks](docs/vnext/ACCEPTANCE_CRITERIA.md)
+**Preview limitations** · GitHub repository URLs are verified before they become endorsements. Peer corpora stay closed until independently reviewed. [Known issues and release checks](docs/vnext/ACCEPTANCE_CRITERIA.md)
 
 ```text
 Open-source tool  →  Value relationship network  →  Value discovery engine
@@ -42,16 +42,10 @@ Core ranking uses Jaccard / Cosine — **no LLM on the discovery path**. Scores 
 ## Run locally (Windows)
 
 ```powershell
-uv sync --extra dev
-uv run python -m yescue.api
-
-# another terminal
-cd apps\web
-npm install
-npm run dev
+.\start.cmd
 ```
 
-Pair the browser with the one-time code printed by the API, then open [http://127.0.0.1:3000](http://127.0.0.1:3000).
+This checks ports, installs locked deps, and starts loopback API + Web. Pair the browser with the one-time code printed in the terminal, then open [http://127.0.0.1:3000](http://127.0.0.1:3000). Offline sample: `apps/web/public/demo.html`.
 
 Install: [docs/delivery/INSTALL_WINDOWS.md](docs/delivery/INSTALL_WINDOWS.md) · MCP: [docs/delivery/MCP_LOCAL_CLIENT.md](docs/delivery/MCP_LOCAL_CLIENT.md)
 

@@ -236,10 +236,10 @@ def main() -> int:
     ctx = IdentityService(session).authenticate(secret)
     writes = WriteRequestService(session)
     if reject_id and ":" in reject_id:
-        op, key = reject_id.split(":", 1)
+        op, key = reject_id.split(":")[-2:]
         writes.reject(owner_id=str(ctx.owner_id), writer_id=str(ctx.writer_id), operation=op, key=key)
     if approval_id and ":" in approval_id:
-        op, key = approval_id.split(":", 1)
+        op, key = approval_id.split(":")[-2:]
         writes.approve(owner_id=str(ctx.owner_id), writer_id=str(ctx.writer_id), operation=op, key=key)
     session.commit()
     session.close()

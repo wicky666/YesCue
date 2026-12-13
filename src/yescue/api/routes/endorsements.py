@@ -6,10 +6,11 @@ from datetime import datetime
 from typing import Any
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, Query, Response
+from fastapi import APIRouter, Depends, Header, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 from sqlalchemy.orm import Session
 
+from yescue.db.engine import reserve_write
 from yescue.api.deps import get_db, get_state, web_context
 from yescue.api.serializers import endorse_result_json, endorsement_json
 from yescue.api.state import AppState
@@ -43,11 +44,15 @@ class RevokeBody(BaseModel):
 @router.post("/endorsements")
 def create_endorsement(
     body: EndorseBody,
+    request: Request,
     ctx: AccessContext = Depends(web_context),
     db: Session = Depends(get_db),
     state: AppState = Depends(get_state),
 ) -> dict[str, Any]:
     svc = EndorsementService(db)
+    reserve_write(db)
+    if body.object_id and not body.url:
+        request.app.state.resolutions.materialize(db, str(ctx.owner_id), str(body.object_id))
     row, replayed = svc.upsert_human(
         ctx,
         object_id=body.object_id,

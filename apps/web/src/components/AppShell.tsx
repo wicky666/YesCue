@@ -8,8 +8,6 @@ import {
   Crosshair,
   FolderGit2,
   GitGraph,
-  House,
-  Link2,
   Plug,
   ThumbsUp,
   UserRound,
@@ -37,17 +35,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [busy, setBusy] = useState(false);
 
   const workspace = [
-    { href: "/", label: t.navHome, icon: House },
     { href: "/likes", label: t.navLikes, icon: ThumbsUp },
     { href: "/discover", label: t.navDiscover, icon: Crosshair },
     { href: "/graph", label: t.navGraph, icon: GitGraph },
     { href: "/profile", label: t.navProfile, icon: UserRound },
   ] as const;
 
-  const workspaceSoon: readonly { label: string; icon: typeof GitGraph }[] = [];
 
   const sources = [{ href: "/integrations", label: t.navGithub, icon: FolderGit2 }] as const;
-  const sourcesSoon = [{ label: t.navWebLinks, icon: Link2 }] as const;
 
   async function probe() {
     try {
@@ -73,14 +68,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
-    void probe();
+    const timer=setTimeout(probe,0);
     const onUnauthorized = () => {
       clearCsrf();
       setAuthed(false);
       router.push("/");
     };
     window.addEventListener("yescue:unauthorized", onUnauthorized);
-    return () => window.removeEventListener("yescue:unauthorized", onUnauthorized);
+    return () => { clearTimeout(timer); window.removeEventListener("yescue:unauthorized", onUnauthorized); };
   }, [router]);
 
   async function onPair(e: React.FormEvent) {
@@ -150,7 +145,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <nav aria-label="Primary" className="flex flex-col gap-4 md:flex-1 md:gap-6">
+        <nav aria-label="Primary" className="grid grid-cols-3 gap-1 md:flex md:flex-col md:flex-1 md:gap-6">
           <NavGroup title={t.workspace}>
             {workspace.map((item) => (
               <NavLink
@@ -158,12 +153,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={item.href}
                 label={item.label}
                 icon={item.icon}
-                active={item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)}
+                active={pathname.startsWith(item.href)}
               />
             ))}
-            {workspaceSoon.map((item) => (
-              <NavSoon key={item.label} label={item.label} icon={item.icon} soon={t.soon} hint={t.soonHint} />
-            ))}
+
           </NavGroup>
 
           <NavGroup title={t.sources}>
@@ -176,12 +169,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 active={pathname.startsWith(item.href)}
               />
             ))}
-            {sourcesSoon.map((item) => (
-              <NavSoon key={item.label} label={item.label} icon={item.icon} soon={t.soon} hint={t.soonHint} />
-            ))}
+
           </NavGroup>
 
-          <div className="space-y-1 md:mt-auto">
+          <div className="contents md:block md:space-y-1 md:mt-auto">
             <Separator className="mb-3 hidden md:block" />
             <NavLink
               href="/mcp"
@@ -211,11 +202,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
 function NavGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-1">
-      <p className="px-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+    <div className="contents md:block md:space-y-1">
+      <p className="hidden md:block px-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
         {title}
       </p>
-      <div className="space-y-0.5">{children}</div>
+      <div className="contents md:block md:space-y-0.5">{children}</div>
     </div>
   );
 }
@@ -233,38 +224,14 @@ function NavLink({
 }) {
   return (
     <Link
-      href={href}
+      href={href} aria-current={active?"page":undefined}
       className={cn(
-        "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-sidebar-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
+        "flex items-center min-h-11 justify-center gap-2 rounded-md px-1 py-1.5 text-xs md:justify-start md:text-sm text-sidebar-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
         active && "bg-accent font-medium text-sidebar-active",
       )}
     >
-      <Icon className="h-4 w-4 shrink-0 opacity-70" />
+      <Icon className="hidden h-4 w-4 shrink-0 opacity-70 md:block" />
       {label}
     </Link>
-  );
-}
-
-function NavSoon({
-  label,
-  icon: Icon,
-  soon,
-  hint,
-}: {
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-  soon: string;
-  hint: string;
-}) {
-  return (
-    <span
-      title={hint}
-      className="flex cursor-not-allowed items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground/60"
-      aria-disabled="true"
-    >
-      <Icon className="h-4 w-4 shrink-0 opacity-50" />
-      <span className="flex-1">{label}</span>
-      <span className="text-[10px] uppercase tracking-wide">{soon}</span>
-    </span>
   );
 }

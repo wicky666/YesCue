@@ -7,11 +7,11 @@ from yescue.errors import ErrorCode
 
 
 class GitHubClientError(DomainError):
-    code = ErrorCode.INTERNAL
+    code = ErrorCode.GITHUB_UNAVAILABLE
 
 
 class GitHubAuthError(GitHubClientError):
-    code = ErrorCode.UNAUTHENTICATED
+    code = ErrorCode.GITHUB_AUTH_REQUIRED
 
 
 class GitHubForbiddenError(GitHubClientError):
@@ -32,4 +32,4 @@ class GitHubRedirectError(GitHubClientError):
 
 
 class MissingCredentialError(GitHubClientError):
-    code = ErrorCode.UNAUTHENTICATED
+    code = ErrorCode.GITHUB_AUTH_REQUIRED

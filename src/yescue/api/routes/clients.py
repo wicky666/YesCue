@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, ConfigDict, Field
@@ -12,7 +12,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from yescue.api.deps import get_db, web_context
-from yescue.db.models import Credential, WriteRequest
+from yescue.db.engine import reserve_write
+from yescue.db.models import Credential, Identity, WriteRequest
 from yescue.domain_errors import Forbidden, NotFound
 from yescue.identity import IdentityService, Scope
 from yescue.identity.context import AccessContext
@@ -38,6 +39,7 @@ def create_client(
 ) -> dict[str, Any]:
     if not body.confirmed:
         raise Forbidden("Client creation requires confirmation")
+    reserve_write(db)
     identity = IdentityService(db)
     active = list(
         db.scalars(
@@ -45,13 +47,14 @@ def create_client(
                 Credential.owner_id == str(ctx.owner_id),
                 Credential.kind == "mcp",
                 Credential.revoked_at.is_(None),
+                Credential.expires_at > utcnow(),
             )
         )
     )
     if len(active) >= MAX_CLIENTS:
         raise Forbidden("Too many active clients")
     agent = identity.create_agent_identity(
-        owner_id=str(ctx.owner_id), subject=f"mcp:{body.name}"
+        owner_id=str(ctx.owner_id), subject=f"mcp:{body.name}:{uuid4()}"
     )
     scopes = [Scope.READ.value]
     if body.request_write:
@@ -84,6 +87,7 @@ def list_clients(
                 Credential.owner_id == str(ctx.owner_id),
                 Credential.kind == "mcp",
                 Credential.revoked_at.is_(None),
+                Credential.expires_at > utcnow(),
             )
         )
     )
@@ -91,7 +95,7 @@ def list_clients(
         "items": [
             {
                 "id": row.id,
-                "name": row.writer_id,
+                "name": db.get(Identity, row.writer_id).provider_subject.removeprefix("mcp:").rsplit(":", 1)[0],
                 "scopes": row.scopes,
                 "expires_at": row.expires_at.isoformat().replace("+00:00", "Z"),
             }
@@ -106,6 +110,7 @@ def revoke_client(
     ctx: AccessContext = Depends(web_context),
     db: Session = Depends(get_db),
 ) -> Response:
+    reserve_write(db)
     identity = IdentityService(db)
     identity.revoke_credential(str(client_id), owner_id=str(ctx.owner_id))
     # Drop pending write requests for this writer.
@@ -117,7 +122,7 @@ def revoke_client(
             select(WriteRequest).where(
                 WriteRequest.owner_id == str(ctx.owner_id),
                 WriteRequest.writer_id == cred.writer_id,
-                WriteRequest.state == "pending",
+                WriteRequest.state.in_(("pending","approved")),
             )
         )
     )

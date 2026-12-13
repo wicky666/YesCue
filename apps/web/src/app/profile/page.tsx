@@ -34,7 +34,8 @@ export default function ProfilePage() {
   }, [sourceType, t.loadFailed]);
 
   useEffect(() => {
-    void load();
+    const timer = setTimeout(load, 0);
+    return () => clearTimeout(timer);
   }, [load]);
 
   const sample = profile?.sample_count ?? 0;

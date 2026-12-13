@@ -4,13 +4,12 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy.orm import Session
 
 from yescue.api.deps import get_db, web_context
-from yescue.discovery import DiscoverQuery, DiscoverService
-from yescue.discovery.collaborative_service import CollaborativeDiscoverService
-from yescue.discovery.peers import PeerService
+from yescue.discovery.dispatch import discover
+from yescue.api.routes.github_import import _client_factory
 from yescue.identity.context import AccessContext
 
 router = APIRouter(tags=["discover"])
@@ -18,6 +17,7 @@ router = APIRouter(tags=["discover"])
 
 @router.get("/discover")
 def get_discover(
+    request: Request,
     ctx: AccessContext = Depends(web_context),
     db: Session = Depends(get_db),
     mode: Literal["auto", "personal", "collaborative"] = Query(default="auto"),
@@ -25,41 +25,11 @@ def get_discover(
     created_within_days: int | None = Query(default=30, ge=1, le=365),
     max_stars: int | None = Query(default=500, ge=1, le=100_000),
     min_score: float = Query(default=0.05, ge=0.0, le=1.0),
-    prefer_indie: bool = Query(default=True),
-    commercial_research: bool = Query(default=True),
+    prefer_indie: bool = Query(default=False),
+    commercial_research: bool = Query(default=False),
     min_similarity: float = Query(default=0.05, ge=0.0, le=1.0),
 ) -> dict[str, Any]:
-    """
-    mode=collaborative: Jaccard over authorized peer corpora (diagram CF, no LLM).
-    mode=personal: GitHub Search + profile topics.
-    mode=auto: collaborative when peers exist, else personal.
-    """
-    resolved = mode
-    if mode == "auto":
-        peers = PeerService(db).load_peer_sets(ctx)
-        resolved = "collaborative" if peers else "personal"
-
-    if resolved == "collaborative":
-        payload = CollaborativeDiscoverService(db).discover(
-            ctx,
-            limit=limit,
-            min_similarity=min_similarity,
-        )
-        payload["mode"] = "collaborative"
-        return payload
-
-    service = DiscoverService(db)
-    result = service.discover(
-        ctx,
-        DiscoverQuery(
-            limit=limit,
-            created_within_days=created_within_days,
-            max_stars=max_stars,
-            min_score=min_score,
-            prefer_indie=prefer_indie,
-            commercial_research=commercial_research,
-        ),
-    )
-    payload = service.to_dict(result)
-    payload["mode"] = "personal"
-    return payload
+    return discover(db,ctx,mode=mode,limit=limit,min_similarity=min_similarity,
+                    created_within_days=created_within_days,max_stars=max_stars,min_score=min_score,
+                    prefer_indie=prefer_indie,commercial_research=commercial_research,
+                    client_factory=_client_factory(request))

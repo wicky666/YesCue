@@ -566,11 +566,11 @@
             },
             "prefer_indie": {
               "type": "boolean",
-              "default": true
+              "default": false
             },
             "commercial_research": {
               "type": "boolean",
-              "default": true
+              "default": false
             },
             "min_similarity": {
               "type": "number",
@@ -585,6 +585,9 @@
           "type": "object",
           "additionalProperties": true,
           "properties": {
+            "source_kind": {"type": "string"},
+            "effective_filters": {"type": "object"},
+            "ignored_filters": {"type": "array"},
             "status": {
               "type": "string"
             },
@@ -592,7 +595,7 @@
               "type": "string"
             },
             "data_scope": {
-              "const": "personal_match"
+              "enum": ["personal_match", "authorized_peers"]
             },
             "as_of": {
               "type": "string",

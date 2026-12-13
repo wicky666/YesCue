@@ -5,12 +5,13 @@ from __future__ import annotations
 from typing import Any, Callable
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from yescue.api.deps import get_db, web_context
+from yescue.db.engine import reserve_write
 from yescue.db.models import ImportRun
 from yescue.domain_errors import Busy, Conflict
 from yescue.github.client import GitHubClient
@@ -55,6 +56,7 @@ def github_account(
 @router.post("/imports/github", status_code=202)
 def start_github_import(
     body: ImportBody,
+    background: BackgroundTasks,
     request: Request,
     ctx: AccessContext = Depends(web_context),
     db: Session = Depends(get_db),
@@ -65,6 +67,7 @@ def start_github_import(
         if preview.github_user_id != body.confirmed_subject:
             raise Conflict("confirmed_subject does not match token user")
 
+        reserve_write(db)
         existing = db.scalar(
             select(ImportRun).where(
                 ImportRun.owner_id == str(ctx.owner_id),
@@ -77,13 +80,15 @@ def start_github_import(
 
         svc = StarImportService(db, client)
         try:
-            run = svc.start(owner_id=str(ctx.owner_id))
+            run = svc.start(owner_id=str(ctx.owner_id), force_interrupt_stale=False)
         except Busy:
             raise
         run.scope = f"public_stars:{body.idempotency_key}"
         db.flush()
-        finished = svc.run(run.id, owner_id=str(ctx.owner_id))
-        return {"run_id": finished.id, "status": finished.status}
+        db.commit()
+        background.add_task(_process_import, request.app.state.yescue.session_factory,
+                            _client_factory(request), run.id, str(ctx.owner_id), body.confirmed_subject)
+        return {"run_id": run.id, "status": "queued"}
     finally:
         client.close()
 
@@ -131,3 +136,20 @@ def cancel_import(
     finally:
         client.close()
     return {"run_id": run.id, "status": run.status}
+
+
+def _process_import(sessions, client_factory, run_id, owner_id, subject):
+    # In-process task, separate SQL session. One active run per owner.
+    with sessions() as db:
+        client = client_factory()
+        try:
+            StarImportService(db, client).run(run_id, owner_id=owner_id, subject=subject)
+            db.commit()
+        except Exception:
+            db.rollback()
+            row = db.get(ImportRun, run_id)
+            if row and row.status in ("queued", "running"):
+                StarImportService(db, client)._fail(row, "INTERNAL", partial=bool(row.page))
+                db.commit()
+        finally:
+            client.close()

@@ -1,8 +1,8 @@
 # D · YesCue 执行计划
 
-**只供评审。** 以下编号均未领取。任务编号 Vxx 与历史阶段分开。估时为单人有效人时，含测试和回写，未含访谈等待、外部审批或不可预见升级。每行最后一个子项交付可复现证据。范围控制以 [AGENTS](../../AGENTS.md)、[决策](../decisions/DECISIONS.md)、[阶段门](../../ROADMAP.md) 为准。验收见[矩阵](ACCEPTANCE_CRITERIA.md)。
+D028 已批准本地 V00–V08。工程实现位于 `codex/yescue-phase-e`，见 [Phase E 报告](../delivery/reports/2026-12-13-PHASE-E.md)。**V09–V14 仍未领取。** 任务编号 Vxx 与历史阶段分开。估时为单人有效人时，含测试和回写，未含访谈等待、外部审批或不可预见升级。每行最后一个子项交付可复现证据。范围控制以 [AGENTS](../../AGENTS.md)、[决策](../decisions/DECISIONS.md)、[阶段门](../../ROADMAP.md) 为准。验收见[矩阵](ACCEPTANCE_CRITERIA.md)。
 
-## P0 · 获批准后优先，合计 84 人时
+## P0 · 获批准后优先，合计 84 人时 · 本地已实现，待 Founder 评审
 
 | 包 / 人时 | 依赖 | 顺序子任务、交付位置 | 放行条件 |
 |---|---|---|---|

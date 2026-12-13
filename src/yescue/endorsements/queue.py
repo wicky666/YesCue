@@ -10,6 +10,7 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from yescue.db.engine import reserve_write
 from yescue.db.models import RequestKeyTombstone, WriteRequest
 from yescue.domain_errors import ApprovalRequired, Conflict, Forbidden, InvalidArgument
 from yescue.identity.context import AccessContext, Scope
@@ -51,6 +52,7 @@ class WriteRequestService:
         (web path without approval).
         """
         ctx.require_scope(Scope.READ)
+        reserve_write(self.session)
         owner_id = str(ctx.owner_id)
         writer_id = str(ctx.writer_id)
         payload_hash = canonical_payload_hash(payload)
@@ -82,14 +84,14 @@ class WriteRequestService:
                 else:
                     raise ApprovalRequired(
                         "Write still awaiting Web approval",
-                        request_id=f"{operation}:{key}",
+                        request_id=f"{writer_id}:{operation}:{key}",
                     )
+            if existing.state == "approved" and ensure_utc(existing.expires_at) <= now:
+                raise Conflict("Approval expired. Submit a new request.")
             if existing.state == "approved" and existing.payload_hash == payload_hash:
                 return None
-            if existing.state in {"rejected", "expired"} and existing.payload_hash == payload_hash:
-                # Allow a fresh cycle with the same key only after clearing.
-                self.session.delete(existing)
-                self.session.flush()
+            if existing.state in {"rejected", "expired"}:
+                raise Conflict("Request ended. Submit a new request.")
             elif existing.state == "approved" and existing.payload_hash != payload_hash:
                 raise Conflict("Approved request parameters changed")
 
@@ -127,7 +129,7 @@ class WriteRequestService:
         self.session.flush()
         raise ApprovalRequired(
             "Web approval required before write",
-            request_id=f"{operation}:{key}",
+            request_id=f"{writer_id}:{operation}:{key}",
         )
 
     def approve(self, *, owner_id: str, writer_id: str, operation: str, key: str) -> WriteRequest:
@@ -194,7 +196,7 @@ class WriteRequestService:
     def expire_pending(self) -> int:
         now = utcnow()
         rows = self.session.scalars(
-            select(WriteRequest).where(WriteRequest.state == "pending")
+            select(WriteRequest).where(WriteRequest.state.in_(("pending", "approved")))
         ).all()
         expired = 0
         for row in rows:

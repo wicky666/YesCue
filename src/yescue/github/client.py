@@ -135,6 +135,26 @@ class GitHubClient:
         raise GitHubClientError(f"Unexpected star check status {response.status_code}")
 
 
+    def public_repository(self, name: str) -> dict[str, Any] | None:
+        import re
+        if not re.fullmatch(r"[a-zA-Z0-9-]{1,39}/[a-zA-Z0-9_.-]{1,100}", name):
+            return None
+        if name.split("/")[1] in (".", ".."):
+            return None
+        response = self._request_raw("GET", f"https://api.github.com/repos/{name}")
+        if response.status_code == 401:
+            raise GitHubAuthError("GitHub authentication failed")
+        if response.status_code in (403, 429):
+            self._raise_rate_or_forbidden(response)
+        if response.status_code >= 500:
+            raise GitHubClientError("GitHub is temporarily unavailable")
+        repo = response.json_body
+        if response.status_code != 200 or not isinstance(repo, dict) or repo.get("private") is not False:
+            return None
+        if str(repo.get("full_name")).lower() != name.lower() or not str(repo.get("id", "")).isdigit():
+            return None
+        return repo
+
     def get_repository(self, repo_id: str) -> dict[str, Any] | None:
         response = self._request_raw(
             "GET",

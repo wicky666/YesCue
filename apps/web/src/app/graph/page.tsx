@@ -29,7 +29,8 @@ export default function GraphPage() {
   }, [t.loadFailed]);
 
   useEffect(() => {
-    void load();
+    const timer = setTimeout(load, 0);
+    return () => clearTimeout(timer);
   }, [load]);
 
   return (

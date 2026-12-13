@@ -35,6 +35,7 @@ class ObjectService:
         self,
         *,
         repo_id: str | int,
+        new_object_id: str | None = None,
         full_name: str,
         html_url: str,
         title: str | None = None,
@@ -47,7 +48,7 @@ class ObjectService:
         alias_key = github_full_name_alias(full_name)
         if obj is None:
             obj = ObjectRow(
-                id=str(uuid4()),
+                id=new_object_id or str(uuid4()),
                 canonical_key=key,
                 type="repository",
                 source="github",

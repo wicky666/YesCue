@@ -222,7 +222,10 @@ def test_reject_and_expire_prevent_write(db_session, agent_context) -> None:
         operation="endorse",
         key=str(key),
     )
-    # After reject, same key can start a new pending cycle.
+    with pytest.raises(Conflict):
+        svc.request_agent_endorse(agent_ctx, url="https://example.org/reject",
+                                  expected_version=0, idempotency_key=key)
+    key = uuid4()
     with pytest.raises(ApprovalRequired):
         svc.request_agent_endorse(
             agent_ctx,

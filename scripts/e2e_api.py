@@ -27,7 +27,19 @@ def main() -> None:
 
     os.environ["YESCUE_DATABASE_PATH"] = str(DB_FILE)
     app = create_app(database_path=DB_FILE)
+    from phase_e_fixture import Fixture
+    from yescue.github.client import GitHubClient
+    fixture=Fixture()
+    app.state.github_client_factory=lambda: GitHubClient(token="fixture", transport=fixture)
     PAIRING_FILE.write_text(app.state.pairing_code, encoding="utf-8")
+    @app.middleware("http")
+    async def next_test_pairing(request, call_next):
+        response = await call_next(request)
+        if request.url.path == "/v1/session" and request.method == "POST" and response.status_code < 300:
+            pairing = app.state.yescue.security.rotate_pairing()
+            PAIRING_FILE.write_text(pairing.code, encoding="utf-8")
+        return response
+
     CONFIRM_FILE.write_text(app.state.confirm_code, encoding="utf-8")
     host = os.environ.get("YESCUE_API_HOST", "127.0.0.1")
     port = int(os.environ.get("YESCUE_API_PORT", "8765"))

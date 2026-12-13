@@ -55,6 +55,7 @@ class DiscoverService:
         self,
         ctx: AccessContext,
         query: DiscoverQuery | None = None,
+        *, excluded: set[str] | None = None,
     ) -> DiscoverResult:
         q = (query or DiscoverQuery()).normalized()
         as_of = utcnow().isoformat()
@@ -121,7 +122,7 @@ class DiscoverService:
             )
 
         items = self._rank(
-            raw_candidates,
+            [r for r in raw_candidates if str(r.get("id")) not in (excluded or ())],
             known,
             set(topics),
             languages,
@@ -195,8 +196,17 @@ class DiscoverService:
             if repo.get("private") is True:
                 continue
             stars = repo.get("stargazers_count")
-            if query.max_stars is not None and isinstance(stars, int) and stars > query.max_stars:
+            if query.max_stars is not None and (not isinstance(stars, int) or stars >= query.max_stars):
                 continue
+            if query.created_within_days:
+                from datetime import datetime
+                try:
+                    created = datetime.fromisoformat(repo.get("created_at") or "").date()
+                except (ValueError, TypeError):
+                    continue
+                today = utcnow().date()
+                if not today - timedelta(days=query.created_within_days) < created <= today:
+                    continue
             if query.prefer_indie and not is_indie_candidate(repo):
                 continue
             seen.add(repo_id)
@@ -209,6 +219,8 @@ class DiscoverService:
                 candidate_language=str(language) if language else None,
             )
             score = breakdown.score
+            if score < query.min_score:
+                continue
             reason_codes = list(breakdown.reason_codes)
             if query.prefer_indie:
                 reason_codes.append("indie_heuristic")
@@ -238,11 +250,7 @@ class DiscoverService:
                 "matched_topics": list(breakdown.matched_topics),
                 "reason_codes": reason_codes,
                 "data_scope": DATA_SCOPE,
-                "suggested_dimensions": (
-                    ["worth_studying", "commercial_potential"]
-                    if query.commercial_research
-                    else ["worth_studying"]
-                ),
+                "suggested_dimensions": ["worth_studying"],
                 "explanation": self._explain(
                     breakdown.matched_topics,
                     tuple(reason_codes),

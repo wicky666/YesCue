@@ -17,6 +17,7 @@ from yescue.api.http_errors import (
 )
 from yescue.api.cursors import InvalidCursor
 from yescue.api.logging_utils import configure_api_logging
+from yescue.api.routes import feedback, resolution
 from yescue.api.routes import approvals as approvals_routes
 from yescue.api.routes import clients as clients_routes
 from yescue.api.routes import discover as discover_routes
@@ -49,6 +50,12 @@ def create_app(
     factory = create_session_factory(engine)
     session = factory()
     try:
+        from sqlalchemy import update
+        from yescue.db.models import ImportRun
+        from yescue.timeutil import utcnow
+        # The loopback API is a single process. Do not recover jobs in MCP.
+        session.execute(update(ImportRun).where(ImportRun.status.in_(("queued", "running")))
+                        .values(status="interrupted", finished_at=utcnow()))
         bootstrap_owner(session)
         seed_dimensions(session)
         security = build_security(session)
@@ -70,6 +77,7 @@ def create_app(
         web_origin=web_origin,
     )
     app.state.yescue = state  # type: ignore[attr-defined]
+    app.state.resolutions = resolution.Resolutions()
     logger = configure_api_logging()
 
     @app.middleware("http")
@@ -102,6 +110,8 @@ def create_app(
 
     for module in (
         session_routes,
+        resolution,
+        feedback,
         endorsements_routes,
         profile_routes,
         discover_routes,

@@ -154,50 +154,29 @@ def tool_profile(runtime: McpRuntime, **kwargs: Any) -> dict[str, Any]:
 
 def tool_discover(runtime: McpRuntime, **kwargs: Any) -> dict[str, Any]:
     """Discovery for agent queries: collaborative (peers) or personal match."""
-    from yescue.discovery import DiscoverQuery, DiscoverService
-    from yescue.discovery.collaborative_service import CollaborativeDiscoverService
-    from yescue.discovery.peers import PeerService
+    from yescue.discovery.dispatch import discover
+    from yescue.github.client import GitHubClient
 
+    allowed = {
+        key: kwargs[key]
+        for key in (
+            "mode",
+            "limit",
+            "created_within_days",
+            "max_stars",
+            "min_score",
+            "prefer_indie",
+            "commercial_research",
+            "min_similarity",
+            "client_factory",
+        )
+        if key in kwargs
+    }
     ctx = runtime.authenticate()
     session = runtime.session_scope()
     try:
-        mode = str(kwargs.get("mode") or "auto")
-        limit = int(kwargs.get("limit") or 10)
-        if mode == "auto":
-            mode = "collaborative" if PeerService(session).load_peer_sets(ctx) else "personal"
-        if mode == "collaborative":
-            payload = CollaborativeDiscoverService(session).discover(
-                ctx,
-                limit=limit,
-                min_similarity=float(
-                    kwargs.get("min_similarity")
-                    if kwargs.get("min_similarity") is not None
-                    else 0.05
-                ),
-            )
-            payload["mode"] = "collaborative"
-            return payload
-
-        created = kwargs.get("created_within_days", 30)
-        max_stars = kwargs.get("max_stars", 500)
-        query = DiscoverQuery(
-            limit=limit,
-            created_within_days=int(created) if created is not None else None,
-            max_stars=int(max_stars) if max_stars is not None else None,
-            min_score=float(kwargs.get("min_score") if kwargs.get("min_score") is not None else 0.05),
-            prefer_indie=bool(
-                True if kwargs.get("prefer_indie") is None else kwargs.get("prefer_indie")
-            ),
-            commercial_research=bool(
-                True
-                if kwargs.get("commercial_research") is None
-                else kwargs.get("commercial_research")
-            ),
-        )
-        service = DiscoverService(session)
-        payload = service.to_dict(service.discover(ctx, query))
-        payload["mode"] = "personal"
-        return payload
+        factory = allowed.pop("client_factory", None) or GitHubClient
+        return discover(session, ctx, client_factory=factory, **allowed)
     finally:
         session.close()
 

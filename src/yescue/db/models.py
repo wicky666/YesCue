@@ -382,3 +382,14 @@ class DiscoveryPeerObject(Base):
 
     peer: Mapped[DiscoveryPeer] = relationship(back_populates="objects")
 
+
+class DiscoveryFeedback(Base):
+    __tablename__ = "discovery_feedback"
+    __table_args__ = (CheckConstraint("kind IN ('known','irrelevant','later')",
+                                       name="ck_feedback_kind"),)
+
+    owner_id: Mapped[str] = mapped_column(ForeignKey("identities.id"), primary_key=True)
+    github_repo_id: Mapped[str] = mapped_column(String(24), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+

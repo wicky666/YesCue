@@ -41,5 +41,7 @@ def clear_me(
         ctx, database_path=state.database_path, confirm=True
     )
     response.delete_cookie(COOKIE_NAME, path="/")
+    request.app.state.resolutions.items.clear()
     # Recreate empty DB + security for subsequent requests requires app restart in P1.
-    return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    response.status_code = 204
+    return response

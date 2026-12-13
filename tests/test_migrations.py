@@ -24,7 +24,7 @@ def test_upgrade_downgrade_reupgrade(tmp_path: Path) -> None:
         version = conn.execute(text("select version_num from alembic_version")).scalar_one()
         dims = conn.execute(text("select count(*) from dimensions")).scalar_one()
     eng.dispose()
-    assert version == "20261213_0003"
+    assert version == "20261213_0004"
     assert dims == 6
 
     downgrade_base(database_path=path)

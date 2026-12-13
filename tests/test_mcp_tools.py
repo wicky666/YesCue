@@ -225,7 +225,8 @@ async def test_endorse_approval_flow_and_replay(tmp_path: Path) -> None:
             session = create_session_factory(engine)()
             identity = IdentityService(session)
             ctx = identity.authenticate(secret)
-            op, req_key = request_id.split(":", 1)
+            writer, op, req_key = request_id.split(":")
+            assert writer == str(ctx.writer_id)
             WriteRequestService(session).approve(
                 owner_id=str(ctx.owner_id),
                 writer_id=str(ctx.writer_id),

@@ -203,7 +203,7 @@ def build_server(*, runtime: McpRuntime | None = None) -> MCPServer:
         name="yescue_discover",
         description=(
             "Recommend unseen repositories. mode=auto|personal|collaborative. "
-            "collaborative uses Jaccard/Cosine over authorized peer star sets "
+            "Only after user consent: personal sends interest topics to GitHub. Peer intake is closed. "
             "(no LLM). personal uses interest topics + GitHub Search filters "
             "(created_within_days, max_stars, prefer_indie, commercial_research)."
         ),
@@ -214,8 +214,8 @@ def build_server(*, runtime: McpRuntime | None = None) -> MCPServer:
         created_within_days: int | None = 30,
         max_stars: int | None = 500,
         min_score: float = 0.05,
-        prefer_indie: bool = True,
-        commercial_research: bool = True,
+        prefer_indie: bool = False,
+        commercial_research: bool = False,
         min_similarity: float = 0.05,
     ) -> CallToolResult:
         try:

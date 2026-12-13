@@ -66,3 +66,7 @@
 ```
 
 `yescue_discover` 支持个人匹配与授权同伴协同过滤（图示：你 ↔ 用户 B/C ↔ 项目）。同伴语料经 REST `POST /v1/discovery/peers` 写入；MCP 暂不提供 peer 写工具。`get_value_consensus`、`get_discoverer_rank`、`get_interest_trends` 等仍需更大规模授权网络；响应 `unavailable` / `insufficient_peers` 会列出原因。见 [AGENT_CAPABILITIES](../intent/AGENT_CAPABILITIES.md)。
+
+## Phase E · D028 更新
+
+六工具名称保持不变。连接默认 read，request_write 必须明确勾选。请求 ID 是不透明字符串，服务器绑定 owner、writer、operation、key。批准后仅允许相同请求、同版本、有效期内重试。旧二段编号冲突返回 409。拒绝或过期需新动作。客户端示例只显示变量名。yescue_discover 交回 source_kind、effective_filters、ignored_filters。个人查询需要允许向 GitHub 发送主题。未核验同伴不可用，明确协同请求返回不足，不得改写为人群共识。

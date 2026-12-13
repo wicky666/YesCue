@@ -67,7 +67,7 @@ def test_concurrent_human_endorse_same_url(tmp_path: Path) -> None:
     with ThreadPoolExecutor(max_workers=4) as pool:
         codes = list(pool.map(once, range(4)))
     # Exactly one create wins at expected_version=0; others conflict — no duplicates.
-    assert any(c == 200 for c in codes)
+    assert codes.count(200) == 1
     assert all(c in {200, 409} for c in codes)
     listed = client.get("/v1/endorsements?q=concurrent", headers={"Host": "127.0.0.1:8765"})
     assert listed.status_code == 200

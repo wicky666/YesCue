@@ -76,6 +76,7 @@ def test_peer_corpus_roundtrip(db_session, owner_web_context) -> None:
             allow_empty_dimensions=True,
         )
 
+    db_session.info["fixture_peer_keys"] = {"user-b"}
     peers = PeerService(db_session)
     peers.upsert_peer(
         ctx,
@@ -112,3 +113,10 @@ def test_peer_corpus_roundtrip(db_session, owner_web_context) -> None:
     early = graph["early_items"]
     assert early[0]["github_repo_id"] == "5"
     assert any(edge["target"] == "object:5" for edge in graph["edges"])
+    # No session-independent authority is conferred by the stored consent note.
+    db_session.info.clear()
+    assert not peers.load_peer_sets(ctx)
+    assert GraphService(db_session).get_graph(ctx)["peer_count"] == 0
+    db_session.info["fixture_peer_keys"] = {"user-b"}
+    peers.revoke_peer(ctx, peers.list_peers(ctx)[0]["peer_id"])
+    assert peers.load_peer_sets(ctx) == []

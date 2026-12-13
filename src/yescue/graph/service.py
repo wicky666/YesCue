@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from yescue.db.models import ObjectRow
+from yescue.db.models import Endorsement, ObjectRow
 from yescue.discovery.known import build_known_set
 from yescue.discovery.peers import PeerService
 from yescue.graph.collaborative import collaborative_recommend
@@ -117,14 +117,14 @@ class GraphService:
             )
 
         edges: list[dict[str, str]] = []
-        for oid in shown_set & mine:
-            edges.append(
-                {
-                    "source": "person:me",
-                    "target": f"object:{oid}",
-                    "kind": "endorses",
-                }
-            )
+        signals = self.session.execute(
+            select(ObjectRow.external_id, Endorsement.source_type)
+            .join(Endorsement, Endorsement.object_id == ObjectRow.id)
+            .where(Endorsement.owner_id == str(ctx.owner_id), Endorsement.status == "active",
+                   ObjectRow.external_id.in_(shown_set & mine)).distinct()
+        )
+        for oid, source_type in signals:
+            edges.append({"source": "person:me", "target": f"object:{oid}", "kind": source_type})
         for peer in peer_sets:
             for oid in peer.object_ids:
                 if oid not in shown_set:
@@ -133,7 +133,7 @@ class GraphService:
                     {
                         "source": f"person:{peer.peer_key}",
                         "target": f"object:{oid}",
-                        "kind": "endorses",
+                        "kind": "peer_interest",
                     }
                 )
 
